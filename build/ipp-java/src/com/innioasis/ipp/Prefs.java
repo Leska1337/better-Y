@@ -45,7 +45,7 @@ public final class Prefs {
         def(Pad.KEY, 1);
         def(Loop.KEY, 0);
         def(Anim.KEY, 1);
-        def(Anim.KEY_NAV, 1);
+        def(Anim.KEY_NAV, 0);
         def(Anim.KEY_SCROLL, 1);
         def(MenuStyle.KEY, 0);               // the preview beside the list, as stock draws it
         def(Preview.KEY, 0);                 // white, as the layouts have it
@@ -77,11 +77,11 @@ public final class Prefs {
         def(Saver.KEY_CLOCK, Saver.COLOR_LIGHT);
         def(Saver.KEY_TEXT, Saver.COLOR_LIGHT);
         // Cover Flow's own settings
-        def(Flow.KEY_COUNT, 2);              // seven albums, as the iPod shows them
+        def(Flow.KEY_COUNT, 1);              // five albums
         def(Flow.KEY_SORT, Flow.A_Z);
-        def(Flow.KEY_GROUP, 0);
-        def(Flow.KEY_YEAR, 0);
-        def(Flow.KEY_START, Flow.START_LAST);
+        def(Flow.KEY_GROUP, 1);
+        def(Flow.KEY_YEAR, Flow.YEAR_ARTIST);
+        def(Flow.KEY_START, Flow.START_PLAYING);
         // Settings -> Key tone
         def(Tone.KEY_ON, 1);                 // stock's own default
         def(Tone.KEY_VOLUME, Tone.VOLUME_DEFAULT);
