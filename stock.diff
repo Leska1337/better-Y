@@ -34,7 +34,7 @@ index 2c8d26c0..36f631bd 100644
          <activity android:exported="false" android:launchMode="singleTask" android:name="com.innioasis.y1.activity.AudioPlayerActivity"/>
          <activity android:exported="false" android:name="com.innioasis.y1.activity.BrightnessActivity"/>
 diff --git a/build/src/apktool.yml b/build/src/apktool.yml
-index 01b1f730..46b40ead 100644
+index 01b1f730..4941b40e 100644
 --- a/build/src/apktool.yml
 +++ b/build/src/apktool.yml
 @@ -1,5 +1,5 @@
@@ -49,7 +49,7 @@ index 01b1f730..46b40ead 100644
    renameManifestPackage: null
  versionInfo:
 -  versionCode: 312
-+  versionCode: 10200001
++  versionCode: 10200002
    versionName: 3.1.2
  sharedLibrary: false
  sparseResources: false
@@ -20257,7 +20257,7 @@ index 803c1e7a..c1723c60 100644
 +    <public type="xml" name="util_code_provider_paths" id="0x7f140007" />
 +</resources>
 diff --git a/build/src/res/values/strings.xml b/build/src/res/values/strings.xml
-index 71fe29d0..8a3b2489 100644
+index 71fe29d0..eff3c48e 100644
 --- a/build/src/res/values/strings.xml
 +++ b/build/src/res/values/strings.xml
 @@ -1,473 +1,600 @@
@@ -21206,7 +21206,7 @@ index 71fe29d0..8a3b2489 100644
 +    <string name="yes">Yes</string>
 +    <string name="yes_format_message">Once formatted, all stored data will be deleted.</string>
 +    <string name="ipp_brand">better-Y</string>
-+    <string name="ipp_version">v1.2.0-dev1</string>
++    <string name="ipp_version">v1.2.0-dev2</string>
 +    <string name="ipp_settings_title">better-Y</string>
 +    <string name="ipp_on">On</string>
 +    <string name="ipp_off">Off</string>
@@ -53309,6 +53309,29 @@ index 6baad174..55e3b556 100644
      goto :goto_0
  
      .line 391
+diff --git a/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$inputMethodDialog$2$1$onBack$1$1$1.smali b/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$inputMethodDialog$2$1$onBack$1$1$1.smali
+index c5f866c2..153c2e6e 100644
+--- a/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$inputMethodDialog$2$1$onBack$1$1$1.smali
++++ b/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$inputMethodDialog$2$1$onBack$1$1$1.smali
+@@ -117,9 +117,17 @@
+ 
+     const/4 v2, 0x0
+ 
+-    const/4 v3, 0x3
++    # ipp: mask 1, not 3 -- the stored sort, but isScrollTop = v1 (false): the list stays put
++    const/4 v3, 0x1
+ 
+     invoke-static {v0, v2, v1, v3, v2}, Lcom/innioasis/music/PlaylistsActivity;->getAllPlaylistBySort$default(Lcom/innioasis/music/PlaylistsActivity;Lcom/innioasis/y1/database/Y1Repository$SortPlayListType;ZILjava/lang/Object;)V
+ 
++    # ipp: the cursor follows the renamed playlist to where the sort put it -- see Playlists.renamed
++    iget-object v0, p0, Lcom/innioasis/music/PlaylistsActivity$inputMethodDialog$2$1$onBack$1$1$1;->this$0:Lcom/innioasis/music/PlaylistsActivity;
++
++    iget-object v1, p0, Lcom/innioasis/music/PlaylistsActivity$inputMethodDialog$2$1$onBack$1$1$1;->$playlist:Lcom/innioasis/y1/database/Playlist;
++
++    invoke-static {v0, v1}, Lcom/innioasis/ipp/Playlists;->renamed(Landroid/app/Activity;Ljava/lang/Object;)V
++
+     return-void
+ .end method
 diff --git a/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$startMultiSelect$1$2.smali b/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$startMultiSelect$1$2.smali
 index fc138862..ca98f3b3 100644
 --- a/build/src/smali_classes2/com/innioasis/music/PlaylistsActivity$startMultiSelect$1$2.smali

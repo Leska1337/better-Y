@@ -4,6 +4,7 @@
 
 .annotation system Ldalvik/annotation/MemberClasses;
   value = {
+    Lcom/innioasis/ipp/Playlists$Show;,
     Lcom/innioasis/ipp/Playlists$AddedPick;,
     Lcom/innioasis/ipp/Playlists$AddedCmp;,
     Lcom/innioasis/ipp/Playlists$VideoAddedPick;,
@@ -43,10 +44,10 @@
 
 .method static constructor <clinit>()V
   .registers 1
-  .line 249
+  .line 297
     const/4 v0, -1
     sput v0, Lcom/innioasis/ipp/Playlists;->added:I
-  .line 368
+  .line 416
     sput v0, Lcom/innioasis/ipp/Playlists;->vAdded:I
     return-void
 .end method
@@ -89,42 +90,42 @@
 .method public static addFromMenu(Lcom/innioasis/music/adapter/MyBaseAdapter;Lcom/innioasis/music/adapter/SubmenuAdapter$Item;)Z
   .catchall { :L1 .. :L10 } :L11
   .registers 8
-  .line 501
+  .line 549
     const/4 v0, 0
     if-nez p1, :L0
     return v0
   :L0
-  .line 502
+  .line 550
     const/4 v1, 1
   :L1
     invoke-virtual { p1 }, Lcom/innioasis/music/adapter/SubmenuAdapter$Item;->getPlaylist()Lcom/innioasis/y1/database/Playlist;
     move-result-object p1
-  .line 503
+  .line 551
     if-nez p1, :L2
     return v0
   :L2
-  .line 504
+  .line 552
     if-nez p0, :L3
     return v1
   :L3
-  .line 505
+  .line 553
     new-instance v2, Ljava/util/ArrayList;
     invoke-direct { v2 }, Ljava/util/ArrayList;-><init>()V
-  .line 506
+  .line 554
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getSelectedIndexList()Ljava/util/List;
     move-result-object v3
-  .line 507
+  .line 555
     if-eqz v3, :L7
     invoke-interface { v3 }, Ljava/util/List;->isEmpty()Z
     move-result v4
     if-nez v4, :L7
-  .line 508
+  .line 556
     nop
   :L4
     invoke-interface { v3 }, Ljava/util/List;->size()I
     move-result v4
     if-ge v0, v4, :L6
-  .line 509
+  .line 557
     invoke-interface { v3, v0 }, Ljava/util/List;->get(I)Ljava/lang/Object;
     move-result-object v4
     check-cast v4, Ljava/lang/Integer;
@@ -132,51 +133,51 @@
     move-result v4
     invoke-virtual { p0, v4 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getItem(I)Ljava/lang/Object;
     move-result-object v4
-  .line 510
+  .line 558
     instance-of v5, v4, Lcom/innioasis/y1/database/Song;
     if-eqz v5, :L5
     invoke-virtual { v2, v4 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
   :L5
-  .line 508
+  .line 556
     add-int/lit8 v0, v0, 1
     goto :L4
   :L6
-  .line 512
+  .line 560
     invoke-interface { v3 }, Ljava/util/List;->clear()V
-  .line 513
+  .line 561
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->notifyDataSetChanged()V
     goto :L8
   :L7
-  .line 515
+  .line 563
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getPosition()I
     move-result v0
     invoke-virtual { p0, v0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getItem(I)Ljava/lang/Object;
     move-result-object v0
-  .line 516
+  .line 564
     instance-of v3, v0, Lcom/innioasis/y1/database/Song;
     if-eqz v3, :L8
     invoke-virtual { v2, v0 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
   :L8
-  .line 518
+  .line 566
     invoke-virtual { v2 }, Ljava/util/ArrayList;->isEmpty()Z
     move-result v0
     if-eqz v0, :L9
     return v1
   :L9
-  .line 519
+  .line 567
     sget-object v0, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v0 }, Lcom/innioasis/y1/Y1Application$Companion;->getY1Repository()Lcom/innioasis/y1/database/Y1Repository;
     move-result-object v0
     invoke-virtual { p1 }, Lcom/innioasis/y1/database/Playlist;->getPlaylistId()Ljava/util/UUID;
     move-result-object p1
     invoke-virtual { v0, v2, p1 }, Lcom/innioasis/y1/database/Y1Repository;->addToPlayList(Ljava/util/List;Ljava/util/UUID;)V
-  .line 520
+  .line 568
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getContext()Landroid/content/Context;
     move-result-object p0
-  .line 521
+  .line 569
     instance-of p1, p0, Lcom/innioasis/y1/base/BaseActivity;
     if-eqz p1, :L10
-  .line 522
+  .line 570
     move-object p1, p0
     check-cast p1, Lcom/innioasis/y1/base/BaseActivity;
     const v0, 2131820580
@@ -184,13 +185,13 @@
     move-result-object p0
     invoke-virtual { p1, p0 }, Lcom/innioasis/y1/base/BaseActivity;->showToast(Ljava/lang/String;)V
   :L10
-  .line 525
+  .line 573
     goto :L12
   :L11
-  .line 524
+  .line 572
     move-exception p0
   :L12
-  .line 526
+  .line 574
     return v1
 .end method
 
@@ -198,14 +199,14 @@
   .catchall { :L0 .. :L3 } :L5
   .registers 3
   :L0
-  .line 542
+  .line 590
     sget-boolean v0, Lcom/innioasis/ipp/Playlists;->nothingNew:Z
     if-eqz v0, :L4
     if-eqz p0, :L4
     if-nez p1, :L1
     goto :L4
   :L1
-  .line 543
+  .line 591
     const v0, 2131820580
     invoke-virtual { p0, v0 }, Landroid/content/Context;->getString(I)Ljava/lang/String;
     move-result-object v0
@@ -214,22 +215,22 @@
     if-nez v0, :L2
     return-object p1
   :L2
-  .line 544
+  .line 592
     const/4 v0, 0
     sput-boolean v0, Lcom/innioasis/ipp/Playlists;->nothingNew:Z
-  .line 545
+  .line 593
     const v0, 2131821107
     invoke-virtual { p0, v0 }, Landroid/content/Context;->getString(I)Ljava/lang/String;
     move-result-object p0
   :L3
     return-object p0
   :L4
-  .line 542
+  .line 590
     return-object p1
   :L5
-  .line 546
+  .line 594
     move-exception p0
-  .line 547
+  .line 595
     return-object p1
 .end method
 
@@ -237,25 +238,25 @@
   .catchall { :L0 .. :L2 } :L3
   .registers 6
   :L0
-  .line 282
+  .line 330
     instance-of v0, p0, Lcom/innioasis/music/PlayListActivity;
     if-nez v0, :L1
     return-void
   :L1
-  .line 283
+  .line 331
     new-instance v0, Ljava/util/ArrayList;
     invoke-direct { v0 }, Ljava/util/ArrayList;-><init>()V
-  .line 284
+  .line 332
     const v1, 2131821028
     invoke-virtual { p0, v1 }, Landroid/app/Activity;->getString(I)Ljava/lang/String;
     move-result-object v1
     invoke-interface { v0, v1 }, Ljava/util/List;->add(Ljava/lang/Object;)Z
-  .line 285
+  .line 333
     const v1, 2131821029
     invoke-virtual { p0, v1 }, Landroid/app/Activity;->getString(I)Ljava/lang/String;
     move-result-object v1
     invoke-interface { v0, v1 }, Ljava/util/List;->add(Ljava/lang/Object;)Z
-  .line 287
+  .line 335
     new-instance v1, Lcom/innioasis/music/util/SubMenuDialog;
     new-instance v2, Lcom/innioasis/ipp/Playlists$AddedPick;
     move-object v3, p0
@@ -265,13 +266,13 @@
     invoke-direct { v1, p0, v0, v2, p1 }, Lcom/innioasis/music/util/SubMenuDialog;-><init>(Landroid/app/Activity;Ljava/util/List;Lcom/innioasis/music/util/SubMenuDialog$Callback;I)V
     invoke-virtual { v1 }, Lcom/innioasis/music/util/SubMenuDialog;->show()V
   :L2
-  .line 289
+  .line 337
     goto :L4
   :L3
-  .line 288
+  .line 336
     move-exception p0
   :L4
-  .line 290
+  .line 338
     return-void
 .end method
 
@@ -307,7 +308,7 @@
   .catchall { :L2 .. :L5 } :L11
   .catchall { :L7 .. :L12 } :L12
   .registers 9
-  .line 316
+  .line 364
     invoke-static { }, Lcom/innioasis/ipp/Playlists;->mode()I
     move-result v0
     if-eqz v0, :L13
@@ -320,10 +321,10 @@
     if-ge v0, v1, :L0
     goto :L13
   :L0
-  .line 320
+  .line 368
     new-instance v0, Ljava/util/HashMap;
     invoke-direct { v0 }, Ljava/util/HashMap;-><init>()V
-  .line 321
+  .line 369
     const-string v2, "select songId from songCatPlaylist where playlistId = ? order by date"
     const/4 v3, 1
     new-array v4, v3, [Ljava/lang/Object;
@@ -334,14 +335,14 @@
     invoke-virtual { p0, v2, v4 }, Landroidx/room/RoomDatabase;->query(Ljava/lang/String;[Ljava/lang/Object;)Landroid/database/Cursor;
     move-result-object p0
   :L1
-  .line 323
+  .line 371
     const/4 p1, 0
   :L2
-  .line 324
+  .line 372
     invoke-interface { p0 }, Landroid/database/Cursor;->moveToNext()Z
     move-result v2
     if-eqz v2, :L7
-  .line 325
+  .line 373
     invoke-interface { p0, v5 }, Landroid/database/Cursor;->isNull(I)Z
     move-result v2
     if-eqz v2, :L3
@@ -351,7 +352,7 @@
     invoke-interface { p0, v5 }, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
     move-result-object v2
   :L4
-  .line 326
+  .line 374
     if-eqz v2, :L6
     invoke-virtual { v0, v2 }, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
     move-result v4
@@ -363,23 +364,23 @@
   :L5
     move p1, v4
   :L6
-  .line 327
+  .line 375
     goto :L2
   :L7
-  .line 329
+  .line 377
     invoke-interface { p0 }, Landroid/database/Cursor;->close()V
-  .line 330
+  .line 378
     nop
-  .line 331
+  .line 379
     invoke-virtual { v0 }, Ljava/util/HashMap;->isEmpty()Z
     move-result p0
     if-eqz p0, :L8
     return-object p2
   :L8
-  .line 332
+  .line 380
     new-instance p0, Ljava/util/ArrayList;
     invoke-direct { p0, p2 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-  .line 333
+  .line 381
     new-instance p1, Lcom/innioasis/ipp/Playlists$AddedCmp;
     sget v2, Lcom/innioasis/ipp/Playlists;->added:I
     if-ne v2, v1, :L9
@@ -389,27 +390,27 @@
   :L10
     invoke-direct { p1, v0, v3 }, Lcom/innioasis/ipp/Playlists$AddedCmp;-><init>(Ljava/util/HashMap;Z)V
     invoke-static { p0, p1 }, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
-  .line 334
+  .line 382
     return-object p0
   :L11
-  .line 329
+  .line 377
     move-exception p1
     invoke-interface { p0 }, Landroid/database/Cursor;->close()V
-  .line 330
+  .line 378
     throw p1
   :L12
-  .line 335
+  .line 383
     move-exception p0
-  .line 336
+  .line 384
     return-object p2
   :L13
-  .line 317
+  .line 365
     return-object p2
 .end method
 
 .method public static byAddedOn()Z
   .registers 1
-  .line 262
+  .line 310
     invoke-static { }, Lcom/innioasis/ipp/Playlists;->mode()I
     move-result v0
     if-eqz v0, :L0
@@ -426,24 +427,24 @@
   .catchall { :L2 .. :L4 } :L10
   .catchall { :L6 .. :L11 } :L11
   .registers 11
-  .line 446
+  .line 494
     invoke-static { }, Lcom/innioasis/ipp/Playlists;->vMode()I
     move-result v0
     if-eqz v0, :L12
     if-eqz p0, :L12
     if-eqz p1, :L12
     if-eqz p2, :L12
-  .line 447
+  .line 495
     invoke-interface { p2 }, Ljava/util/List;->size()I
     move-result v0
     const/4 v1, 2
     if-ge v0, v1, :L0
     goto :L12
   :L0
-  .line 451
+  .line 499
     new-instance v0, Ljava/util/HashMap;
     invoke-direct { v0 }, Ljava/util/HashMap;-><init>()V
-  .line 452
+  .line 500
     const-string v2, "select pv.video_id from playlist_video pv join video_playlist vp on vp.playlist_id = pv.playlist_id where vp.playlist_name = ? order by pv.rowid"
     const/4 v3, 1
     new-array v4, v3, [Ljava/lang/Object;
@@ -452,25 +453,25 @@
     invoke-virtual { p0, v2, v4 }, Landroidx/room/RoomDatabase;->query(Ljava/lang/String;[Ljava/lang/Object;)Landroid/database/Cursor;
     move-result-object p0
   :L1
-  .line 454
+  .line 502
     const/4 p1, 0
   :L2
-  .line 455
+  .line 503
     invoke-interface { p0 }, Landroid/database/Cursor;->moveToNext()Z
     move-result v2
     if-eqz v2, :L6
-  .line 456
+  .line 504
     invoke-interface { p0, v5 }, Landroid/database/Cursor;->isNull(I)Z
     move-result v2
     if-eqz v2, :L3
     goto :L2
   :L3
-  .line 457
+  .line 505
     invoke-interface { p0, v5 }, Landroid/database/Cursor;->getLong(I)J
     move-result-wide v6
     invoke-static { v6, v7 }, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
     move-result-object v2
-  .line 458
+  .line 506
     invoke-virtual { v0, v2 }, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
     move-result v4
     if-nez v4, :L5
@@ -481,23 +482,23 @@
   :L4
     move p1, v4
   :L5
-  .line 459
+  .line 507
     goto :L2
   :L6
-  .line 461
+  .line 509
     invoke-interface { p0 }, Landroid/database/Cursor;->close()V
-  .line 462
+  .line 510
     nop
-  .line 463
+  .line 511
     invoke-virtual { v0 }, Ljava/util/HashMap;->isEmpty()Z
     move-result p0
     if-eqz p0, :L7
     return-object p2
   :L7
-  .line 464
+  .line 512
     new-instance p0, Ljava/util/ArrayList;
     invoke-direct { p0, p2 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-  .line 465
+  .line 513
     new-instance p1, Lcom/innioasis/ipp/Playlists$VideoAddedCmp;
     sget v2, Lcom/innioasis/ipp/Playlists;->vAdded:I
     if-ne v2, v1, :L8
@@ -507,21 +508,21 @@
   :L9
     invoke-direct { p1, v0, v3 }, Lcom/innioasis/ipp/Playlists$VideoAddedCmp;-><init>(Ljava/util/HashMap;Z)V
     invoke-static { p0, p1 }, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
-  .line 466
+  .line 514
     return-object p0
   :L10
-  .line 461
+  .line 509
     move-exception p1
     invoke-interface { p0 }, Landroid/database/Cursor;->close()V
-  .line 462
+  .line 510
     throw p1
   :L11
-  .line 467
+  .line 515
     move-exception p0
-  .line 468
+  .line 516
     return-object p2
   :L12
-  .line 448
+  .line 496
     return-object p2
 .end method
 
@@ -746,10 +747,10 @@
 
 .method public static keepAdded()V
   .registers 1
-  .line 267
+  .line 315
     const/4 v0, -1
     sput v0, Lcom/innioasis/ipp/Playlists;->pending:I
-  .line 268
+  .line 316
     return-void
 .end method
 
@@ -763,14 +764,14 @@
 
 .method private static mode()I
   .registers 3
-  .line 253
+  .line 301
     sget v0, Lcom/innioasis/ipp/Playlists;->added:I
     if-gez v0, :L2
-  .line 254
+  .line 302
     sget-object v0, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v0 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v0
-  .line 255
+  .line 303
     const/4 v1, 0
     if-nez v0, :L0
     goto :L1
@@ -781,36 +782,36 @@
   :L1
     sput v1, Lcom/innioasis/ipp/Playlists;->added:I
   :L2
-  .line 257
+  .line 305
     sget v0, Lcom/innioasis/ipp/Playlists;->added:I
     return v0
 .end method
 
 .method private static moveTo(Lcom/innioasis/music/adapter/rv/RVBaseAdapter;II)V
   .registers 4
-  .line 211
+  .line 259
     if-gez p2, :L0
     return-void
   :L0
-  .line 212
+  .line 260
     const/4 v0, 1
     invoke-virtual { p0, p2, v0 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->setSelectPosition(IZ)V
-  .line 213
+  .line 261
     invoke-static { p0, p2 }, Lcom/innioasis/ipp/Wheel;->refollow(Landroidx/recyclerview/widget/RecyclerView$Adapter;I)Z
     move-result v0
     if-nez v0, :L1
-  .line 214
+  .line 262
     invoke-virtual { p0, p1 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->notifyItemChanged(I)V
-  .line 215
+  .line 263
     invoke-virtual { p0, p2 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->notifyItemChanged(I)V
   :L1
-  .line 217
+  .line 265
     return-void
 .end method
 
 .method public static noteAdded(Ljava/util/List;Ljava/util/List;)V
   .registers 2
-  .line 536
+  .line 584
     if-eqz p1, :L0
     invoke-interface { p1 }, Ljava/util/List;->isEmpty()Z
     move-result p1
@@ -825,52 +826,52 @@
     const/4 p0, 0
   :L1
     sput-boolean p0, Lcom/innioasis/ipp/Playlists;->nothingNew:Z
-  .line 537
+  .line 585
     return-void
 .end method
 
 .method public static notePlaylistSort()V
   .registers 3
-  .line 272
+  .line 320
     sget v0, Lcom/innioasis/ipp/Playlists;->pending:I
-  .line 273
+  .line 321
     const/4 v1, 0
     sput v1, Lcom/innioasis/ipp/Playlists;->pending:I
-  .line 274
+  .line 322
     const/4 v1, -1
     if-ne v0, v1, :L0
     invoke-static { }, Lcom/innioasis/ipp/Playlists;->mode()I
     return-void
   :L0
-  .line 275
+  .line 323
     sput v0, Lcom/innioasis/ipp/Playlists;->added:I
-  .line 276
+  .line 324
     sget-object v1, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v1 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v1
-  .line 277
+  .line 325
     if-eqz v1, :L1
     const-string v2, "pl_added"
     invoke-static { v1, v2, v0 }, Lcom/innioasis/ipp/Prefs;->setInt(Landroid/content/Context;Ljava/lang/String;I)V
   :L1
-  .line 278
+  .line 326
     return-void
 .end method
 
 .method public static noteVideoSort()V
   .registers 2
-  .line 388
+  .line 436
     sget-boolean v0, Lcom/innioasis/ipp/Playlists;->vKeep:Z
     const/4 v1, 0
     if-eqz v0, :L0
-  .line 389
+  .line 437
     sput-boolean v1, Lcom/innioasis/ipp/Playlists;->vKeep:Z
-  .line 390
+  .line 438
     return-void
   :L0
-  .line 392
+  .line 440
     invoke-static { v1 }, Lcom/innioasis/ipp/Playlists;->setVMode(I)V
-  .line 393
+  .line 441
     return-void
 .end method
 
@@ -878,12 +879,12 @@
   .catchall { :L0 .. :L2 } :L3
   .registers 5
   :L0
-  .line 429
+  .line 477
     instance-of v0, p0, Lcom/innioasis/y1/activity/video/VideoListActivity;
     if-nez v0, :L1
     return-void
   :L1
-  .line 430
+  .line 478
     invoke-virtual { p0 }, Ljava/lang/Object;->getClass()Ljava/lang/Class;
     move-result-object v0
     const-string v1, "getVideoBySort"
@@ -891,42 +892,130 @@
     new-array v3, v2, [Ljava/lang/Class;
     invoke-virtual { v0, v1, v3 }, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
     move-result-object v0
-  .line 431
+  .line 479
     const/4 v1, 1
     invoke-virtual { v0, v1 }, Ljava/lang/reflect/Method;->setAccessible(Z)V
-  .line 432
+  .line 480
     new-array v1, v2, [Ljava/lang/Object;
     invoke-virtual { v0, p0, v1 }, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
   :L2
-  .line 434
+  .line 482
     goto :L4
   :L3
-  .line 433
+  .line 481
     move-exception p0
   :L4
-  .line 435
+  .line 483
+    return-void
+.end method
+
+.method public static renamed(Landroid/app/Activity;Ljava/lang/Object;)V
+  .catchall { :L0 .. :L7 } :L8
+  .registers 7
+  .line 215
+    if-eqz p0, :L10
+  :L0
+    instance-of v0, p1, Lcom/innioasis/y1/database/Playlist;
+    if-nez v0, :L1
+    goto :L10
+  :L1
+  .line 216
+    const v0, 2131362298
+    invoke-virtual { p0, v0 }, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object p0
+  .line 217
+    instance-of v0, p0, Landroidx/recyclerview/widget/RecyclerView;
+    if-nez v0, :L2
+    return-void
+  :L2
+  .line 218
+    check-cast p0, Landroidx/recyclerview/widget/RecyclerView;
+  .line 219
+    invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+    move-result-object v0
+    instance-of v0, v0, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;
+    if-nez v0, :L3
+    return-void
+  :L3
+  .line 220
+    invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+    move-result-object v0
+    check-cast v0, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;
+  .line 221
+    check-cast p1, Lcom/innioasis/y1/database/Playlist;
+    invoke-virtual { p1 }, Lcom/innioasis/y1/database/Playlist;->getPlaylistId()Ljava/util/UUID;
+    move-result-object p1
+  .line 222
+    invoke-virtual { v0 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->getSelectPosition()I
+    move-result v1
+  .line 223
+    const/4 v2, 0
+  :L4
+    invoke-virtual { v0 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->getItemCount()I
+    move-result v3
+    if-ge v2, v3, :L6
+  .line 224
+    invoke-virtual { v0, v2 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->getItemByPosition(I)Ljava/lang/Object;
+    move-result-object v3
+  .line 225
+    instance-of v4, v3, Lcom/innioasis/y1/database/Playlist;
+    if-eqz v4, :L5
+    check-cast v3, Lcom/innioasis/y1/database/Playlist;
+    invoke-virtual { v3 }, Lcom/innioasis/y1/database/Playlist;->getPlaylistId()Ljava/util/UUID;
+    move-result-object v3
+    invoke-virtual { p1, v3 }, Ljava/util/UUID;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :L5
+  .line 226
+    nop
+  .line 227
+    move v1, v2
+    goto :L6
+  :L5
+  .line 223
+    add-int/lit8 v2, v2, 1
+    goto :L4
+  :L6
+  .line 230
+    const/4 p1, 1
+    invoke-virtual { v0, v1, p1 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->setSelectPosition(IZ)V
+  .line 231
+    new-instance p1, Lcom/innioasis/ipp/Playlists$Show;
+    invoke-direct { p1, p0, v0, v1 }, Lcom/innioasis/ipp/Playlists$Show;-><init>(Landroidx/recyclerview/widget/RecyclerView;Lcom/innioasis/music/adapter/rv/RVBaseAdapter;I)V
+    invoke-virtual { p0, p1 }, Landroidx/recyclerview/widget/RecyclerView;->post(Ljava/lang/Runnable;)Z
+  :L7
+  .line 233
+    goto :L9
+  :L8
+  .line 232
+    move-exception p0
+  :L9
+  .line 234
+    return-void
+  :L10
+  .line 215
     return-void
 .end method
 
 .method private static setVMode(I)V
   .registers 3
-  .line 380
+  .line 428
     sget v0, Lcom/innioasis/ipp/Playlists;->vAdded:I
     if-ne v0, p0, :L0
     return-void
   :L0
-  .line 381
+  .line 429
     sput p0, Lcom/innioasis/ipp/Playlists;->vAdded:I
-  .line 382
+  .line 430
     sget-object v0, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v0 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v0
-  .line 383
+  .line 431
     if-eqz v0, :L1
     const-string v1, "vpl_added"
     invoke-static { v0, v1, p0 }, Lcom/innioasis/ipp/Prefs;->setInt(Landroid/content/Context;Ljava/lang/String;I)V
   :L1
-  .line 384
+  .line 432
     return-void
 .end method
 
@@ -1185,26 +1274,26 @@
   .catchall { :L0 .. :L8 } :L10
   .registers 7
   :L0
-  .line 225
+  .line 273
     instance-of v0, p0, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;
     if-nez v0, :L1
     return-void
   :L1
-  .line 226
+  .line 274
     check-cast p0, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;
-  .line 227
+  .line 275
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->getMultiSelectIndexes()Ljava/util/List;
     move-result-object v0
-  .line 228
+  .line 276
     if-eqz v0, :L9
     invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
     move-result v1
     if-eqz v1, :L2
     goto :L9
   :L2
-  .line 229
+  .line 277
     nop
-  .line 230
+  .line 278
     invoke-interface { v0 }, Ljava/util/List;->size()I
     move-result v1
     const/4 v2, 1
@@ -1212,15 +1301,15 @@
     const/4 v3, 0
   :L3
     if-ltz v1, :L7
-  .line 231
+  .line 279
     invoke-interface { v0, v1 }, Ljava/util/List;->get(I)Ljava/lang/Object;
     move-result-object v4
-  .line 232
+  .line 280
     instance-of v5, v4, Ljava/lang/Integer;
     if-nez v5, :L4
     goto :L6
   :L4
-  .line 233
+  .line 281
     check-cast v4, Ljava/lang/Integer;
     invoke-virtual { v4 }, Ljava/lang/Integer;->intValue()I
     move-result v4
@@ -1231,42 +1320,42 @@
     if-nez v4, :L5
     goto :L6
   :L5
-  .line 234
+  .line 282
     invoke-interface { v0, v1 }, Ljava/util/List;->remove(I)Ljava/lang/Object;
-  .line 235
+  .line 283
     const/4 v3, 1
   :L6
-  .line 230
+  .line 278
     add-int/lit8 v1, v1, -1
     goto :L3
   :L7
-  .line 237
+  .line 285
     if-eqz v3, :L8
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/rv/RVBaseAdapter;->notifyDataSetChanged()V
   :L8
-  .line 239
+  .line 287
     goto :L11
   :L9
-  .line 228
+  .line 276
     return-void
   :L10
-  .line 238
+  .line 286
     move-exception p0
   :L11
-  .line 240
+  .line 288
     return-void
 .end method
 
 .method private static vMode()I
   .registers 3
-  .line 372
+  .line 420
     sget v0, Lcom/innioasis/ipp/Playlists;->vAdded:I
     if-gez v0, :L2
-  .line 373
+  .line 421
     sget-object v0, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v0 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v0
-  .line 374
+  .line 422
     const/4 v1, 0
     if-nez v0, :L0
     goto :L1
@@ -1277,7 +1366,7 @@
   :L1
     sput v1, Lcom/innioasis/ipp/Playlists;->vAdded:I
   :L2
-  .line 376
+  .line 424
     sget v0, Lcom/innioasis/ipp/Playlists;->vAdded:I
     return v0
 .end method
@@ -1285,24 +1374,24 @@
 .method public static videoAddedDialog(Landroid/app/Activity;)V
   .catchall { :L0 .. :L1 } :L2
   .registers 5
-  .line 397
+  .line 445
     if-nez p0, :L0
     return-void
   :L0
-  .line 398
+  .line 446
     new-instance v0, Ljava/util/ArrayList;
     invoke-direct { v0 }, Ljava/util/ArrayList;-><init>()V
-  .line 399
+  .line 447
     const v1, 2131821028
     invoke-virtual { p0, v1 }, Landroid/app/Activity;->getString(I)Ljava/lang/String;
     move-result-object v1
     invoke-interface { v0, v1 }, Ljava/util/List;->add(Ljava/lang/Object;)Z
-  .line 400
+  .line 448
     const v1, 2131821029
     invoke-virtual { p0, v1 }, Landroid/app/Activity;->getString(I)Ljava/lang/String;
     move-result-object v1
     invoke-interface { v0, v1 }, Ljava/util/List;->add(Ljava/lang/Object;)Z
-  .line 401
+  .line 449
     new-instance v1, Lcom/innioasis/music/util/SubMenuDialog;
     new-instance v2, Lcom/innioasis/ipp/Playlists$VideoAddedPick;
     invoke-direct { v2, p0 }, Lcom/innioasis/ipp/Playlists$VideoAddedPick;-><init>(Landroid/app/Activity;)V
@@ -1310,12 +1399,12 @@
     invoke-direct { v1, p0, v0, v2, v3 }, Lcom/innioasis/music/util/SubMenuDialog;-><init>(Landroid/app/Activity;Ljava/util/List;Lcom/innioasis/music/util/SubMenuDialog$Callback;I)V
     invoke-virtual { v1 }, Lcom/innioasis/music/util/SubMenuDialog;->show()V
   :L1
-  .line 403
+  .line 451
     goto :L3
   :L2
-  .line 402
+  .line 450
     move-exception p0
   :L3
-  .line 404
+  .line 452
     return-void
 .end method

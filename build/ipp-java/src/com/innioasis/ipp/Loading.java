@@ -252,7 +252,7 @@ public final class Loading {
         try {
             scanTitle = d.getContext().getString(R.string.scanning_files);
             scanDialog = new WeakReference(d);
-            show(d, percent(scanTitle, 0));
+            show(d, percent(scanTitle, Scan.shownPercent()));
         } catch (Throwable t) {
         }
     }

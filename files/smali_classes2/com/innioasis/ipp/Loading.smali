@@ -807,7 +807,8 @@
     sput-object v0, Lcom/innioasis/ipp/Loading;->scanDialog:Ljava/lang/ref/WeakReference;
   .line 255
     sget-object v0, Lcom/innioasis/ipp/Loading;->scanTitle:Ljava/lang/String;
-    const/4 v1, 0
+    invoke-static { }, Lcom/innioasis/ipp/Scan;->shownPercent()I
+    move-result v1
     invoke-static { v0, v1 }, Lcom/innioasis/ipp/Loading;->percent(Ljava/lang/String;I)Ljava/lang/String;
     move-result-object v0
     invoke-static { p0, v0 }, Lcom/innioasis/ipp/Loading;->show(Lcom/innioasis/y1/utils/LoadingDialog;Ljava/lang/String;)V

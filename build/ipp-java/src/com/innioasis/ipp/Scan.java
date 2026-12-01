@@ -266,7 +266,24 @@ public final class Scan {
         int ahead = Math.max(0, othersListed - othersSeen);
         long all = (long) FOLDER * Math.max(dirsExpected, dirs + ahead) + (long) KNOWN * expected + (long) NEW * queued;
         if (queued > 0) all += (long) LOAD * (expected + queued);
-        show((int) (units * 100 / Math.max(all, units + 1)));
+        double raw = (double) units / Math.max(all, units + 1);
+        // New folders found late grow the estimate and the raw share falls back; the percent shown
+        // must not stand still until it catches up, so each gain moves it by the same share of
+        // what is left to it as the raw share moved of what was left to that.
+        if (raw > rawLast) {
+            double room = TOP - rawLast;
+            walkDisp += room > 0.000001 ? (TOP - walkDisp) * (raw - rawLast) / room : raw - rawLast;
+        }
+        rawLast = raw;
+        show((int) ((float) walkDisp * 100f));
+    }
+
+    private static final double TOP = 0.995;
+    private static double rawLast, walkDisp;
+
+    /** The percent the scan window opens on: the scan may have run a while before it came up. */
+    static synchronized int shownPercent() {
+        return expected == 0 || shown < 0 ? 0 : shown;
     }
 
     private static int othersListed, othersSeen;
@@ -696,6 +713,7 @@ public final class Scan {
         Tone.recheck();
         MenuStyle.logoRecheck();
         paths = null;
+        shown = -1;                 // the next scan's window opens on 0, not on this one's end
         added = 0;
         dropped = 0;
         met = new HashSet();
@@ -736,6 +754,8 @@ public final class Scan {
                 othersSeen = 0;
                 queued = 0;
                 shown = -1;
+                rawLast = 0d;
+                walkDisp = 0d;
                 added = 0;
             }
             // Only a scan of an EMPTY table reads every row with the current reader.

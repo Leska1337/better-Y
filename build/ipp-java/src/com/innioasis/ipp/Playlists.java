@@ -206,6 +206,54 @@ public final class Playlists {
         return to < n ? to : -1;
     }
 
+    /**
+     * End of the rename's confirm, the list rebuilt without the scroll to its top: the cursor
+     * onto the renamed playlist where the sort put it, and the list brought to it.
+     */
+    public static void renamed(Activity act, Object playlist) {
+        try {
+            if (act == null || !(playlist instanceof Playlist)) return;
+            android.view.View v = act.findViewById(R.id.playlist);
+            if (!(v instanceof androidx.recyclerview.widget.RecyclerView)) return;
+            androidx.recyclerview.widget.RecyclerView rv = (androidx.recyclerview.widget.RecyclerView) v;
+            if (!(rv.getAdapter() instanceof RVBaseAdapter)) return;
+            RVBaseAdapter a = (RVBaseAdapter) rv.getAdapter();
+            UUID id = ((Playlist) playlist).getPlaylistId();
+            int to = a.getSelectPosition();
+            for (int i = 0; i < a.getItemCount(); i++) {
+                Object o = a.getItemByPosition(i);
+                if (o instanceof Playlist && id.equals(((Playlist) o).getPlaylistId())) {
+                    to = i;
+                    break;
+                }
+            }
+            a.setSelectPosition(to, true);       // sets the field only
+            rv.post(new Show(rv, a, to));        // after the new list's layout
+        } catch (Throwable t) {
+        }
+    }
+
+    private static final class Show implements Runnable {
+        private final androidx.recyclerview.widget.RecyclerView rv;
+        private final RVBaseAdapter a;
+        private final int pos;
+
+        Show(androidx.recyclerview.widget.RecyclerView rv, RVBaseAdapter a, int pos) {
+            this.rv = rv;
+            this.a = a;
+            this.pos = pos;
+        }
+
+        @Override
+        public void run() {
+            try {
+                if (rv.getAdapter() != a || pos >= a.getItemCount()) return;
+                Wheel.follow(rv, -1, pos, a);    // unknown previous row: every row repainted
+            } catch (Throwable t) {
+            }
+        }
+    }
+
     /** Through {@code Wheel}, which must know the cursor left the row it last painted. */
     private static void moveTo(RVBaseAdapter a, int pos, int to) {
         if (to < 0) return;
