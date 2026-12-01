@@ -34,7 +34,7 @@ index 2c8d26c0..36f631bd 100644
          <activity android:exported="false" android:launchMode="singleTask" android:name="com.innioasis.y1.activity.AudioPlayerActivity"/>
          <activity android:exported="false" android:name="com.innioasis.y1.activity.BrightnessActivity"/>
 diff --git a/build/src/apktool.yml b/build/src/apktool.yml
-index 01b1f730..398c0fcd 100644
+index 01b1f730..46b40ead 100644
 --- a/build/src/apktool.yml
 +++ b/build/src/apktool.yml
 @@ -1,5 +1,5 @@
@@ -49,7 +49,7 @@ index 01b1f730..398c0fcd 100644
    renameManifestPackage: null
  versionInfo:
 -  versionCode: 312
-+  versionCode: 10200000
++  versionCode: 10200001
    versionName: 3.1.2
  sharedLibrary: false
  sparseResources: false
@@ -2213,7 +2213,7 @@ index 50446006..3d5637cf 100644
 +    <string name="ipp_scan_moved">"Verschoben: "</string>
 +</resources>
 diff --git a/build/src/res/values-en/strings.xml b/build/src/res/values-en/strings.xml
-index a2f30ff6..7672d71f 100644
+index a2f30ff6..70f5a92c 100644
 --- a/build/src/res/values-en/strings.xml
 +++ b/build/src/res/values-en/strings.xml
 @@ -4,7 +4,7 @@
@@ -2385,7 +2385,7 @@ index a2f30ff6..7672d71f 100644
      <string name="music_folders">Folders</string>
      <string name="music_genres">Genres</string>
      <string name="music_multi_select">MultiSelect</string>
-@@ -191,33 +191,33 @@ completed successfully"</string>
+@@ -191,43 +191,43 @@ completed successfully"</string>
      <string name="name_a_to_z">Name A to Z</string>
      <string name="name_z_to_a">Name Z to A</string>
      <string name="new_playlist">New Playlist</string>
@@ -2430,13 +2430,15 @@ index a2f30ff6..7672d71f 100644
      <string name="photos_multi_select">MultiSelect</string>
      <string name="photos_open_folder">Open the folder...</string>
      <string name="photos_rename">Rename</string>
-@@ -225,9 +225,9 @@ completed successfully"</string>
+     <string name="photos_rename_failed">Rename failed</string>
      <string name="photos_tips">All music, pictures, movies, and folders included in it will also be deleted. Are you sure?</string>
-     <string name="photos_wallpaper_desktop">Set desktop wallpaper</string>
-     <string name="photos_wallpaper_global">Set global wallpaper</string>
+-    <string name="photos_wallpaper_desktop">Set desktop wallpaper</string>
+-    <string name="photos_wallpaper_global">Set global wallpaper</string>
 -    <string name="playlist_count_is_max">The number of playlists has reached the maximum</string>
 -    <string name="playlist_menu_delete">Delete Playlist</string>
 -    <string name="playlist_name_is_duplicate">Playlist name cannot be duplicate</string>
++    <string name="photos_wallpaper_desktop">Desktop wallpaper</string>
++    <string name="photos_wallpaper_global">Global wallpaper</string>
 +    <string name="playlist_count_is_max">The maximum number of playlists has reached</string>
 +    <string name="playlist_menu_delete">Delete playlist</string>
 +    <string name="playlist_name_is_duplicate">Playlist names cannot be the same</string>
@@ -5420,7 +5422,7 @@ index d82ac6bb..2daf62ec 100644
 +    <string name="ipp_scan_moved">"הועברו: "</string>
 +</resources>
 diff --git a/build/src/res/values-ko-rKR/strings.xml b/build/src/res/values-ko-rKR/strings.xml
-index f71d0cb1..106eb10a 100644
+index f71d0cb1..57d03422 100644
 --- a/build/src/res/values-ko-rKR/strings.xml
 +++ b/build/src/res/values-ko-rKR/strings.xml
 @@ -1,334 +1,458 @@
@@ -5978,8 +5980,8 @@ index f71d0cb1..106eb10a 100644
 +    <string name="photos_rename">이름 바꾸기</string>
 +    <string name="photos_rename_failed">이름 바꾸기 실패</string>
 +    <string name="photos_tips">포함된 모든 음악/사진/동영상/폴더 삭제됩니다. 삭제할까요?</string>
-+    <string name="photos_wallpaper_desktop">바탕 화면 배경화면으로 설정</string>
-+    <string name="photos_wallpaper_global">전체 배경화면으로 설정</string>
++    <string name="photos_wallpaper_desktop">바탕 화면 배경화면</string>
++    <string name="photos_wallpaper_global">전체 배경화면</string>
 +    <string name="playlist_count_is_max">재생 목록 수 최대 도달</string>
 +    <string name="playlist_menu_delete">재생 목록 삭제</string>
 +    <string name="playlist_name_is_duplicate">재생 목록 이름 중복 불가</string>
@@ -6162,8 +6164,8 @@ index f71d0cb1..106eb10a 100644
 +    <string name="ipp_bl_forget">기기 삭제</string>
 +    <string name="ipp_bl_rename">기기 이름 변경</string>
 +    <string name="ipp_thumb_reset">앨범 썸네일이 초기화되었습니다</string>
-+    <string name="ipp_pl_cover_photo">재생 목록 커버로 설정</string>
-+    <string name="ipp_ss_photo">화면 보호기로 설정</string>
++    <string name="ipp_pl_cover_photo">재생 목록 커버</string>
++    <string name="ipp_ss_photo">화면 보호기</string>
 +    <string name="ipp_wallpaper_set">배경화면이 변경되었습니다</string>
 +    <string name="ipp_ss_set">화면 보호기가 변경되었습니다</string>
 +    <string name="ipp_set_pl_cover">재생 목록 커버로 설정</string>
@@ -6773,7 +6775,7 @@ index 4c84fd2b..638c3111 100644
 +    <string name="ipp_scan_moved">"Перемещено: "</string>
 +</resources>
 diff --git a/build/src/res/values-zh-rCN/strings.xml b/build/src/res/values-zh-rCN/strings.xml
-index 5665bdd9..019f7c14 100644
+index 5665bdd9..67d69d79 100644
 --- a/build/src/res/values-zh-rCN/strings.xml
 +++ b/build/src/res/values-zh-rCN/strings.xml
 @@ -1,426 +1,550 @@
@@ -7508,8 +7510,8 @@ index 5665bdd9..019f7c14 100644
 +    <string name="photos_rename">重命名</string>
 +    <string name="photos_rename_failed">重命名失败</string>
 +    <string name="photos_tips">包含的所有音乐/图片/视频/文件夹将被删除，确认？</string>
-+    <string name="photos_wallpaper_desktop">设为桌面壁纸</string>
-+    <string name="photos_wallpaper_global">设为全局壁纸</string>
++    <string name="photos_wallpaper_desktop">桌面壁纸</string>
++    <string name="photos_wallpaper_global">全局壁纸</string>
 +    <string name="playlist_count_is_max">播放列表数量已达上限</string>
 +    <string name="playlist_menu_delete">删除播放列表</string>
 +    <string name="playlist_name_is_duplicate">播放列表名不能重复</string>
@@ -7699,8 +7701,8 @@ index 5665bdd9..019f7c14 100644
 +    <string name="ipp_bl_forget">忘记设备</string>
 +    <string name="ipp_bl_rename">重命名设备</string>
 +    <string name="ipp_thumb_reset">专辑缩略图已重置</string>
-+    <string name="ipp_pl_cover_photo">设为播放列表封面</string>
-+    <string name="ipp_ss_photo">设为屏幕保护</string>
++    <string name="ipp_pl_cover_photo">播放列表封面</string>
++    <string name="ipp_ss_photo">屏幕保护</string>
 +    <string name="ipp_wallpaper_set">壁纸已更新</string>
 +    <string name="ipp_ss_set">屏幕保护已更新</string>
 +    <string name="ipp_set_pl_cover">设为播放列表封面</string>
@@ -20255,7 +20257,7 @@ index 803c1e7a..c1723c60 100644
 +    <public type="xml" name="util_code_provider_paths" id="0x7f140007" />
 +</resources>
 diff --git a/build/src/res/values/strings.xml b/build/src/res/values/strings.xml
-index 71fe29d0..0856140f 100644
+index 71fe29d0..8a3b2489 100644
 --- a/build/src/res/values/strings.xml
 +++ b/build/src/res/values/strings.xml
 @@ -1,473 +1,600 @@
@@ -21082,8 +21084,8 @@ index 71fe29d0..0856140f 100644
 +    <string name="photos_rename">Rename</string>
 +    <string name="photos_rename_failed">Rename failed</string>
 +    <string name="photos_tips">All music, pictures, movies, and folders included in it will also be deleted. Are you sure?</string>
-+    <string name="photos_wallpaper_desktop">Set desktop wallpaper</string>
-+    <string name="photos_wallpaper_global">Set global wallpaper</string>
++    <string name="photos_wallpaper_desktop">Desktop wallpaper</string>
++    <string name="photos_wallpaper_global">Global wallpaper</string>
 +    <string name="playlist_count_is_max">The maximum number of playlists has reached</string>
 +    <string name="playlist_menu_delete">Delete playlist</string>
 +    <string name="playlist_name_is_duplicate">Playlist names cannot be the same</string>
@@ -21204,7 +21206,7 @@ index 71fe29d0..0856140f 100644
 +    <string name="yes">Yes</string>
 +    <string name="yes_format_message">Once formatted, all stored data will be deleted.</string>
 +    <string name="ipp_brand">better-Y</string>
-+    <string name="ipp_version">v1.2.0</string>
++    <string name="ipp_version">v1.2.0-dev1</string>
 +    <string name="ipp_settings_title">better-Y</string>
 +    <string name="ipp_on">On</string>
 +    <string name="ipp_off">Off</string>
@@ -21277,8 +21279,8 @@ index 71fe29d0..0856140f 100644
 +    <string name="ipp_bl_forget">Forget device</string>
 +    <string name="ipp_bl_rename">Rename device</string>
 +    <string name="ipp_thumb_reset">Album thumbnail reset</string>
-+    <string name="ipp_pl_cover_photo">Set playlist cover</string>
-+    <string name="ipp_ss_photo">Set screensaver</string>
++    <string name="ipp_pl_cover_photo">Playlist cover</string>
++    <string name="ipp_ss_photo">Screensaver</string>
 +    <string name="ipp_wallpaper_set">Wallpaper updated</string>
 +    <string name="ipp_ss_set">Screensaver updated</string>
 +    <string name="ipp_set_pl_cover">Set as playlist cover</string>
@@ -65290,7 +65292,7 @@ index 1a9012fb..c73c85fc 100644
      .line 687
      iget-object p1, p0, Lcom/innioasis/y1/activity/PhotosActivity$shortTop$2$1;->this$0:Lcom/innioasis/y1/activity/PhotosActivity;
 diff --git a/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity.smali b/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity.smali
-index 0688aa89..8db9c548 100644
+index 0688aa89..e413d4a9 100644
 --- a/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity.smali
 +++ b/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity.smali
 @@ -612,24 +612,23 @@
@@ -65547,7 +65549,35 @@ index 0688aa89..8db9c548 100644
      .line 620
      sget-object v0, Ltimber/log/Timber;->Forest:Ltimber/log/Timber$Forest;
  
-@@ -3403,6 +3459,9 @@
+@@ -3188,6 +3244,13 @@
+ 
+     if-ne p1, v1, :cond_7
+ 
++    # ipp: a click dropped while the grid's frame changes rows (no super here) -- see Wheel.drop
++    invoke-static {p0}, Lcom/innioasis/ipp/Wheel;->drop(Landroid/app/Activity;)Z
++
++    move-result v1
++
++    if-nez v1, :goto_2
++
+     invoke-virtual {p0}, Lcom/innioasis/y1/activity/PhotosActivity;->antiClockwise()V
+ 
+     goto :goto_2
+@@ -3202,6 +3265,13 @@
+ 
+     if-ne p1, v1, :cond_8
+ 
++    # ipp: see antiClockwise above -- Wheel.drop
++    invoke-static {p0}, Lcom/innioasis/ipp/Wheel;->drop(Landroid/app/Activity;)Z
++
++    move-result v1
++
++    if-nez v1, :goto_2
++
+     invoke-virtual {p0}, Lcom/innioasis/y1/activity/PhotosActivity;->clockwise()V
+ 
+     goto :goto_2
+@@ -3403,6 +3473,9 @@
  
      invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V
  
@@ -65557,7 +65587,7 @@ index 0688aa89..8db9c548 100644
      .line 224
      iget-object v0, p0, Lcom/innioasis/y1/activity/PhotosActivity;->nowPath:Ljava/lang/String;
  
-@@ -3429,6 +3488,17 @@
+@@ -3429,6 +3502,17 @@
      return-void
  .end method
  
@@ -67323,7 +67353,7 @@ index 19135336..ab77d471 100644
  
      move-result-object p1
 diff --git a/build/src/smali_classes2/com/innioasis/y1/activity/theme/ThemeListActivity.smali b/build/src/smali_classes2/com/innioasis/y1/activity/theme/ThemeListActivity.smali
-index 5e61f77d..0d06c77c 100644
+index 5e61f77d..34059435 100644
 --- a/build/src/smali_classes2/com/innioasis/y1/activity/theme/ThemeListActivity.smali
 +++ b/build/src/smali_classes2/com/innioasis/y1/activity/theme/ThemeListActivity.smali
 @@ -1249,6 +1249,9 @@
@@ -67394,10 +67424,10 @@ index 5e61f77d..0d06c77c 100644
  
 -    move-result v1
 +    move-result v2
++
++    add-int/lit8 v1, v2, 0x1
  
 -    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
-+    add-int/lit8 v1, v2, 0x1
-+
 +    invoke-direct {p0}, Lcom/innioasis/y1/activity/theme/ThemeListActivity;->getAdapter()Lcom/innioasis/y1/base/BaseBindingAdapter;
 +
 +    move-result-object v3
@@ -67448,14 +67478,14 @@ index 5e61f77d..0d06c77c 100644
  
 -    move-result v1
 +    move-result v2
-+
+ 
+-    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
 +    add-int/lit8 v1, v2, -0x1
 +
 +    invoke-direct {p0}, Lcom/innioasis/y1/activity/theme/ThemeListActivity;->getAdapter()Lcom/innioasis/y1/base/BaseBindingAdapter;
 +
 +    move-result-object v3
- 
--    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
++
 +    invoke-static {v0, v1, v2, v3}, Lcom/innioasis/ipp/Wheel;->follow(Landroidx/recyclerview/widget/RecyclerView;IILandroidx/recyclerview/widget/RecyclerView$Adapter;)V
  
      :cond_0
@@ -67483,7 +67513,35 @@ index 5e61f77d..0d06c77c 100644
      .line 418
      sget-object v0, Ltimber/log/Timber;->Forest:Ltimber/log/Timber$Forest;
  
-@@ -2449,6 +2465,25 @@
+@@ -2238,6 +2254,13 @@
+ 
+     if-ne p1, v1, :cond_7
+ 
++    # ipp: a click dropped while the grid's frame changes rows (no super here) -- see Wheel.drop
++    invoke-static {p0}, Lcom/innioasis/ipp/Wheel;->drop(Landroid/app/Activity;)Z
++
++    move-result v1
++
++    if-nez v1, :goto_2
++
+     invoke-virtual {p0}, Lcom/innioasis/y1/activity/theme/ThemeListActivity;->antiClockwise()V
+ 
+     goto :goto_2
+@@ -2252,6 +2275,13 @@
+ 
+     if-ne p1, v1, :cond_8
+ 
++    # ipp: see antiClockwise above -- Wheel.drop
++    invoke-static {p0}, Lcom/innioasis/ipp/Wheel;->drop(Landroid/app/Activity;)Z
++
++    move-result v1
++
++    if-nez v1, :goto_2
++
+     invoke-virtual {p0}, Lcom/innioasis/y1/activity/theme/ThemeListActivity;->clockwise()V
+ 
+     goto :goto_2
+@@ -2449,6 +2479,25 @@
  
      invoke-virtual {v0, v2}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V
  
@@ -67509,7 +67567,7 @@ index 5e61f77d..0d06c77c 100644
      .line 241
      iget-object v0, p0, Lcom/innioasis/y1/activity/theme/ThemeListActivity;->nowPath:Ljava/lang/String;
  
-@@ -2499,3 +2534,14 @@
+@@ -2499,3 +2548,14 @@
  
      return-void
  .end method

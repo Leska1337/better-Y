@@ -238,6 +238,7 @@ public final class Follow {
         try {
             leaveShuffleRow(lv);
             a.setPosition(pos);
+            if (lv instanceof RecyclerView) Bar.stand((RecyclerView) lv);   // a jump: no flight
             stopLanding();                       // never two of them correcting one list
             Land w = new Land(a, lv, pos);
             watching = w;
@@ -376,6 +377,8 @@ public final class Follow {
         leaveShuffleRow(v);
         a.setPosition(pos);
         Wheel.follow(rv, from, pos + SongRows.heads(rv), rv.getAdapter());
+        // Covered (the player on top): nobody saw the step, so the bar must not fly it on return.
+        if (!rv.hasWindowFocus()) Bar.stand(rv);
     }
 
     /**
@@ -427,7 +430,10 @@ public final class Follow {
             if (!(ad instanceof MyBaseAdapter)) return;
             free(ad);
             if (!Queue.atSource(ad)) return;
-            lv.post(new Jump((MyBaseAdapter) ad, lv));
+            Jump j = new Jump((MyBaseAdapter) ad, lv);
+            // Out of the player the list is drawn on the track from its first frame.
+            if (player) lv.getViewTreeObserver().addOnPreDrawListener(j);
+            else lv.post(j);
         } catch (Throwable t) {
         }
     }
@@ -525,7 +531,7 @@ public final class Follow {
         }
     }
 
-    private static final class Jump implements Runnable {
+    private static final class Jump implements Runnable, ViewTreeObserver.OnPreDrawListener {
         private final MyBaseAdapter a;
         private final View lv;
 
@@ -546,6 +552,18 @@ public final class Follow {
                 land(a, lv, pos);
             } catch (Throwable t) {
             }
+        }
+
+        /** Landed: this frame is cancelled and the placement is what is drawn first. */
+        @Override
+        public boolean onPreDraw() {
+            try {
+                lv.getViewTreeObserver().removeOnPreDrawListener(this);
+            } catch (Throwable t) {
+            }
+            Land before = watching;
+            run();
+            return watching == before;
         }
     }
 
