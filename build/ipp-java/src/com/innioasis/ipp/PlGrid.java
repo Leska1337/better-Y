@@ -399,7 +399,7 @@ public final class PlGrid {
         private boolean placed;
         /** When the list's draw reached the tiles: what they cost shows in a measured glide. */
         private long drawn;
-        private static final long FADE_MS = 60L;
+        private static final long FADE_MS = 45L;
         private final android.graphics.Paint fade = new android.graphics.Paint();
 
         /**

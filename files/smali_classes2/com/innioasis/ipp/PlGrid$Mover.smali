@@ -11,7 +11,7 @@
   name = "Mover"
 .end annotation
 
-.field private final static FADE_MS:J = 60L
+.field private final static FADE_MS:J = 45L
 
 .field private final static OMEGA:F = 30.0F
 
@@ -1214,7 +1214,7 @@
   :L23
   .line 671
     iget-boolean v2, v1, Lcom/innioasis/ipp/PlGrid$Mover;->placed:Z
-    const/high16 v3, 0x42700000
+    const/high16 v3, 0x42340000
     if-nez v2, :L24
   .line 672
     iget v2, v1, Lcom/innioasis/ipp/PlGrid$Mover;->fa:F
