@@ -56,8 +56,9 @@ Para ello, mantenga pulsado el botón superior sobre el tema deseado y seleccion
 Se guardan los siguientes ajustes:
 
 Reproduciendo ahora: estilo (excepto "inclinar la carátula").
-Menú: estilo, estilo y color del texto de la barra de estado.
+Menú: estilo.
 Salvapantallas: estilo (excepto "brillo").
+Barra de estado: estilo y color del texto.
 Tono de tecla: sonido.
 ---
 Para añadir un fondo de salvapantallas (screensaver), un fondo para la pantalla USB (usb), un fondo para Cover Flow (coverflow) o un icono de better-Y (logo), coloque las imágenes en la carpeta del tema y escriba sus nombres de archivo en el grupo "images" del archivo better-Y.json.

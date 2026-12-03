@@ -214,13 +214,6 @@
     const-string v8, "fixed_menu_pad"
     aput-object v8, v4, v7
     aput-object v4, v1, v5
-    new-array v4, v7, [Ljava/lang/String;
-    const-string v8, "status_bar"
-    aput-object v8, v4, v2
-    aput-object v24, v4, v5
-    const-string v8, "bar_style"
-    aput-object v8, v4, v6
-    aput-object v4, v1, v6
     const/4 v4, 6
     new-array v4, v4, [Ljava/lang/String;
     aput-object v3, v4, v2
@@ -234,7 +227,14 @@
     aput-object v3, v4, v0
     const-string v3, "ss_text_color"
     aput-object v3, v4, v11
-    aput-object v4, v1, v7
+    aput-object v4, v1, v6
+    new-array v3, v7, [Ljava/lang/String;
+    const-string v4, "status_bar"
+    aput-object v4, v3, v2
+    aput-object v24, v3, v5
+    const-string v4, "bar_style"
+    aput-object v4, v3, v6
+    aput-object v3, v1, v7
     new-array v3, v6, [Ljava/lang/String;
     const-string v4, "key_tone"
     aput-object v4, v3, v2

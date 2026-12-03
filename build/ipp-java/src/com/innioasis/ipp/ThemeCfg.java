@@ -62,8 +62,8 @@ public final class ThemeCfg {
     private static final String[][] LAYOUT = {
             {"now_playing", "icon_tint", Tint.KEY_TEXT, Tint.KEY_LYRICS, Tint.KEY_BOX},
             {"menu", MenuStyle.KEY, Preview.KEY, Pad.KEY},
-            {"status_bar", TopBar.KEY_TEXT, TopBar.KEY_STYLE},
             {"screensaver", Saver.KEY_STYLE, Saver.KEY_BG, Saver.KEY_TINT, Saver.KEY_CLOCK, Saver.KEY_TEXT},
+            {"status_bar", TopBar.KEY_TEXT, TopBar.KEY_STYLE},
             {"key_tone", THEME_SOUND}};
 
     private ThemeCfg() {}

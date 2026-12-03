@@ -59,8 +59,9 @@ To do this, press and hold the top button on the desired theme and select "Save 
 The following settings are saved:
 
 Now Playing: style (except for "tilt the cover").
-Menu: style, status bar style and text color.
+Menu: style.
 Screensaver: style (except for "brightness").
+Status bar: style and text color.
 Key tone: sound.
 ---
 To add a screensaver background (screensaver), a USB screen background (usb), a Cover Flow background (coverflow), or a better-Y icon (logo), place the images in the theme folder and enter their filenames in the "images" group of better-Y.json.
@@ -195,28 +196,6 @@ Long song titles always scroll, regardless of the setting.
 [[menu]] Menu
 
 [menu_look] Style
-
-[status_bar] Status bar
-
-[bar_text in status_bar] Status bar text color
-* Light
-* Dark
-* Theme color
-Sets the color of the menu header and the battery percentage.
-
-[bar_style in status_bar] Style
-* Default
-* Centered
-Centered moves the icons to the left edge and the section title to the middle while the battery stays on the right.
-
-[bar_icons in status_bar] Icons visibility
-* Menu header
-* Playback
-* Headphones
-* Bluetooth
-* Battery
-* Battery percentage
-Chooses which icons the status bar shows.
 
 [main_menu] Main menu
 
@@ -446,6 +425,28 @@ To switch between categories, use the left and right buttons.
 To select a value, use the scroll wheel.
 
 To save your changes, exit the menu by pressing the top button.
+
+[status_bar] Status bar
+
+[bar_text in status_bar] Status bar text color
+* Light
+* Dark
+* Theme color
+Sets the color of the menu header and the battery percentage.
+
+[bar_style in status_bar] Style
+* Default
+* Centered
+Centered moves the icons to the left edge and the section title to the middle while the battery stays on the right.
+
+[bar_icons in status_bar] Icons visibility
+* Menu header
+* Playback
+* Headphones
+* Bluetooth
+* Battery
+* Battery percentage
+Chooses which icons the status bar shows.
 
 [delete_folder] After deleting a song also delete the folder it was stored in
 When songs or albums are deleted, the folders that held them are deleted as well, if they are left empty.

@@ -56,8 +56,9 @@ Pour cela, maintenez le bouton du haut enfoncé sur le thème voulu et choisisse
 Les réglages suivants sont enregistrés :
 
 En lecture : style (sauf "incliner la pochette").
-Menu : style, style et couleur du texte de la barre d'état.
+Menu : style.
 Économiseur d'écran : style (sauf "luminosité").
+Barre d'état : style et couleur du texte.
 Sonorité des touches : son.
 ---
 Pour ajouter un fond d'économiseur d'écran (screensaver), un fond d'écran USB (usb), un fond pour Cover Flow (coverflow) ou une icône better-Y (logo), placez les images dans le dossier du thème et indiquez leurs noms de fichier dans le groupe "images" du fichier better-Y.json.

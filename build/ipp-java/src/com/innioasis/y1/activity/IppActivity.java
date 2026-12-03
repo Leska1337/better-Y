@@ -259,10 +259,6 @@ public final class IppActivity extends BaseActivity {
         if (Anim.NAV_BUILT || Anim.BUILT) l.add(new Item(TOGGLE, Anim.KEY, 0, null, null));
         if (Anim.NAV_BUILT) l.add(new Item(TOGGLE, Anim.KEY_NAV, 0, null, Anim.KEY));
         if (Anim.BUILT) l.add(new Item(TOGGLE, Anim.KEY_SCROLL, 0, null, Anim.KEY));
-        l.add(new Item(SUB, "status_bar", 0, null, null));
-        l.add(new Item(CHOICE, TopBar.KEY_TEXT, 3, null, null).in("status_bar"));
-        l.add(new Item(CHOICE, TopBar.KEY_STYLE, 2, null, null).in("status_bar"));
-        l.add(new Item(ACTION, TopBar.KEY_ICONS, TopBar.ICONS.length, null, null).in("status_bar"));
         mainMenu(l);
 
         l.add(new Item(HEADER, "metadata", 0, null, null));
@@ -286,6 +282,10 @@ public final class IppActivity extends BaseActivity {
         l.add(new Item(ACTION, Saver.KEY_STYLE, Saver.STYLES, null, Saver.KEY_ON).in("screensaver"));
         l.add(new Item(CHOICE, Saver.KEY_OFF, Saver.OFF_MS.length, null, Saver.KEY_ON).in("screensaver").wheel());
         l.add(new Item(TOGGLE, Saver.KEY_CHARGING, 0, null, Saver.KEY_ON).in("screensaver"));
+        l.add(new Item(SUB, "status_bar", 0, null, null));
+        l.add(new Item(CHOICE, TopBar.KEY_TEXT, 3, null, null).in("status_bar"));
+        l.add(new Item(CHOICE, TopBar.KEY_STYLE, 2, null, null).in("status_bar"));
+        l.add(new Item(ACTION, TopBar.KEY_ICONS, TopBar.ICONS.length, null, null).in("status_bar"));
 
         return l;
     }
