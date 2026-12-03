@@ -175,22 +175,27 @@ public final class PlGrid {
         cursor(rv, true);
     }
 
-    /** "Enable animations" off: the tiles paint the cursor themselves and the rows jump, as stock. */
+    /**
+     * "Enable animations" off: the rows jump, as stock, and the theme gallery and Playlists tiles
+     * paint the cursor themselves; the Photos frame stands on its tile, the same frame either way.
+     */
     private static void cursor(RecyclerView rv, boolean photos) {
-        if (rv == null || !Anim.on()) return;
-        Wheel.glides(rv, true);
+        if (rv == null) return;
+        boolean anim = Anim.on();
+        if (!anim && !photos) return;
+        if (anim) Wheel.glides(rv, true);
         if (movers.get(rv) == null) {
             Mover m = new Mover(photos);
             movers.put(rv, m);
             rv.addItemDecoration(m);
         }
-        rv.postDelayed(new Warm(rv), WARM_MS);
+        if (anim) rv.postDelayed(new Warm(rv), WARM_MS);
     }
 
-    /** The Photos tile's frame in place of {@code Theme.focusCard}: Mover's while it draws one. */
+    /** The Photos and wallpaper tile's frame: Mover's, the card's own only in the multi-selection. */
     public static void photoFocus(CardView card) {
         if (card == null) return;
-        if (!Anim.on() || multiMode(card.getContext())) {
+        if (multiMode(card.getContext())) {
             card.setCardBackgroundColor(Photos.focus(card.getContext()));
             return;
         }
@@ -364,7 +369,7 @@ public final class PlGrid {
         /** A click swallowed at the list's end: the frame pushes on along the row and springs back. */
         public void bump(int dir) {
             RecyclerView rv = (RecyclerView) list.get();
-            if (rv == null || !has || leg) return;
+            if (rv == null || !has || leg || !Anim.on()) return;
             lv += dir * Loop.BUMP_V;
             rv.postInvalidateOnAnimation();
         }
@@ -613,6 +618,8 @@ public final class PlGrid {
                 measure(rv);
                 int sel = cursorAt(rv);
                 if (photos) watch(a);
+                // no animations: the frame does not travel, it stands on the cursor's tile
+                if (photos && !Anim.on()) snap();
                 View tile = rv.getLayoutManager() == null ? null
                         : rv.getLayoutManager().findViewByPosition(sel);
                 long now = SystemClock.uptimeMillis();

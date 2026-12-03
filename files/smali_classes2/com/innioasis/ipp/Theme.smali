@@ -70,26 +70,26 @@
 
 .method static constructor <clinit>()V
   .registers 2
-  .line 57
+  .line 56
     new-instance v0, Ljava/util/HashMap;
     invoke-direct { v0 }, Ljava/util/HashMap;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/Theme;->CACHE:Ljava/util/HashMap;
-  .line 109
+  .line 108
     new-instance v0, Ljava/util/WeakHashMap;
     invoke-direct { v0 }, Ljava/util/WeakHashMap;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/Theme;->SCREENS:Ljava/util/WeakHashMap;
-  .line 519
+  .line 509
     const/4 v0, -1
     sput v0, Lcom/innioasis/ipp/Theme;->fitFor:I
-  .line 625
+  .line 615
     new-instance v0, Ljava/util/Hashtable;
     invoke-direct { v0 }, Ljava/util/Hashtable;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/Theme;->cfgs:Ljava/util/Hashtable;
-  .line 672
+  .line 662
     new-instance v0, Ljava/util/Hashtable;
     invoke-direct { v0 }, Ljava/util/Hashtable;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/Theme;->covers:Ljava/util/Hashtable;
-  .line 673
+  .line 663
     new-instance v0, Ljava/lang/ref/WeakReference;
     const/4 v1, 0
     invoke-direct { v0, v1 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -99,14 +99,14 @@
 
 .method public constructor <init>()V
   .registers 1
-  .line 55
+  .line 54
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
     return-void
 .end method
 
 .method static synthetic access$000()Ljava/util/Hashtable;
   .registers 1
-  .line 55
+  .line 54
     sget-object v0, Lcom/innioasis/ipp/Theme;->covers:Ljava/util/Hashtable;
     return-object v0
 .end method
@@ -115,15 +115,15 @@
   .catchall { :L0 .. :L5 } :L11
   .registers 5
   :L0
-  .line 72
+  .line 71
     sget-object v0, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v0 }, Lcom/innioasis/y1/theme/ThemeManager;->getThemeName()Ljava/lang/String;
     move-result-object v0
-  .line 73
+  .line 72
     sget-object v1, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v1 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v1
-  .line 74
+  .line 73
     const/4 v2, 1
     const/4 v3, 0
     if-eqz v0, :L1
@@ -134,7 +134,7 @@
     if-eqz v1, :L3
     const-string v0, "key_tone_sound"
     const-string v4, ""
-  .line 75
+  .line 74
     invoke-static { v1, v0, v4 }, Lcom/innioasis/ipp/Prefs;->getString(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v0
     invoke-virtual { v0 }, Ljava/lang/String;->length()I
@@ -146,10 +146,10 @@
   :L3
     const/4 v0, 0
   :L4
-  .line 77
+  .line 76
     invoke-static { }, Lcom/innioasis/ipp/Albums;->bootReady()Z
     move-result v1
-  .line 80
+  .line 79
     invoke-static { }, Lcom/innioasis/ipp/Theme;->cardMounted()Z
     move-result v4
     if-nez v4, :L7
@@ -165,7 +165,7 @@
   :L7
     const/4 v0, 1
   :L8
-  .line 81
+  .line 80
     if-eqz v0, :L9
     if-eqz v1, :L9
     goto :L10
@@ -174,9 +174,9 @@
   :L10
     return v2
   :L11
-  .line 82
+  .line 81
     move-exception v0
-  .line 83
+  .line 82
     invoke-static { }, Lcom/innioasis/ipp/Theme;->cardMounted()Z
     move-result v0
     return v0
@@ -185,18 +185,18 @@
 .method public static brightnessBar(Landroid/widget/ProgressBar;)V
   .catchall { :L0 .. :L3 } :L5
   .registers 8
-  .line 417
+  .line 407
     if-nez p0, :L0
     return-void
   :L0
-  .line 418
+  .line 408
     invoke-static { }, Lcom/innioasis/ipp/Icons;->progressColor()I
     move-result v0
-  .line 419
+  .line 409
     if-nez v0, :L1
     return-void
   :L1
-  .line 420
+  .line 410
     invoke-virtual { p0 }, Landroid/widget/ProgressBar;->getResources()Landroid/content/res/Resources;
     move-result-object v1
     invoke-virtual { v1 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
@@ -204,84 +204,84 @@
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
     const/high16 v2, 0x41200000
     mul-float v1, v1, v2
-  .line 421
+  .line 411
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
     invoke-direct { v2 }, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-  .line 422
+  .line 412
     invoke-virtual { v2, v1 }, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-  .line 423
+  .line 413
     const/4 v3, 0
     invoke-virtual { v2, v3 }, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-  .line 424
+  .line 414
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
     invoke-direct { v4 }, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-  .line 425
+  .line 415
     invoke-virtual { v4, v1 }, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-  .line 426
+  .line 416
     const/high16 v1, 0xFF000000
     or-int/2addr v1, v0
     invoke-virtual { v4, v1 }, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-  .line 427
+  .line 417
     new-instance v1, Landroid/graphics/drawable/ClipDrawable;
     const/4 v5, 3
     const/4 v6, 1
     invoke-direct { v1, v4, v5, v6 }, Landroid/graphics/drawable/ClipDrawable;-><init>(Landroid/graphics/drawable/Drawable;II)V
-  .line 429
+  .line 419
     new-instance v4, Landroid/graphics/drawable/LayerDrawable;
     const/4 v5, 2
     new-array v5, v5, [Landroid/graphics/drawable/Drawable;
     aput-object v2, v5, v3
     aput-object v1, v5, v6
     invoke-direct { v4, v5 }, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
-  .line 431
+  .line 421
     const/high16 v1, 0x01020000
     invoke-virtual { v4, v3, v1 }, Landroid/graphics/drawable/LayerDrawable;->setId(II)V
-  .line 432
+  .line 422
     const v1, 16908301
     invoke-virtual { v4, v6, v1 }, Landroid/graphics/drawable/LayerDrawable;->setId(II)V
-  .line 433
+  .line 423
     invoke-virtual { p0, v4 }, Landroid/widget/ProgressBar;->setProgressDrawable(Landroid/graphics/drawable/Drawable;)V
-  .line 434
+  .line 424
     invoke-virtual { p0 }, Landroid/widget/ProgressBar;->getParent()Landroid/view/ViewParent;
     move-result-object v1
     instance-of v1, v1, Landroid/view/ViewGroup;
     if-eqz v1, :L4
-  .line 435
+  .line 425
     invoke-virtual { p0 }, Landroid/widget/ProgressBar;->getParent()Landroid/view/ViewParent;
     move-result-object p0
     check-cast p0, Landroid/view/ViewGroup;
-  .line 436
+  .line 426
     nop
   :L2
     invoke-virtual { p0 }, Landroid/view/ViewGroup;->getChildCount()I
     move-result v1
     if-ge v3, v1, :L4
-  .line 437
+  .line 427
     invoke-virtual { p0, v3 }, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
     move-result-object v1
-  .line 438
+  .line 428
     invoke-virtual { v1 }, Ljava/lang/Object;->getClass()Ljava/lang/Class;
     move-result-object v2
     const-class v4, Landroid/view/View;
     if-ne v2, v4, :L3
-  .line 439
+  .line 429
     const v2, 16777215
     and-int/2addr v2, v0
     const/high16 v4, 0x65000000
     or-int/2addr v2, v4
     invoke-virtual { v1, v2 }, Landroid/view/View;->setBackgroundColor(I)V
   :L3
-  .line 436
+  .line 426
     add-int/lit8 v3, v3, 1
     goto :L2
   :L4
-  .line 444
+  .line 434
     goto :L6
   :L5
-  .line 443
+  .line 433
     move-exception p0
   :L6
-  .line 445
+  .line 435
     return-void
 .end method
 
@@ -292,7 +292,7 @@
   .catchall { :L10 .. :L11 } :L12
   .catchall { :L17 .. :L18 } :L19
   .registers 5
-  .line 88
+  .line 87
     sget-object v0, Lcom/innioasis/y1/utils/SDReceiver;->Companion:Lcom/innioasis/y1/utils/SDReceiver$Companion;
     invoke-virtual { v0 }, Lcom/innioasis/y1/utils/SDReceiver$Companion;->isSdcard()Z
     move-result v0
@@ -300,9 +300,9 @@
     if-nez v0, :L0
     return v1
   :L0
-  .line 89
+  .line 88
     nop
-  .line 91
+  .line 90
     const/4 v0, 0
   :L1
     new-instance v2, Ljava/io/BufferedReader;
@@ -311,123 +311,123 @@
     invoke-direct { v3, v4 }, Ljava/io/FileReader;-><init>(Ljava/lang/String;)V
     invoke-direct { v2, v3 }, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
   :L2
-  .line 92
+  .line 91
     const-string v0, " /storage/sdcard0 "
   :L3
-  .line 93
+  .line 92
     invoke-virtual { v2 }, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
     move-result-object v3
     if-eqz v3, :L9
-  .line 94
+  .line 93
     invoke-virtual { v3, v0 }, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
     move-result v3
   :L4
     if-ltz v3, :L3
-  .line 100
+  .line 99
     nop
   :L5
-  .line 102
+  .line 101
     invoke-virtual { v2 }, Ljava/io/BufferedReader;->close()V
   :L6
-  .line 104
+  .line 103
     goto :L8
   :L7
-  .line 103
+  .line 102
     move-exception v0
   :L8
-  .line 94
+  .line 93
     const/4 v0, 1
     return v0
   :L9
-  .line 96
+  .line 95
     nop
-  .line 100
+  .line 99
     nop
   :L10
-  .line 102
+  .line 101
     invoke-virtual { v2 }, Ljava/io/BufferedReader;->close()V
   :L11
-  .line 104
+  .line 103
     goto :L13
   :L12
-  .line 103
+  .line 102
     move-exception v0
   :L13
-  .line 96
+  .line 95
     return v1
   :L14
-  .line 97
+  .line 96
     move-exception v0
     move-object v0, v2
     goto :L16
   :L15
     move-exception v2
   :L16
-  .line 98
+  .line 97
     nop
-  .line 100
+  .line 99
     if-eqz v0, :L20
   :L17
-  .line 102
+  .line 101
     invoke-virtual { v0 }, Ljava/io/BufferedReader;->close()V
   :L18
-  .line 104
+  .line 103
     goto :L20
   :L19
-  .line 103
+  .line 102
     move-exception v0
   :L20
-  .line 98
+  .line 97
     return v1
 .end method
 
 .method static cfgSaved(Landroid/content/Context;Ljava/lang/String;)V
   .registers 4
-  .line 639
+  .line 629
     if-eqz p1, :L0
     sget-object v0, Lcom/innioasis/ipp/Theme;->cfgs:Ljava/util/Hashtable;
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
     invoke-virtual { v0, p1, v1 }, Ljava/util/Hashtable;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
   :L0
-  .line 640
+  .line 630
     instance-of p1, p0, Landroid/app/Activity;
     if-nez p1, :L1
     return-void
   :L1
-  .line 641
+  .line 631
     check-cast p0, Landroid/app/Activity;
     const p1, 2131362310
     invoke-virtual { p0, p1 }, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
     move-result-object p0
-  .line 642
+  .line 632
     instance-of p1, p0, Landroidx/recyclerview/widget/RecyclerView;
     if-eqz p1, :L2
     check-cast p0, Landroidx/recyclerview/widget/RecyclerView;
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
     move-result-object p1
     if-eqz p1, :L2
-  .line 643
+  .line 633
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
     move-result-object p0
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
   :L2
-  .line 645
+  .line 635
     return-void
 .end method
 
 .method public static created(Landroid/app/Activity;)V
   .registers 3
-  .line 113
+  .line 112
     sget-object v0, Lcom/innioasis/ipp/Theme;->SCREENS:Ljava/util/WeakHashMap;
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
     invoke-virtual { v0, p0, v1 }, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-  .line 114
+  .line 113
     return-void
 .end method
 
 .method private static eq(Ljava/lang/String;Ljava/lang/String;)Z
   .registers 2
-  .line 374
+  .line 373
     if-nez p0, :L1
     if-nez p1, :L0
     const/4 p0, 1
@@ -442,41 +442,17 @@
     return p0
 .end method
 
-.method public static focusCard(Landroidx/cardview/widget/CardView;)V
-  .catchall { :L0 .. :L1 } :L2
-  .registers 2
-  .line 382
-    if-nez p0, :L0
-    return-void
-  :L0
-  .line 384
-    invoke-virtual { p0 }, Landroidx/cardview/widget/CardView;->getContext()Landroid/content/Context;
-    move-result-object v0
-    invoke-static { v0 }, Lcom/innioasis/ipp/Photos;->focus(Landroid/content/Context;)I
-    move-result v0
-    invoke-virtual { p0, v0 }, Landroidx/cardview/widget/CardView;->setCardBackgroundColor(I)V
-  :L1
-  .line 386
-    goto :L3
-  :L2
-  .line 385
-    move-exception p0
-  :L3
-  .line 387
-    return-void
-.end method
-
 .method static focusColor(Landroid/content/Context;)I
   .registers 4
-  .line 391
+  .line 381
     new-instance v0, Landroid/widget/TextView;
     invoke-direct { v0, p0 }, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-  .line 392
+  .line 382
     sget-object p0, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     const v1, -12779554
     const/4 v2, 1
     invoke-virtual { p0, v0, v1, v2 }, Lcom/innioasis/y1/theme/ThemeManager;->itemSetTextColor(Landroid/widget/TextView;IZ)V
-  .line 393
+  .line 383
     invoke-virtual { v0 }, Landroid/widget/TextView;->getCurrentTextColor()I
     move-result p0
     return p0
@@ -489,15 +465,15 @@
     }
   .end annotation
   .registers 4
-  .line 157
+  .line 156
     const-class v0, Lcom/innioasis/y1/theme/ThemeManager;
     const-string v1, "bitmapCache$delegate"
     invoke-virtual { v0, v1 }, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
     move-result-object v0
-  .line 158
+  .line 157
     const/4 v1, 1
     invoke-virtual { v0, v1 }, Ljava/lang/reflect/Field;->setAccessible(Z)V
-  .line 159
+  .line 158
     const/4 v2, 0
     invoke-virtual { v0, v2 }, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v0
@@ -505,46 +481,46 @@
     invoke-interface { v0 }, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
     move-result-object v0
     check-cast v0, Lcom/innioasis/y1/theme/util/BitmapCache;
-  .line 160
+  .line 159
     invoke-virtual { v0 }, Lcom/innioasis/y1/theme/util/BitmapCache;->clear()V
-  .line 161
+  .line 160
     const-class v2, Lcom/innioasis/y1/theme/util/BitmapCache;
     const-string v3, "weakCache"
     invoke-virtual { v2, v3 }, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
     move-result-object v2
-  .line 162
+  .line 161
     invoke-virtual { v2, v1 }, Ljava/lang/reflect/Field;->setAccessible(Z)V
-  .line 163
+  .line 162
     invoke-virtual { v2, v0 }, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v0
     check-cast v0, Ljava/util/Map;
     invoke-interface { v0 }, Ljava/util/Map;->clear()V
-  .line 164
+  .line 163
     return-void
 .end method
 
 .method public static fullHint(Landroid/widget/ImageView;Landroid/widget/TextView;)V
   .registers 2
-  .line 495
+  .line 485
     if-nez p1, :L0
     return-void
   :L0
-  .line 496
+  .line 486
     invoke-static { p1 }, Lcom/innioasis/ipp/Theme;->tileName(Landroid/widget/TextView;)V
-  .line 497
+  .line 487
     if-eqz p0, :L1
     invoke-virtual { p1 }, Landroid/widget/TextView;->getCurrentTextColor()I
     move-result p1
     invoke-static { p0, p1 }, Lcom/innioasis/ipp/Icons;->menu(Landroid/widget/ImageView;I)V
   :L1
-  .line 498
+  .line 488
     return-void
 .end method
 
 .method public static fullShown(Landroid/view/View;)V
   .catchall { :L0 .. :L4 } :L5
   .registers 3
-  .line 471
+  .line 461
     if-eqz p0, :L7
   :L0
     invoke-virtual { p0 }, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -553,16 +529,16 @@
     if-nez v0, :L1
     goto :L7
   :L1
-  .line 472
+  .line 462
     invoke-virtual { p0 }, Landroid/view/View;->getParent()Landroid/view/ViewParent;
     move-result-object v0
     check-cast v0, Landroid/view/View;
     const v1, 2131362310
     invoke-virtual { v0, v1 }, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v0
-  .line 473
+  .line 463
     if-eqz v0, :L4
-  .line 474
+  .line 464
     invoke-virtual { p0 }, Landroid/view/View;->getVisibility()I
     move-result p0
     if-nez p0, :L2
@@ -573,38 +549,38 @@
   :L3
     invoke-virtual { v0, p0 }, Landroid/view/View;->setVisibility(I)V
   :L4
-  .line 477
+  .line 467
     goto :L6
   :L5
-  .line 476
+  .line 466
     move-exception p0
   :L6
-  .line 478
+  .line 468
     return-void
   :L7
-  .line 471
+  .line 461
     return-void
 .end method
 
 .method public static galleryLeft(Landroid/app/Activity;)V
   .registers 3
-  .line 702
+  .line 692
     sget-object v0, Lcom/innioasis/ipp/Theme;->covers:Ljava/util/Hashtable;
     invoke-virtual { v0 }, Ljava/util/Hashtable;->clear()V
-  .line 703
+  .line 693
     new-instance v0, Ljava/lang/ref/WeakReference;
     const/4 v1, 0
     invoke-direct { v0, v1 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
     sput-object v0, Lcom/innioasis/ipp/Theme;->coversFor:Ljava/lang/ref/WeakReference;
-  .line 704
+  .line 694
     invoke-static { p0 }, Lcom/innioasis/ipp/Thumbs;->left(Landroid/app/Activity;)V
-  .line 705
+  .line 695
     return-void
 .end method
 
 .method private static hasCfg(Ljava/lang/String;)Z
   .registers 4
-  .line 628
+  .line 618
     if-eqz p0, :L2
     invoke-virtual { p0 }, Ljava/lang/String;->trim()Ljava/lang/String;
     move-result-object v0
@@ -613,14 +589,14 @@
     if-nez v0, :L0
     goto :L2
   :L0
-  .line 629
+  .line 619
     sget-object v0, Lcom/innioasis/ipp/Theme;->cfgs:Ljava/util/Hashtable;
     invoke-virtual { v0, p0 }, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v1
     check-cast v1, Ljava/lang/Boolean;
-  .line 630
+  .line 620
     if-nez v1, :L1
-  .line 631
+  .line 621
     new-instance v1, Ljava/io/File;
     const-string v2, "config_better-Y.json"
     invoke-direct { v1, p0, v2 }, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
@@ -628,15 +604,15 @@
     move-result v1
     invoke-static { v1 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
     move-result-object v1
-  .line 632
+  .line 622
     invoke-virtual { v0, p0, v1 }, Ljava/util/Hashtable;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
   :L1
-  .line 634
+  .line 624
     invoke-virtual { v1 }, Ljava/lang/Boolean;->booleanValue()Z
     move-result p0
     return p0
   :L2
-  .line 628
+  .line 618
     const/4 p0, 0
     return p0
 .end method
@@ -644,35 +620,35 @@
 .method public static hasFileIcon(Z)Z
   .catchall { :L0 .. :L7 } :L8
   .registers 6
-  .line 282
+  .line 281
     const/4 v0, 0
   :L0
     sget-object v1, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v1 }, Lcom/innioasis/y1/theme/ThemeManager;->getThemeName()Ljava/lang/String;
     move-result-object v1
-  .line 283
+  .line 282
     sget-object v2, Lcom/innioasis/ipp/Theme;->fileIconsFor:Ljava/lang/String;
     invoke-static { v1, v2 }, Lcom/innioasis/ipp/Theme;->eq(Ljava/lang/String;Ljava/lang/String;)Z
     move-result v2
     if-nez v2, :L5
-  .line 284
+  .line 283
     nop
-  .line 285
+  .line 284
     if-eqz v1, :L3
     invoke-virtual { v1 }, Ljava/lang/String;->length()I
     move-result v2
     if-eqz v2, :L3
-  .line 286
+  .line 285
     new-instance v2, Ljava/io/File;
     const-string v3, "/storage/sdcard0/Themes"
     invoke-direct { v2, v3, v1 }, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-  .line 287
+  .line 286
     sget-object v3, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v2 }, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v4
     invoke-virtual { v3, v4 }, Lcom/innioasis/y1/theme/ThemeManager;->getConfig(Ljava/lang/String;)Lcom/innioasis/y1/theme/ThemeConfig;
     move-result-object v3
-  .line 288
+  .line 287
     if-nez v3, :L1
     const/4 v3, 0
     goto :L2
@@ -680,31 +656,31 @@
     invoke-virtual { v3 }, Lcom/innioasis/y1/theme/ThemeConfig;->getFileConfig()Lcom/innioasis/y1/theme/config/FileConfig;
     move-result-object v3
   :L2
-  .line 289
+  .line 288
     if-eqz v3, :L3
-  .line 290
+  .line 289
     invoke-virtual { v3 }, Lcom/innioasis/y1/theme/config/FileConfig;->getFolderIcon()Ljava/lang/String;
     move-result-object v4
     invoke-static { v2, v4 }, Lcom/innioasis/ipp/Theme;->shipped(Ljava/io/File;Ljava/lang/String;)Z
     move-result v4
-  .line 291
+  .line 290
     invoke-virtual { v3 }, Lcom/innioasis/y1/theme/config/FileConfig;->getMusicIcon()Ljava/lang/String;
     move-result-object v3
     invoke-static { v2, v3 }, Lcom/innioasis/ipp/Theme;->shipped(Ljava/io/File;Ljava/lang/String;)Z
     move-result v2
     goto :L4
   :L3
-  .line 294
+  .line 293
     const/4 v2, 0
     const/4 v4, 0
   :L4
     sput-boolean v4, Lcom/innioasis/ipp/Theme;->folderIcon:Z
-  .line 295
+  .line 294
     sput-boolean v2, Lcom/innioasis/ipp/Theme;->musicIcon:Z
-  .line 296
+  .line 295
     sput-object v1, Lcom/innioasis/ipp/Theme;->fileIconsFor:Ljava/lang/String;
   :L5
-  .line 298
+  .line 297
     if-eqz p0, :L6
     sget-boolean p0, Lcom/innioasis/ipp/Theme;->folderIcon:Z
     goto :L7
@@ -713,59 +689,59 @@
   :L7
     return p0
   :L8
-  .line 299
+  .line 298
     move-exception p0
-  .line 300
+  .line 299
     return v0
 .end method
 
 .method private static height(Landroid/view/View;I)V
   .registers 4
-  .line 578
+  .line 568
     invoke-virtual { p0 }, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
     move-result-object v0
-  .line 579
+  .line 569
     if-eqz v0, :L1
     iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
     if-ne v1, p1, :L0
     goto :L1
   :L0
-  .line 580
+  .line 570
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
-  .line 581
+  .line 571
     invoke-virtual { p0, v0 }, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-  .line 582
+  .line 572
     return-void
   :L1
-  .line 579
+  .line 569
     return-void
 .end method
 
 .method static landed(Landroid/view/View;)V
   .registers 3
-  .line 260
+  .line 259
     if-nez p0, :L0
     return-void
   :L0
-  .line 262
+  .line 261
     sget-object v0, Lcom/innioasis/ipp/Theme;->probe:Landroid/view/View;
     const/4 v1, 0
     if-ne p0, v0, :L1
-  .line 263
+  .line 262
     sput-object v1, Lcom/innioasis/ipp/Theme;->painted:Ljava/lang/Boolean;
-  .line 264
+  .line 263
     sget-object p0, Lcom/innioasis/ipp/Theme;->watch:Ljava/lang/Runnable;
     goto :L2
   :L1
-  .line 265
+  .line 264
     sget-object v0, Lcom/innioasis/ipp/Theme;->menuProbe:Landroid/view/View;
     if-ne p0, v0, :L4
-  .line 266
+  .line 265
     sput-object v1, Lcom/innioasis/ipp/Theme;->menuPainted:Ljava/lang/Boolean;
-  .line 267
+  .line 266
     sget-object p0, Lcom/innioasis/ipp/Theme;->menuWatch:Ljava/lang/Runnable;
   :L2
-  .line 272
+  .line 271
     if-eqz p0, :L3
     new-instance v0, Landroid/os/Handler;
     invoke-static { }, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -773,31 +749,31 @@
     invoke-direct { v0, v1 }, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
     invoke-virtual { v0, p0 }, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
   :L3
-  .line 273
+  .line 272
     return-void
   :L4
-  .line 269
+  .line 268
     return-void
 .end method
 
 .method private static markBitmap(Landroid/widget/ImageView;)Landroid/graphics/Bitmap;
   .registers 5
-  .line 652
+  .line 642
     sget-object v0, Lcom/innioasis/ipp/Theme;->logo:Landroid/graphics/Bitmap;
     if-eqz v0, :L0
     return-object v0
   :L0
-  .line 653
+  .line 643
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
     move-result-object v0
-  .line 654
+  .line 644
     if-eqz v0, :L1
     iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
     if-lez v1, :L1
     iget v0, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
     goto :L2
   :L1
-  .line 655
+  .line 645
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getResources()Landroid/content/res/Resources;
     move-result-object v0
     invoke-virtual { v0 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
@@ -807,30 +783,30 @@
     mul-float v0, v0, v1
     float-to-int v0, v0
   :L2
-  .line 656
+  .line 646
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
     invoke-direct { v1 }, Landroid/graphics/BitmapFactory$Options;-><init>()V
-  .line 657
+  .line 647
     const/4 v2, 0
     iput-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
-  .line 658
+  .line 648
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getResources()Landroid/content/res/Resources;
     move-result-object p0
     const v2, 2131231141
     invoke-static { p0, v2, v1 }, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;ILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
     move-result-object p0
-  .line 659
+  .line 649
     if-nez p0, :L3
     const/4 p0, 0
     return-object p0
   :L3
-  .line 660
+  .line 650
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->getWidth()I
     move-result v1
     mul-int/lit8 v2, v0, 2
     const/4 v3, 1
     if-lt v1, v2, :L5
-  .line 661
+  .line 651
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->getWidth()I
     move-result v1
     div-int/lit8 v1, v1, 2
@@ -839,39 +815,39 @@
     div-int/lit8 v2, v2, 2
     invoke-static { p0, v1, v2, v3 }, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
     move-result-object v1
-  .line 662
+  .line 652
     if-eq v1, p0, :L4
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->recycle()V
   :L4
-  .line 663
+  .line 653
     nop
-  .line 664
+  .line 654
     move-object p0, v1
     goto :L3
   :L5
-  .line 665
+  .line 655
     invoke-static { p0, v0, v0, v3 }, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
     move-result-object v0
-  .line 666
+  .line 656
     if-eq v0, p0, :L6
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->recycle()V
   :L6
-  .line 667
+  .line 657
     sput-object v0, Lcom/innioasis/ipp/Theme;->logo:Landroid/graphics/Bitmap;
-  .line 668
+  .line 658
     return-object v0
 .end method
 
 .method public static menuRowsPainted()Z
   .catchall { :L0 .. :L4 } :L5
   .registers 4
-  .line 220
+  .line 219
     const/4 v0, 0
   :L0
     sget-object v1, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v1 }, Lcom/innioasis/y1/theme/ThemeManager;->getThemeName()Ljava/lang/String;
     move-result-object v1
-  .line 221
+  .line 220
     sget-object v2, Lcom/innioasis/ipp/Theme;->menuPainted:Ljava/lang/Boolean;
     if-eqz v2, :L1
     sget-object v2, Lcom/innioasis/ipp/Theme;->menuPaintedFor:Ljava/lang/String;
@@ -883,79 +859,79 @@
     move-result v0
     return v0
   :L1
-  .line 222
+  .line 221
     sget-object v2, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v2 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v2
-  .line 223
+  .line 222
     if-nez v2, :L2
     return v0
   :L2
-  .line 224
+  .line 223
     sget-object v3, Lcom/innioasis/ipp/Theme;->menuProbe:Landroid/view/View;
     if-nez v3, :L3
     new-instance v3, Landroid/view/View;
     invoke-direct { v3, v2 }, Landroid/view/View;-><init>(Landroid/content/Context;)V
     sput-object v3, Lcom/innioasis/ipp/Theme;->menuProbe:Landroid/view/View;
   :L3
-  .line 225
+  .line 224
     sget-object v2, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     sget-object v3, Lcom/innioasis/ipp/Theme;->menuProbe:Landroid/view/View;
     invoke-virtual { v2, v3, v0, v0 }, Lcom/innioasis/y1/theme/ThemeManager;->menuItemSetBackground(Landroid/view/View;IZ)V
-  .line 226
+  .line 225
     sget-object v2, Lcom/innioasis/ipp/Theme;->menuProbe:Landroid/view/View;
     invoke-virtual { v2 }, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
     move-result-object v2
     invoke-static { v2 }, Lcom/innioasis/ipp/Theme;->opaque(Landroid/graphics/drawable/Drawable;)Z
     move-result v2
-  .line 227
+  .line 226
     invoke-static { v2 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
     move-result-object v3
     sput-object v3, Lcom/innioasis/ipp/Theme;->menuPainted:Ljava/lang/Boolean;
-  .line 228
+  .line 227
     sput-object v1, Lcom/innioasis/ipp/Theme;->menuPaintedFor:Ljava/lang/String;
   :L4
-  .line 229
+  .line 228
     return v2
   :L5
-  .line 230
+  .line 229
     move-exception v1
-  .line 231
+  .line 230
     return v0
 .end method
 
 .method public static menuSelectedColor()I
   .catchall { :L0 .. :L9 } :L10
   .registers 5
-  .line 318
+  .line 317
     const v0, -16714241
   :L0
     sget-object v1, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v1 }, Lcom/innioasis/y1/theme/ThemeManager;->getThemeName()Ljava/lang/String;
     move-result-object v1
-  .line 319
+  .line 318
     sget-object v2, Lcom/innioasis/ipp/Theme;->menuSelFor:Ljava/lang/String;
     invoke-static { v1, v2 }, Lcom/innioasis/ipp/Theme;->eq(Ljava/lang/String;Ljava/lang/String;)Z
     move-result v2
     if-nez v2, :L8
-  .line 320
+  .line 319
     nop
-  .line 321
+  .line 320
     if-eqz v1, :L6
     invoke-virtual { v1 }, Ljava/lang/String;->length()I
     move-result v2
     if-eqz v2, :L6
-  .line 322
+  .line 321
     new-instance v2, Ljava/io/File;
     const-string v3, "/storage/sdcard0/Themes"
     invoke-direct { v2, v3, v1 }, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-  .line 323
+  .line 322
     sget-object v3, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v2 }, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v4
     invoke-virtual { v3, v4 }, Lcom/innioasis/y1/theme/ThemeManager;->getConfig(Ljava/lang/String;)Lcom/innioasis/y1/theme/ThemeConfig;
     move-result-object v3
-  .line 324
+  .line 323
     const/4 v4, 0
     if-nez v3, :L1
     move-object v3, v4
@@ -964,58 +940,58 @@
     invoke-virtual { v3 }, Lcom/innioasis/y1/theme/ThemeConfig;->getMenuConfig()Lcom/innioasis/y1/theme/config/MenuConfig;
     move-result-object v3
   :L2
-  .line 325
+  .line 324
     if-nez v3, :L3
     goto :L4
   :L3
     invoke-virtual { v3 }, Lcom/innioasis/y1/theme/config/MenuConfig;->getMenuItemSelectedBackground()Ljava/lang/String;
     move-result-object v4
   :L4
-  .line 326
+  .line 325
     invoke-static { v2, v4 }, Lcom/innioasis/ipp/Theme;->shipped(Ljava/io/File;Ljava/lang/String;)Z
     move-result v2
     if-eqz v2, :L5
-  .line 327
+  .line 326
     const/4 v2, 0
     goto :L7
   :L5
-  .line 328
+  .line 327
     if-eqz v4, :L6
-  .line 329
+  .line 328
     invoke-static { v4 }, Lcom/innioasis/ipp/Theme;->parseColor(Ljava/lang/String;)Ljava/lang/Integer;
     move-result-object v2
-  .line 330
+  .line 329
     if-eqz v2, :L6
     invoke-virtual { v2 }, Ljava/lang/Integer;->intValue()I
     move-result v2
     goto :L7
   :L6
-  .line 333
+  .line 332
     const v2, -16714241
   :L7
     sput v2, Lcom/innioasis/ipp/Theme;->menuSel:I
-  .line 334
+  .line 333
     sput-object v1, Lcom/innioasis/ipp/Theme;->menuSelFor:Ljava/lang/String;
   :L8
-  .line 336
+  .line 335
     sget v0, Lcom/innioasis/ipp/Theme;->menuSel:I
   :L9
     return v0
   :L10
-  .line 337
+  .line 336
     move-exception v1
-  .line 338
+  .line 337
     return v0
 .end method
 
 .method private static opaque(Landroid/graphics/drawable/Drawable;)Z
   .registers 12
-  .line 352
+  .line 351
     const/4 v0, 0
     if-nez p0, :L0
     return v0
   :L0
-  .line 353
+  .line 352
     instance-of v1, p0, Landroid/graphics/drawable/ColorDrawable;
     const/16 v2, 128
     const/4 v3, 1
@@ -1030,49 +1006,49 @@
   :L1
     return v0
   :L2
-  .line 354
+  .line 353
     instance-of v1, p0, Landroid/graphics/drawable/BitmapDrawable;
     if-eqz v1, :L13
-  .line 355
+  .line 354
     check-cast p0, Landroid/graphics/drawable/BitmapDrawable;
     invoke-virtual { p0 }, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
     move-result-object p0
-  .line 356
+  .line 355
     if-eqz p0, :L12
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->isRecycled()Z
     move-result v1
     if-eqz v1, :L3
     goto :L12
   :L3
-  .line 357
+  .line 356
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->hasAlpha()Z
     move-result v1
     if-nez v1, :L4
     return v3
   :L4
-  .line 358
+  .line 357
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->getWidth()I
     move-result v1
     invoke-virtual { p0 }, Landroid/graphics/Bitmap;->getHeight()I
     move-result v4
-  .line 359
+  .line 358
     if-lez v1, :L11
     if-gtz v4, :L5
     goto :L11
   :L5
-  .line 361
+  .line 360
     nop
-  .line 362
+  .line 361
     const/4 v5, 0
     const/4 v6, 0
   :L6
     const/4 v7, 3
     if-ge v5, v7, :L9
-  .line 363
+  .line 362
     const/4 v8, 0
   :L7
     if-ge v8, v7, :L8
-  .line 364
+  .line 363
     add-int/lit8 v9, v1, -1
     mul-int v9, v9, v8
     div-int/lit8 v9, v9, 2
@@ -1084,28 +1060,28 @@
     invoke-static { v9 }, Landroid/graphics/Color;->alpha(I)I
     move-result v9
     add-int/2addr v6, v9
-  .line 363
+  .line 362
     add-int/lit8 v8, v8, 1
     goto :L7
   :L8
-  .line 362
+  .line 361
     add-int/lit8 v5, v5, 1
     goto :L6
   :L9
-  .line 367
+  .line 366
     div-int/lit8 v6, v6, 9
     if-lt v6, v2, :L10
     const/4 v0, 1
   :L10
     return v0
   :L11
-  .line 359
+  .line 358
     return v0
   :L12
-  .line 356
+  .line 355
     return v0
   :L13
-  .line 370
+  .line 369
     invoke-virtual { p0 }, Landroid/graphics/drawable/Drawable;->getOpacity()I
     move-result p0
     const/4 v1, -1
@@ -1118,12 +1094,12 @@
 .method public static parseColor(Ljava/lang/String;)Ljava/lang/Integer;
   .catchall { :L2 .. :L3 } :L4
   .registers 4
-  .line 168
+  .line 167
     const/4 v0, 0
     if-nez p0, :L0
     return-object v0
   :L0
-  .line 169
+  .line 168
     sget-object v1, Lcom/innioasis/ipp/Theme;->CACHE:Ljava/util/HashMap;
     invoke-virtual { v1, p0 }, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
     move-result v2
@@ -1133,33 +1109,33 @@
     check-cast p0, Ljava/lang/Integer;
     return-object p0
   :L1
-  .line 170
+  .line 169
     nop
-  .line 171
+  .line 170
     invoke-virtual { p0 }, Ljava/lang/String;->trim()Ljava/lang/String;
     move-result-object v1
     invoke-virtual { v1 }, Ljava/lang/String;->length()I
     move-result v1
     if-eqz v1, :L5
   :L2
-  .line 173
+  .line 172
     invoke-static { p0 }, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
     move-result v1
     invoke-static { v1 }, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
     move-result-object v0
   :L3
-  .line 176
+  .line 175
     goto :L5
   :L4
-  .line 174
+  .line 173
     move-exception v1
-  .line 175
+  .line 174
     nop
   :L5
-  .line 178
+  .line 177
     sget-object v1, Lcom/innioasis/ipp/Theme;->CACHE:Ljava/util/HashMap;
     invoke-virtual { v1, p0, v0 }, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-  .line 179
+  .line 178
     return-object v0
 .end method
 
@@ -1167,44 +1143,44 @@
   .catchall { :L0 .. :L4 } :L5
   .registers 4
   :L0
-  .line 130
+  .line 129
     invoke-static { }, Lcom/innioasis/ipp/Theme;->forgetBitmaps()V
-  .line 131
+  .line 130
     invoke-static { }, Lcom/innioasis/ipp/MenuStyle;->themeChanged()V
-  .line 132
+  .line 131
     invoke-static { }, Lcom/innioasis/ipp/Icons;->themeChanged()V
-  .line 133
+  .line 132
     invoke-static { }, Lcom/innioasis/ipp/Saver;->themeChanged()V
-  .line 134
+  .line 133
     sget-object v0, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v0 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v0
-  .line 135
+  .line 134
     new-instance v1, Landroid/content/Intent;
     const-class v2, Lcom/innioasis/y1/activity/SplashActivity;
     invoke-direct { v1, v0, v2 }, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-  .line 136
+  .line 135
     const/high16 v2, 0x10000000
     invoke-virtual { v1, v2 }, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-  .line 137
+  .line 136
     invoke-virtual { v0, v1 }, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-  .line 138
+  .line 137
     sget-object v0, Lcom/innioasis/ipp/Theme;->SCREENS:Ljava/util/WeakHashMap;
     invoke-virtual { v0 }, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
     move-result-object v1
     invoke-interface { v1 }, Ljava/util/Set;->toArray()[Ljava/lang/Object;
     move-result-object v1
-  .line 139
+  .line 138
     invoke-virtual { v0 }, Ljava/util/WeakHashMap;->clear()V
-  .line 140
+  .line 139
     const/4 v0, 0
   :L1
     array-length v2, v1
     if-ge v0, v2, :L3
-  .line 141
+  .line 140
     aget-object v2, v1, v0
     check-cast v2, Landroid/app/Activity;
-  .line 142
+  .line 141
     if-eqz v2, :L2
     instance-of v3, v2, Lcom/innioasis/y1/activity/SplashActivity;
     if-nez v3, :L2
@@ -1213,11 +1189,11 @@
     if-nez v3, :L2
     invoke-virtual { v2 }, Landroid/app/Activity;->finish()V
   :L2
-  .line 140
+  .line 139
     add-int/lit8 v0, v0, 1
     goto :L1
   :L3
-  .line 144
+  .line 143
     new-instance v0, Ljava/lang/StringBuilder;
     invoke-direct { v0 }, Ljava/lang/StringBuilder;-><init>()V
     const-string v1, "theme: "
@@ -1235,12 +1211,12 @@
     move-result-object v0
     invoke-static { v0 }, Lcom/innioasis/ipp/Diag;->note(Ljava/lang/String;)V
   :L4
-  .line 148
+  .line 147
     goto :L6
   :L5
-  .line 145
+  .line 144
     move-exception v0
-  .line 146
+  .line 145
     new-instance v1, Ljava/lang/StringBuilder;
     invoke-direct { v1 }, Ljava/lang/StringBuilder;-><init>()V
     const-string v2, "Theme.relaunch: "
@@ -1251,17 +1227,17 @@
     invoke-virtual { v0 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v0
     invoke-static { v0 }, Lcom/innioasis/ipp/Diag;->note(Ljava/lang/String;)V
-  .line 147
+  .line 146
     const/4 v0, 1
     invoke-static { v0 }, Lcom/blankj/utilcode/util/AppUtils;->relaunchApp(Z)V
   :L6
-  .line 149
+  .line 148
     return-void
 .end method
 
 .method public static rowBackground()Landroid/graphics/drawable/Drawable;
   .registers 1
-  .line 207
+  .line 206
     invoke-static { }, Lcom/innioasis/ipp/Theme;->rowsPainted()Z
     move-result v0
     if-eqz v0, :L0
@@ -1279,13 +1255,13 @@
 .method public static rowsPainted()Z
   .catchall { :L0 .. :L4 } :L5
   .registers 5
-  .line 189
+  .line 188
     const/4 v0, 0
   :L0
     sget-object v1, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     invoke-virtual { v1 }, Lcom/innioasis/y1/theme/ThemeManager;->getThemeName()Ljava/lang/String;
     move-result-object v1
-  .line 191
+  .line 190
     sget-object v2, Lcom/innioasis/ipp/Theme;->painted:Ljava/lang/Boolean;
     if-eqz v2, :L1
     sget-object v2, Lcom/innioasis/ipp/Theme;->paintedFor:Ljava/lang/String;
@@ -1297,51 +1273,51 @@
     move-result v0
     return v0
   :L1
-  .line 192
+  .line 191
     sget-object v2, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v2 }, Lcom/innioasis/y1/Y1Application$Companion;->getAppContext()Landroid/content/Context;
     move-result-object v2
-  .line 193
+  .line 192
     if-nez v2, :L2
     return v0
   :L2
-  .line 194
+  .line 193
     sget-object v3, Lcom/innioasis/ipp/Theme;->probe:Landroid/view/View;
     if-nez v3, :L3
     new-instance v3, Landroid/view/View;
     invoke-direct { v3, v2 }, Landroid/view/View;-><init>(Landroid/content/Context;)V
     sput-object v3, Lcom/innioasis/ipp/Theme;->probe:Landroid/view/View;
   :L3
-  .line 195
+  .line 194
     sget-object v2, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     sget-object v3, Lcom/innioasis/ipp/Theme;->probe:Landroid/view/View;
     const v4, 2131231044
     invoke-virtual { v2, v3, v4, v0 }, Lcom/innioasis/y1/theme/ThemeManager;->itemSetBackground(Landroid/view/View;IZ)V
-  .line 196
+  .line 195
     sget-object v2, Lcom/innioasis/ipp/Theme;->probe:Landroid/view/View;
     invoke-virtual { v2 }, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
     move-result-object v2
     invoke-static { v2 }, Lcom/innioasis/ipp/Theme;->opaque(Landroid/graphics/drawable/Drawable;)Z
     move-result v2
-  .line 197
+  .line 196
     invoke-static { v2 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
     move-result-object v3
     sput-object v3, Lcom/innioasis/ipp/Theme;->painted:Ljava/lang/Boolean;
-  .line 198
+  .line 197
     sput-object v1, Lcom/innioasis/ipp/Theme;->paintedFor:Ljava/lang/String;
   :L4
-  .line 199
+  .line 198
     return v2
   :L5
-  .line 200
+  .line 199
     move-exception v1
-  .line 201
+  .line 200
     return v0
 .end method
 
 .method static screens()[Ljava/lang/Object;
   .registers 1
-  .line 118
+  .line 117
     sget-object v0, Lcom/innioasis/ipp/Theme;->SCREENS:Ljava/util/WeakHashMap;
     invoke-virtual { v0 }, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
     move-result-object v0
@@ -1353,49 +1329,49 @@
 .method public static settingRow(Lcom/innioasis/y1/databinding/ItemSettingBinding;Z)V
   .catchall { :L2 .. :L3 } :L4
   .registers 5
-  .line 398
+  .line 388
     if-nez p0, :L0
     return-void
   :L0
-  .line 400
+  .line 390
     if-eqz p1, :L1
     const v0, -12779554
     goto :L2
   :L1
     const/4 v0, -1
   :L2
-  .line 401
+  .line 391
     sget-object v1, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     iget-object v2, p0, Lcom/innioasis/y1/databinding/ItemSettingBinding;->title:Landroid/widget/TextView;
     invoke-virtual { v1, v2, v0, p1 }, Lcom/innioasis/y1/theme/ThemeManager;->itemSetTextColor(Landroid/widget/TextView;IZ)V
-  .line 402
+  .line 392
     sget-object v1, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     iget-object v2, p0, Lcom/innioasis/y1/databinding/ItemSettingBinding;->text:Landroid/widget/TextView;
     invoke-virtual { v1, v2, v0, p1 }, Lcom/innioasis/y1/theme/ThemeManager;->itemSetTextColor(Landroid/widget/TextView;IZ)V
-  .line 404
+  .line 394
     if-nez p1, :L3
     iget-object p1, p0, Lcom/innioasis/y1/databinding/ItemSettingBinding;->arrow:Landroid/widget/ImageView;
     invoke-virtual { p1 }, Landroid/widget/ImageView;->getVisibility()I
     move-result p1
     if-nez p1, :L3
-  .line 405
+  .line 395
     iget-object p0, p0, Lcom/innioasis/y1/databinding/ItemSettingBinding;->arrow:Landroid/widget/ImageView;
     const/4 p1, 4
     invoke-virtual { p0, p1 }, Landroid/widget/ImageView;->setVisibility(I)V
   :L3
-  .line 408
+  .line 398
     goto :L5
   :L4
-  .line 407
+  .line 397
     move-exception p0
   :L5
-  .line 409
+  .line 399
     return-void
 .end method
 
 .method private static shipped(Ljava/io/File;Ljava/lang/String;)Z
   .registers 3
-  .line 346
+  .line 345
     if-eqz p1, :L0
     invoke-virtual { p1 }, Ljava/lang/String;->length()I
     move-result v0
@@ -1415,10 +1391,10 @@
 
 .method private static side(Landroid/view/View;I)V
   .registers 4
-  .line 570
+  .line 560
     invoke-virtual { p0 }, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
     move-result-object v0
-  .line 571
+  .line 561
     if-eqz v0, :L1
     iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
     if-ne v1, p1, :L0
@@ -1426,22 +1402,22 @@
     if-ne v1, p1, :L0
     goto :L1
   :L0
-  .line 572
+  .line 562
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
-  .line 573
+  .line 563
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
-  .line 574
+  .line 564
     invoke-virtual { p0, v0 }, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-  .line 575
+  .line 565
     return-void
   :L1
-  .line 571
+  .line 561
     return-void
 .end method
 
 .method public static tileCardSide()I
   .registers 2
-  .line 507
+  .line 497
     sget v0, Lcom/innioasis/ipp/Theme;->fitSide:I
     const/4 v1, 6
     if-le v0, v1, :L0
@@ -1455,12 +1431,12 @@
 
 .method public static tileCover(Landroid/widget/ImageView;Ljava/lang/String;)Z
   .registers 6
-  .line 591
+  .line 581
     const/4 v0, 0
     if-nez p0, :L0
     return v0
   :L0
-  .line 592
+  .line 582
     const/4 v1, 0
     if-nez p1, :L1
     move-object v2, v1
@@ -1471,23 +1447,23 @@
     move-result-object v2
     check-cast v2, Landroid/graphics/Bitmap;
   :L2
-  .line 593
+  .line 583
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getTag()Ljava/lang/Object;
     move-result-object v3
-  .line 594
+  .line 584
     if-eqz v3, :L5
     invoke-virtual { v3, p1 }, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
     move-result v3
     if-nez v3, :L3
     goto :L5
   :L3
-  .line 596
+  .line 586
     if-eqz v2, :L8
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
     move-result-object v1
     instance-of v1, v1, Landroid/graphics/drawable/BitmapDrawable;
     if-eqz v1, :L4
-  .line 597
+  .line 587
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
     move-result-object v1
     check-cast v1, Landroid/graphics/drawable/BitmapDrawable;
@@ -1495,7 +1471,7 @@
     move-result-object v1
     if-eq v1, v2, :L8
   :L4
-  .line 599
+  .line 589
     new-instance v1, Landroid/graphics/drawable/BitmapDrawable;
     invoke-virtual { p0 }, Landroid/widget/ImageView;->getResources()Landroid/content/res/Resources;
     move-result-object v3
@@ -1503,7 +1479,7 @@
     invoke-virtual { p0, v1 }, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
     goto :L8
   :L5
-  .line 595
+  .line 585
     if-nez v2, :L6
     goto :L7
   :L6
@@ -1514,9 +1490,9 @@
   :L7
     invoke-virtual { p0, v1 }, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
   :L8
-  .line 601
+  .line 591
     invoke-virtual { p0, p1 }, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
-  .line 602
+  .line 592
     if-eqz v2, :L9
     const/4 v0, 1
   :L9
@@ -1526,22 +1502,22 @@
 .method public static tileFit(Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;)V
   .catchall { :L0 .. :L5 } :L6
   .registers 9
-  .line 527
+  .line 517
     if-eqz p0, :L8
     if-eqz p1, :L8
     if-nez p2, :L0
     goto :L8
   :L0
-  .line 529
+  .line 519
     invoke-virtual { p2 }, Landroid/widget/TextView;->getContext()Landroid/content/Context;
     move-result-object v0
-  .line 530
+  .line 520
     invoke-virtual { v0 }, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
     move-result-object v1
     invoke-virtual { v1 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
     move-result-object v1
     iget v1, v1, Landroid/util/DisplayMetrics;->heightPixels:I
-  .line 531
+  .line 521
     invoke-virtual { v0 }, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
     move-result-object v0
     const v2, 2131165782
@@ -1549,88 +1525,88 @@
     move-result v0
     float-to-int v0, v0
     sub-int/2addr v1, v0
-  .line 532
+  .line 522
     invoke-virtual { p2 }, Landroid/widget/TextView;->getTextSize()F
     move-result v0
     const v2, 1068289229
     mul-float v0, v0, v2
     invoke-static { v0 }, Ljava/lang/Math;->round(F)I
     move-result v0
-  .line 533
+  .line 523
     nop
-  .line 534
+  .line 524
     invoke-virtual { p2 }, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
     move-result-object v2
     check-cast v2, Landroid/view/View;
-  .line 535
+  .line 525
     const/4 v3, 0
     if-eqz v2, :L1
     invoke-virtual { v2 }, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
     move-result-object v4
     instance-of v4, v4, Landroid/view/ViewGroup$MarginLayoutParams;
     if-eqz v4, :L1
-  .line 536
+  .line 526
     invoke-virtual { v2 }, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
     move-result-object v2
     check-cast v2, Landroid/view/ViewGroup$MarginLayoutParams;
-  .line 537
+  .line 527
     iget v4, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
     iget v2, v2, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
     add-int/2addr v4, v2
     goto :L2
   :L1
-  .line 539
+  .line 529
     const/4 v4, 0
   :L2
     mul-int/lit16 v2, v1, 1000
     add-int/2addr v2, v0
-  .line 540
+  .line 530
     sget v5, Lcom/innioasis/ipp/Theme;->fitFor:I
     if-eq v2, v5, :L3
-  .line 541
+  .line 531
     sput v2, Lcom/innioasis/ipp/Theme;->fitFor:I
-  .line 542
+  .line 532
     div-int/lit8 v1, v1, 2
     sub-int/2addr v1, v0
     sub-int/2addr v1, v4
     sput v1, Lcom/innioasis/ipp/Theme;->fitSide:I
   :L3
-  .line 544
+  .line 534
     sget v1, Lcom/innioasis/ipp/Theme;->fitSide:I
     if-gtz v1, :L4
     return-void
   :L4
-  .line 546
+  .line 536
     invoke-virtual { p2, v3 }, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-  .line 547
+  .line 537
     invoke-static { p2, v0 }, Lcom/innioasis/ipp/Theme;->height(Landroid/view/View;I)V
-  .line 548
+  .line 538
     sget p2, Lcom/innioasis/ipp/Theme;->fitSide:I
     invoke-static { p0, p2 }, Lcom/innioasis/ipp/Theme;->side(Landroid/view/View;I)V
-  .line 549
+  .line 539
     sget p0, Lcom/innioasis/ipp/Theme;->fitSide:I
     add-int/lit8 p0, p0, -6
     invoke-static { p1, p0 }, Lcom/innioasis/ipp/Theme;->side(Landroid/view/View;I)V
   :L5
-  .line 551
+  .line 541
     goto :L7
   :L6
-  .line 550
+  .line 540
     move-exception p0
   :L7
-  .line 552
+  .line 542
     return-void
   :L8
-  .line 527
+  .line 517
     return-void
 .end method
 
 .method public static tileFrame()I
   .registers 1
-  .line 501
+  .line 491
     invoke-static { }, Lcom/innioasis/ipp/Icons;->progressColor()I
     move-result v0
-  .line 502
+  .line 492
     if-nez v0, :L0
     const v0, -13187329
   :L0
@@ -1640,17 +1616,17 @@
 .method public static tileGrid(Landroidx/recyclerview/widget/RecyclerView;)V
   .catchall { :L0 .. :L1 } :L2
   .registers 5
-  .line 559
+  .line 549
     if-nez p0, :L0
     return-void
   :L0
-  .line 561
+  .line 551
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getResources()Landroid/content/res/Resources;
     move-result-object v0
     invoke-virtual { v0 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
     move-result-object v0
     iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
-  .line 562
+  .line 552
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getResources()Landroid/content/res/Resources;
     move-result-object v1
     const v2, 2131165782
@@ -1658,7 +1634,7 @@
     move-result v1
     float-to-int v1, v1
     sub-int/2addr v0, v1
-  .line 563
+  .line 553
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getPaddingLeft()I
     move-result v1
     rem-int/lit8 v0, v0, 2
@@ -1668,25 +1644,25 @@
     move-result v3
     invoke-virtual { p0, v1, v0, v2, v3 }, Landroidx/recyclerview/widget/RecyclerView;->setPadding(IIII)V
   :L1
-  .line 565
+  .line 555
     goto :L3
   :L2
-  .line 564
+  .line 554
     move-exception p0
   :L3
-  .line 566
+  .line 556
     return-void
 .end method
 
 .method public static tileMark(Landroid/widget/ImageView;Ljava/lang/String;Z)V
   .catchall { :L0 .. :L4 } :L5
   .registers 3
-  .line 610
+  .line 600
     if-eqz p0, :L7
     if-eqz p2, :L0
     goto :L7
   :L0
-  .line 612
+  .line 602
     invoke-static { p1 }, Lcom/innioasis/ipp/Theme;->hasCfg(Ljava/lang/String;)Z
     move-result p1
     if-eqz p1, :L1
@@ -1696,60 +1672,60 @@
   :L1
     const/4 p1, 0
   :L2
-  .line 613
+  .line 603
     if-nez p1, :L3
-  .line 614
+  .line 604
     const/16 p1, 8
     invoke-virtual { p0, p1 }, Landroid/widget/ImageView;->setVisibility(I)V
-  .line 615
+  .line 605
     return-void
   :L3
-  .line 617
+  .line 607
     invoke-virtual { p0, p1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-  .line 618
+  .line 608
     const/4 p1, 0
     invoke-virtual { p0, p1 }, Landroid/widget/ImageView;->setVisibility(I)V
   :L4
-  .line 620
+  .line 610
     goto :L6
   :L5
-  .line 619
+  .line 609
     move-exception p0
   :L6
-  .line 621
+  .line 611
     return-void
   :L7
-  .line 610
+  .line 600
     return-void
 .end method
 
 .method public static tileName(Landroid/widget/TextView;)V
   .catchall { :L0 .. :L1 } :L2
   .registers 4
-  .line 486
+  .line 476
     if-nez p0, :L0
     return-void
   :L0
-  .line 488
+  .line 478
     sget-object v0, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     const v1, -855638017
     const/4 v2, 0
     invoke-virtual { v0, p0, v1, v2 }, Lcom/innioasis/y1/theme/ThemeManager;->itemSetTextColor(Landroid/widget/TextView;IZ)V
   :L1
-  .line 490
+  .line 480
     goto :L3
   :L2
-  .line 489
+  .line 479
     move-exception p0
   :L3
-  .line 491
+  .line 481
     return-void
 .end method
 
 .method public static tilesAhead(Landroidx/recyclerview/widget/RecyclerView;)V
   .catchall { :L0 .. :L9 } :L12
   .registers 8
-  .line 681
+  .line 671
     if-nez p0, :L0
     const/4 v0, 0
     goto :L1
@@ -1757,7 +1733,7 @@
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
     move-result-object v0
   :L1
-  .line 682
+  .line 672
     instance-of v1, v0, Lcom/chad/library/adapter/base/BaseQuickAdapter;
     if-eqz v1, :L11
     sget-object v1, Lcom/innioasis/ipp/Theme;->coversFor:Ljava/lang/ref/WeakReference;
@@ -1766,29 +1742,29 @@
     if-ne v1, v0, :L2
     goto/16 :L11
   :L2
-  .line 683
+  .line 673
     move-object v1, v0
     check-cast v1, Lcom/chad/library/adapter/base/BaseQuickAdapter;
     invoke-virtual { v1 }, Lcom/chad/library/adapter/base/BaseQuickAdapter;->getData()Ljava/util/List;
     move-result-object v1
-  .line 684
+  .line 674
     if-eqz v1, :L10
     invoke-interface { v1 }, Ljava/util/List;->isEmpty()Z
     move-result v2
     if-eqz v2, :L3
     goto/16 :L10
   :L3
-  .line 685
+  .line 675
     new-instance v2, Ljava/lang/ref/WeakReference;
     invoke-direct { v2, v0 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
     sput-object v2, Lcom/innioasis/ipp/Theme;->coversFor:Ljava/lang/ref/WeakReference;
-  .line 686
+  .line 676
     sget-object v0, Lcom/innioasis/ipp/Theme;->cfgs:Ljava/util/Hashtable;
     invoke-virtual { v0 }, Ljava/util/Hashtable;->clear()V
-  .line 687
+  .line 677
     new-instance v0, Ljava/util/ArrayList;
     invoke-direct { v0 }, Ljava/util/ArrayList;-><init>()V
-  .line 688
+  .line 678
     const/4 v2, 0
     const/4 v3, 0
   :L4
@@ -1796,17 +1772,17 @@
     invoke-interface { v1 }, Ljava/util/List;->size()I
     move-result v4
     if-ge v3, v4, :L8
-  .line 689
+  .line 679
     invoke-interface { v1, v3 }, Ljava/util/List;->get(I)Ljava/lang/Object;
     move-result-object v4
-  .line 690
+  .line 680
     instance-of v5, v4, Lcom/innioasis/y1/activity/theme/ThemeListActivity$Item;
     if-nez v5, :L5
     goto :L7
   :L5
-  .line 691
+  .line 681
     check-cast v4, Lcom/innioasis/y1/activity/theme/ThemeListActivity$Item;
-  .line 692
+  .line 682
     invoke-virtual { v4 }, Lcom/innioasis/y1/activity/theme/ThemeListActivity$Item;->getPicturePath()Ljava/lang/String;
     move-result-object v5
     invoke-virtual { v5 }, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -1822,7 +1798,7 @@
     if-eqz v5, :L6
     goto :L7
   :L6
-  .line 693
+  .line 683
     const/4 v5, 2
     new-array v5, v5, [Ljava/lang/String;
     invoke-virtual { v4 }, Lcom/innioasis/y1/activity/theme/ThemeListActivity$Item;->getPath()Ljava/lang/String;
@@ -1834,11 +1810,11 @@
     aput-object v4, v5, v6
     invoke-virtual { v0, v5 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
   :L7
-  .line 688
+  .line 678
     add-int/lit8 v3, v3, 1
     goto :L4
   :L8
-  .line 695
+  .line 685
     invoke-virtual { v0 }, Ljava/util/ArrayList;->isEmpty()Z
     move-result v1
     if-nez v1, :L9
@@ -1853,26 +1829,26 @@
     invoke-direct { v1, v2, p0 }, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
     invoke-virtual { v1 }, Ljava/lang/Thread;->start()V
   :L9
-  .line 697
+  .line 687
     goto :L13
   :L10
-  .line 684
+  .line 674
     return-void
   :L11
-  .line 682
+  .line 672
     return-void
   :L12
-  .line 696
+  .line 686
     move-exception p0
   :L13
-  .line 698
+  .line 688
     return-void
 .end method
 
 .method public static tip(Landroid/app/Activity;)V
   .catchall { :L0 .. :L3 } :L4
   .registers 3
-  .line 457
+  .line 447
     if-eqz p0, :L6
   :L0
     sget-object v0, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
@@ -1881,7 +1857,7 @@
     if-eqz v0, :L1
     goto :L6
   :L1
-  .line 458
+  .line 448
     sget-object v0, Lcom/innioasis/ipp/Theme;->tipped:Ljava/lang/ref/WeakReference;
     if-eqz v0, :L2
     invoke-virtual { v0 }, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -1889,52 +1865,52 @@
     if-ne v0, p0, :L2
     return-void
   :L2
-  .line 459
+  .line 449
     new-instance v0, Ljava/lang/ref/WeakReference;
     invoke-direct { v0, p0 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
     sput-object v0, Lcom/innioasis/ipp/Theme;->tipped:Ljava/lang/ref/WeakReference;
-  .line 460
+  .line 450
     const-string v0, "themes_tip"
     const-string v1, "themes_hint_off"
     invoke-static { p0, v0, v1 }, Lcom/innioasis/ipp/TipDialog;->show(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Lcom/innioasis/ipp/TipDialog;
   :L3
-  .line 462
+  .line 452
     goto :L5
   :L4
-  .line 461
+  .line 451
     move-exception p0
   :L5
-  .line 463
+  .line 453
     return-void
   :L6
-  .line 457
+  .line 447
     return-void
 .end method
 
 .method public static unwatchRows(Ljava/lang/Runnable;)V
   .registers 2
-  .line 252
+  .line 251
     sget-object v0, Lcom/innioasis/ipp/Theme;->watch:Ljava/lang/Runnable;
     if-ne v0, p0, :L0
     const/4 p0, 0
     sput-object p0, Lcom/innioasis/ipp/Theme;->watch:Ljava/lang/Runnable;
   :L0
-  .line 253
+  .line 252
     return-void
 .end method
 
 .method public static watchMenuRows(Ljava/lang/Runnable;)V
   .registers 1
-  .line 242
+  .line 241
     sput-object p0, Lcom/innioasis/ipp/Theme;->menuWatch:Ljava/lang/Runnable;
-  .line 243
+  .line 242
     return-void
 .end method
 
 .method public static watchRows(Ljava/lang/Runnable;)V
   .registers 1
-  .line 247
+  .line 246
     sput-object p0, Lcom/innioasis/ipp/Theme;->watch:Ljava/lang/Runnable;
-  .line 248
+  .line 247
     return-void
 .end method

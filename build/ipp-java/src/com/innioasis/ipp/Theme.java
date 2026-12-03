@@ -17,7 +17,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.AppUtils;
@@ -376,15 +375,6 @@ public final class Theme {
 
     /** The layouts' focus colour, when the theme names none. */
     private static final int ACCENT = 0xFF3CFFDE;
-
-    /** The wallpaper gallery's focused tile, framed as in Photos; the CardView's background IS it. */
-    public static void focusCard(CardView card) {
-        if (card == null) return;
-        try {
-            card.setCardBackgroundColor(Photos.focus(card.getContext()));
-        } catch (Throwable t) {
-        }
-    }
 
     /** The colour a focused row's text takes: the focus frame of the Photos and wallpaper tiles. */
     static int focusColor(android.content.Context c) {
