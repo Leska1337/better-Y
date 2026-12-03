@@ -59,14 +59,14 @@
     new-instance v0, Ljava/util/WeakHashMap;
     invoke-direct { v0 }, Ljava/util/WeakHashMap;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/SongRows;->SPVS:Ljava/util/WeakHashMap;
-  .line 484
+  .line 476
     const/4 v0, -1
     sput v0, Lcom/innioasis/ipp/SongRows;->deleted:I
-  .line 567
+  .line 559
     new-instance v0, Ljava/util/WeakHashMap;
     invoke-direct { v0 }, Ljava/util/WeakHashMap;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/SongRows;->HEADS:Ljava/util/WeakHashMap;
-  .line 569
+  .line 561
     new-instance v0, Lcom/innioasis/ipp/SongRows$Reveal;
     invoke-direct { v0 }, Lcom/innioasis/ipp/SongRows$Reveal;-><init>()V
     sput-object v0, Lcom/innioasis/ipp/SongRows;->REVEAL:Lcom/innioasis/ipp/SongRows$Reveal;
@@ -449,50 +449,50 @@
 
 .method public static cancel(Landroidx/recyclerview/widget/RecyclerView;[Lcom/innioasis/music/adapter/MyBaseAdapter;)V
   .registers 5
-  .line 541
+  .line 533
     invoke-static { p0 }, Lcom/innioasis/ipp/SongRows;->of(Landroidx/recyclerview/widget/RecyclerView;)Lcom/innioasis/ipp/SongRows;
     move-result-object p0
-  .line 542
+  .line 534
     if-eqz p0, :L6
     if-nez p1, :L0
     goto :L6
   :L0
-  .line 543
+  .line 535
     const/4 v0, 0
   :L1
     array-length v1, p1
     if-ge v0, v1, :L5
-  .line 544
+  .line 536
     aget-object v1, p1, v0
     iget-object v2, p0, Lcom/innioasis/ipp/SongRows;->model:Lcom/innioasis/music/adapter/MyBaseAdapter;
     if-eq v1, v2, :L2
     goto :L4
   :L2
-  .line 545
+  .line 537
     invoke-virtual { v2 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getSelectedIndexList()Ljava/util/List;
     move-result-object v1
-  .line 546
+  .line 538
     if-eqz v1, :L3
     invoke-interface { v1 }, Ljava/util/List;->clear()V
   :L3
-  .line 547
+  .line 539
     iget-object v1, p0, Lcom/innioasis/ipp/SongRows;->model:Lcom/innioasis/music/adapter/MyBaseAdapter;
     invoke-virtual { v1 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->notifyDataSetChanged()V
   :L4
-  .line 543
+  .line 535
     add-int/lit8 v0, v0, 1
     goto :L1
   :L5
-  .line 549
+  .line 541
     return-void
   :L6
-  .line 542
+  .line 534
     return-void
 .end method
 
 .method public static deleting(Lcom/innioasis/music/adapter/MyBaseAdapter;)V
   .registers 5
-  .line 488
+  .line 480
     if-nez p0, :L0
     const/4 p0, 0
     goto :L1
@@ -500,9 +500,9 @@
     invoke-virtual { p0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getSelectedIndexList()Ljava/util/List;
     move-result-object p0
   :L1
-  .line 489
+  .line 481
     nop
-  .line 490
+  .line 482
     const/4 v0, -1
     const/4 v1, 0
   :L2
@@ -510,32 +510,32 @@
     invoke-interface { p0 }, Ljava/util/List;->size()I
     move-result v2
     if-ge v1, v2, :L6
-  .line 491
+  .line 483
     invoke-interface { p0, v1 }, Ljava/util/List;->get(I)Ljava/lang/Object;
     move-result-object v2
-  .line 492
+  .line 484
     instance-of v3, v2, Ljava/lang/Integer;
     if-nez v3, :L3
     goto :L5
   :L3
-  .line 493
+  .line 485
     check-cast v2, Ljava/lang/Integer;
     invoke-virtual { v2 }, Ljava/lang/Integer;->intValue()I
     move-result v2
-  .line 494
+  .line 486
     if-ltz v2, :L5
     if-ltz v0, :L4
     if-ge v2, v0, :L5
   :L4
     move v0, v2
   :L5
-  .line 490
+  .line 482
     add-int/lit8 v1, v1, 1
     goto :L2
   :L6
-  .line 496
+  .line 488
     sput v0, Lcom/innioasis/ipp/SongRows;->deleted:I
-  .line 497
+  .line 489
     return-void
 .end method
 
@@ -680,22 +680,22 @@
 
 .method public static kept(Landroidx/recyclerview/widget/RecyclerView;I)V
   .registers 4
-  .line 505
+  .line 497
     invoke-static { p0 }, Lcom/innioasis/ipp/SongRows;->of(Landroidx/recyclerview/widget/RecyclerView;)Lcom/innioasis/ipp/SongRows;
     move-result-object v0
-  .line 506
+  .line 498
     if-nez v0, :L0
     return-void
   :L0
-  .line 507
+  .line 499
     sget v1, Lcom/innioasis/ipp/SongRows;->deleted:I
     if-ltz v1, :L1
     sget p1, Lcom/innioasis/ipp/SongRows;->deleted:I
   :L1
-  .line 508
+  .line 500
     const/4 v1, -1
     sput v1, Lcom/innioasis/ipp/SongRows;->deleted:I
-  .line 509
+  .line 501
     iget-object v0, v0, Lcom/innioasis/ipp/SongRows;->model:Lcom/innioasis/music/adapter/MyBaseAdapter;
     invoke-virtual { v0 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->getCount()I
     move-result v1
@@ -703,13 +703,13 @@
     invoke-static { p1, v1 }, Ljava/lang/Math;->min(II)I
     move-result p1
     invoke-virtual { v0, p1 }, Lcom/innioasis/music/adapter/MyBaseAdapter;->setPosition(I)V
-  .line 510
+  .line 502
     invoke-static { p0 }, Lcom/innioasis/ipp/Bar;->relist(Landroidx/recyclerview/widget/RecyclerView;)Z
-  .line 511
+  .line 503
     new-instance p1, Lcom/innioasis/ipp/SongRows$Shown;
     invoke-direct { p1, p0 }, Lcom/innioasis/ipp/SongRows$Shown;-><init>(Landroidx/recyclerview/widget/RecyclerView;)V
     invoke-virtual { p0, p1 }, Landroidx/recyclerview/widget/RecyclerView;->post(Ljava/lang/Runnable;)Z
-  .line 512
+  .line 504
     return-void
 .end method
 
@@ -822,7 +822,7 @@
 
 .method static pinTop(Landroidx/recyclerview/widget/RecyclerView;)I
   .registers 2
-  .line 439
+  .line 431
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getPaddingTop()I
     move-result v0
     invoke-static { p0 }, Lcom/innioasis/ipp/SongRows;->plate(Landroidx/recyclerview/widget/RecyclerView;)Landroid/view/View;
@@ -865,17 +865,17 @@
 
 .method static plateChanged(Landroid/view/View;)V
   .registers 2
-  .line 444
+  .line 436
     instance-of v0, p0, Landroidx/recyclerview/widget/RecyclerView;
     if-eqz v0, :L0
     check-cast p0, Landroidx/recyclerview/widget/RecyclerView;
     invoke-static { p0 }, Lcom/innioasis/ipp/SongRows;->of(Landroidx/recyclerview/widget/RecyclerView;)Lcom/innioasis/ipp/SongRows;
     move-result-object v0
     if-eqz v0, :L0
-  .line 445
+  .line 437
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->invalidateItemDecorations()V
   :L0
-  .line 447
+  .line 439
     return-void
 .end method
 
@@ -908,31 +908,9 @@
     return p0
 .end method
 
-.method static plateSpan(Landroidx/recyclerview/widget/RecyclerView;)[I
-  .registers 2
-  .line 431
-    invoke-static { p0 }, Lcom/innioasis/ipp/SongRows;->plate(Landroidx/recyclerview/widget/RecyclerView;)Landroid/view/View;
-    move-result-object v0
-    invoke-static { v0 }, Lcom/innioasis/ipp/SongRows;->plateHeight(Landroid/view/View;)I
-    move-result v0
-  .line 432
-    if-nez v0, :L0
-    const/4 p0, 0
-    return-object p0
-  :L0
-  .line 433
-    invoke-static { p0 }, Lcom/innioasis/ipp/SongRows;->headBottom(Landroidx/recyclerview/widget/RecyclerView;)I
-    move-result p0
-  .line 434
-    add-int/2addr v0, p0
-    filled-new-array { p0, v0 }, [I
-    move-result-object p0
-    return-object p0
-.end method
-
 .method static reveal(Lcom/innioasis/y1/view/ShufflePlaylistItemView;)V
   .registers 4
-  .line 556
+  .line 548
     const/4 v0, 0
     if-nez p0, :L0
     move-object v1, v0
@@ -942,7 +920,7 @@
     invoke-virtual { v1, p0 }, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v1
   :L1
-  .line 557
+  .line 549
     if-nez v1, :L2
     move-object v1, v0
     goto :L3
@@ -952,21 +930,21 @@
     move-result-object v1
     check-cast v1, Lcom/innioasis/ipp/SongRows;
   :L3
-  .line 558
+  .line 550
     if-nez v1, :L4
     goto :L5
   :L4
     invoke-virtual { v1 }, Lcom/innioasis/ipp/SongRows;->list()Landroidx/recyclerview/widget/RecyclerView;
     move-result-object v0
   :L5
-  .line 559
+  .line 551
     if-eqz v0, :L8
     invoke-static { v0 }, Lcom/innioasis/ipp/SongRows;->of(Landroidx/recyclerview/widget/RecyclerView;)Lcom/innioasis/ipp/SongRows;
     move-result-object v2
     if-eq v2, v1, :L6
     goto :L8
   :L6
-  .line 561
+  .line 553
     invoke-virtual { p0 }, Lcom/innioasis/y1/view/ShufflePlaylistItemView;->getParent()Landroid/view/ViewParent;
     move-result-object v1
     if-ne v1, v0, :L7
@@ -977,17 +955,17 @@
     if-lt p0, v1, :L7
     return-void
   :L7
-  .line 562
+  .line 554
     sget-object p0, Lcom/innioasis/ipp/SongRows;->REVEAL:Lcom/innioasis/ipp/SongRows$Reveal;
     invoke-virtual { v0, p0 }, Landroidx/recyclerview/widget/RecyclerView;->removeCallbacks(Ljava/lang/Runnable;)Z
-  .line 563
+  .line 555
     invoke-virtual { p0, v0 }, Lcom/innioasis/ipp/SongRows$Reveal;->at(Landroidx/recyclerview/widget/RecyclerView;)Lcom/innioasis/ipp/SongRows$Reveal;
     move-result-object p0
     invoke-virtual { v0, p0 }, Landroidx/recyclerview/widget/RecyclerView;->post(Ljava/lang/Runnable;)Z
-  .line 564
+  .line 556
     return-void
   :L8
-  .line 559
+  .line 551
     return-void
 .end method
 

@@ -426,14 +426,6 @@ public final class SongRows extends RecyclerView.Adapter implements Bar.Cursor, 
         return h == 0 ? pad : headBottom(rv) + h;
     }
 
-    /** The plate in the list's coordinates, {top, bottom}, or null while there is none. */
-    static int[] plateSpan(RecyclerView rv) {
-        int h = plateHeight(plate(rv));
-        if (h == 0) return null;
-        int t = headBottom(rv);
-        return new int[] {t, t + h};
-    }
-
     /** The same with the list pinned: the Shuffle row scrolled off, the plate on top. */
     static int pinTop(RecyclerView rv) {
         return rv.getPaddingTop() + plateHeight(plate(rv));

@@ -15,27 +15,27 @@
 
 .method constructor <init>(Landroidx/recyclerview/widget/RecyclerView;)V
   .registers 3
-  .line 460
+  .line 452
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 461
+  .line 453
     new-instance v0, Ljava/lang/ref/WeakReference;
     invoke-direct { v0, p1 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
     iput-object v0, p0, Lcom/innioasis/ipp/SongRows$Plate;->rv:Ljava/lang/ref/WeakReference;
-  .line 462
+  .line 454
     return-void
 .end method
 
 .method public onPreDraw()Z
   .catchall { :L0 .. :L4 } :L6
   .registers 5
-  .line 466
+  .line 458
     const/4 v0, 1
   :L0
     iget-object v1, p0, Lcom/innioasis/ipp/SongRows$Plate;->rv:Ljava/lang/ref/WeakReference;
     invoke-virtual { v1 }, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
     move-result-object v1
     check-cast v1, Landroidx/recyclerview/widget/RecyclerView;
-  .line 467
+  .line 459
     if-nez v1, :L1
     const/4 v2, 0
     goto :L2
@@ -43,14 +43,14 @@
     invoke-static { v1 }, Lcom/innioasis/ipp/SongRows;->access$000(Landroidx/recyclerview/widget/RecyclerView;)Landroid/view/View;
     move-result-object v2
   :L2
-  .line 468
+  .line 460
     if-eqz v2, :L5
     invoke-virtual { v2 }, Landroid/view/View;->getVisibility()I
     move-result v3
     if-eqz v3, :L3
     goto :L5
   :L3
-  .line 469
+  .line 461
     invoke-virtual { v1 }, Landroidx/recyclerview/widget/RecyclerView;->getTop()I
     move-result v3
     invoke-static { v1 }, Lcom/innioasis/ipp/SongRows;->access$200(Landroidx/recyclerview/widget/RecyclerView;)I
@@ -60,25 +60,25 @@
     move-result v1
     sub-int/2addr v3, v1
     int-to-float v1, v3
-  .line 470
+  .line 462
     invoke-virtual { v2 }, Landroid/view/View;->getTranslationY()F
     move-result v3
     cmpl-float v3, v3, v1
     if-eqz v3, :L4
-  .line 471
+  .line 463
     invoke-virtual { v2, v1 }, Landroid/view/View;->setTranslationY(F)V
-  .line 473
+  .line 465
     invoke-virtual { v2 }, Landroid/view/View;->invalidate()V
   :L4
-  .line 476
+  .line 468
     goto :L7
   :L5
-  .line 468
+  .line 460
     return v0
   :L6
-  .line 475
+  .line 467
     move-exception v1
   :L7
-  .line 477
+  .line 469
     return v0
 .end method
