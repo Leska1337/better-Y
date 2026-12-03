@@ -17,31 +17,31 @@
 
 .method constructor <init>(Ljava/lang/ref/WeakReference;Landroid/graphics/Bitmap;)V
   .registers 3
-  .line 442
+  .line 476
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 443
+  .line 477
     iput-object p1, p0, Lcom/innioasis/ipp/Saver$WallShow;->show:Ljava/lang/ref/WeakReference;
-  .line 444
+  .line 478
     iput-object p2, p0, Lcom/innioasis/ipp/Saver$WallShow;->b:Landroid/graphics/Bitmap;
-  .line 445
+  .line 479
     return-void
 .end method
 
 .method public run()V
   .registers 4
-  .line 449
+  .line 483
     iget-object v0, p0, Lcom/innioasis/ipp/Saver$WallShow;->show:Ljava/lang/ref/WeakReference;
     invoke-virtual { v0 }, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
     move-result-object v0
     check-cast v0, Landroid/widget/ImageView;
-  .line 450
+  .line 484
     if-nez v0, :L0
     return-void
   :L0
-  .line 451
+  .line 485
     invoke-virtual { v0 }, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
     move-result-object v1
-  .line 453
+  .line 487
     instance-of v2, v1, Lcom/innioasis/y1/base/BaseActivity;
     if-eqz v2, :L1
     check-cast v1, Lcom/innioasis/y1/base/BaseActivity;
@@ -52,6 +52,6 @@
     iget-object v1, p0, Lcom/innioasis/ipp/Saver$WallShow;->b:Landroid/graphics/Bitmap;
     invoke-virtual { v0, v1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
   :L1
-  .line 454
+  .line 488
     return-void
 .end method

@@ -19,13 +19,13 @@
 
 .method constructor <init>(Landroid/content/Context;Ljava/lang/String;Landroid/widget/ImageView;)V
   .registers 4
-  .line 425
+  .line 459
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 426
+  .line 460
     iput-object p1, p0, Lcom/innioasis/ipp/Saver$WallLoad;->c:Landroid/content/Context;
-  .line 427
+  .line 461
     iput-object p2, p0, Lcom/innioasis/ipp/Saver$WallLoad;->path:Ljava/lang/String;
-  .line 428
+  .line 462
     if-nez p3, :L0
     const/4 p1, 0
     goto :L1
@@ -34,18 +34,18 @@
     invoke-direct { p1, p3 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
   :L1
     iput-object p1, p0, Lcom/innioasis/ipp/Saver$WallLoad;->show:Ljava/lang/ref/WeakReference;
-  .line 429
+  .line 463
     return-void
 .end method
 
 .method public run()V
   .registers 5
-  .line 433
+  .line 467
     iget-object v0, p0, Lcom/innioasis/ipp/Saver$WallLoad;->c:Landroid/content/Context;
     iget-object v1, p0, Lcom/innioasis/ipp/Saver$WallLoad;->path:Ljava/lang/String;
     invoke-static { v0, v1 }, Lcom/innioasis/ipp/Saver;->loadWall(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
     move-result-object v0
-  .line 434
+  .line 468
     if-eqz v0, :L0
     iget-object v1, p0, Lcom/innioasis/ipp/Saver$WallLoad;->show:Ljava/lang/ref/WeakReference;
     if-eqz v1, :L0
@@ -59,6 +59,6 @@
     invoke-direct { v2, v3, v0 }, Lcom/innioasis/ipp/Saver$WallShow;-><init>(Ljava/lang/ref/WeakReference;Landroid/graphics/Bitmap;)V
     invoke-virtual { v1, v2 }, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
   :L0
-  .line 435
+  .line 469
     return-void
 .end method

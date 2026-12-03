@@ -350,10 +350,17 @@ public final class Saver {
         prefetchWall(c, null);
     }
 
-    // ---- the picture, read once per path ----------------------------------------------------
+    // ---- the pictures, each file read once --------------------------------------------------
 
-    private static String wallKey;
-    private static Bitmap wallBmp;
+    /**
+     * Who holds a full-screen picture: the saver, the USB screen, Cover Flow. One file named by
+     * several of them is one Bitmap: a role finds it held by another before it reads anything.
+     */
+    private static final int R_SAVER = 0, R_USB = 1, R_FLOW = 2, ROLES = 3;
+    private static final String[] heldPath = new String[ROLES];
+    private static final Bitmap[] heldBmp = new Bitmap[ROLES];
+    /** One full-screen decode at a time: a second reader of the same file waits and takes the first's. */
+    private static final Object DECODE = new Object();
     private static String wallLoading;
 
     /**
@@ -373,8 +380,43 @@ public final class Saver {
     }
 
     private static Bitmap wallOf(String p) {
-        synchronized (Saver.class) {
-            return p != null && p.equals(wallKey) ? wallBmp : null;
+        Bitmap[] got = new Bitmap[1];
+        return p != null && held(p, got) ? got[0] : null;
+    }
+
+    /** {@code path} held by any role: true and the picture in {@code out[0]} (null = unreadable). */
+    private static synchronized boolean held(String path, Bitmap[] out) {
+        for (int r = 0; r < ROLES; r++) {
+            if (path.equals(heldPath[r])) {
+                out[0] = heldBmp[r];
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static synchronized void hold(int role, String path, Bitmap b) {
+        heldPath[role] = path;
+        heldBmp[role] = b;
+    }
+
+    /**
+     * The picture of {@code path} for {@code role}, read only if no role holds it yet. With
+     * {@code onlyKnown} a file missing now (a card not mounted yet, at boot) is not remembered.
+     */
+    private static Bitmap shared(Context c, int role, String path, boolean onlyKnown) {
+        Bitmap[] got = new Bitmap[1];
+        synchronized (DECODE) {
+            if (held(path, got)) {
+                hold(role, path, got[0]);
+                return got[0];
+            }
+            Bitmap b = picture(c, path, 480, 360);
+            if (!onlyKnown || b != null || WallpaperUtils.INSTANCE.getPresetMap().get(path) != null
+                    || new File(path).isFile()) {
+                hold(role, path, b);
+            }
+            return b;
         }
     }
 
@@ -385,13 +427,15 @@ public final class Saver {
     }
 
     private static void prefetch(Context c, String p, ImageView show) {
+        Bitmap[] got = new Bitmap[1];
         synchronized (Saver.class) {
             // a picture no longer chosen (a theme without one, after a switch that keeps the process)
-            if (wallKey != null && !wallKey.equals(p)) {
-                wallKey = null;
-                wallBmp = null;
+            if (heldPath[R_SAVER] != null && !heldPath[R_SAVER].equals(p)) hold(R_SAVER, null, null);
+            if (p == null || p.equals(heldPath[R_SAVER]) || p.equals(wallLoading)) return;
+            if (held(p, got)) {
+                hold(R_SAVER, p, got[0]);
+                return;
             }
-            if (p == null || p.equals(wallKey) || p.equals(wallLoading)) return;
             wallLoading = p;
         }
         Context app = c.getApplicationContext();
@@ -400,18 +444,8 @@ public final class Saver {
 
     /** The picture of {@code path}, read now and remembered; for a reader already off the main thread. */
     public static Bitmap loadWall(Context c, String path) {
+        Bitmap b = shared(c, R_SAVER, path, true);
         synchronized (Saver.class) {
-            if (path.equals(wallKey)) return wallBmp;
-        }
-        Bitmap b = picture(c, path, 480, 360);
-        // a file missing now may be on a card not mounted yet (boot): not remembered as "no picture"
-        boolean known = b != null || WallpaperUtils.INSTANCE.getPresetMap().get(path) != null
-                || new File(path).isFile();
-        synchronized (Saver.class) {
-            if (known) {
-                wallKey = path;
-                wallBmp = b;
-            }
             if (path.equals(wallLoading)) wallLoading = null;
         }
         return b;
@@ -456,18 +490,15 @@ public final class Saver {
 
     /** From {@code Theme.relaunch}: the old theme's USB and Cover Flow pictures are not kept for the new one. */
     public static synchronized void themeChanged() {
-        for (int i = 0; i < SLOTS; i++) {
-            themeKey[i] = null;
-            themeBmp[i] = null;
-        }
+        hold(R_USB, null, null);
+        hold(R_FLOW, null, null);
     }
 
-    /** The saver's picture and the theme's own pictures, for the diagnostic report. */
+    /** The held pictures, each counted once, for the diagnostic report. */
     static long memBytes() {
         java.util.ArrayList all = new java.util.ArrayList();
         synchronized (Saver.class) {
-            all.add(wallBmp);
-            for (int i = 0; i < SLOTS; i++) all.add(themeBmp[i]);
+            for (int r = 0; r < ROLES; r++) all.add(heldBmp[r]);
         }
         return Diag.bitmapBytes(all);
     }
@@ -477,15 +508,9 @@ public final class Saver {
         return ThemeCfg.image(dir, ThemeCfg.IMG_SAVER);
     }
 
-    /** The theme's full-screen pictures held in memory: the USB screen's and Cover Flow's. */
-    private static final int SLOT_USB = 0, SLOT_FLOW = 1, SLOTS = 2;
-    private static final String[] SLOT_KEYS = {ThemeCfg.IMG_USB, ThemeCfg.IMG_FLOW};
-    private static final String[] themeKey = new String[SLOTS];
-    private static final Bitmap[] themeBmp = new Bitmap[SLOTS];
-
     /** The current theme's USB picture for the USB screen, read once per file; null for none. */
     public static Bitmap themeUsb(Context c) {
-        return themeImage(c, SLOT_USB, true);
+        return themeImage(c, R_USB, ThemeCfg.IMG_USB, true);
     }
 
     /**
@@ -493,38 +518,29 @@ public final class Saver {
      * picture already in memory is given, so the main thread never decodes.
      */
     public static Bitmap themeFlow(Context c, boolean read) {
-        return themeImage(c, SLOT_FLOW, read);
+        return themeImage(c, R_FLOW, ThemeCfg.IMG_FLOW, read);
     }
 
     /** The Cover Flow background in memory, unchecked against the theme's file; null for none yet. */
     public static synchronized Bitmap flowShown() {
-        return themeBmp[SLOT_FLOW];
+        return heldBmp[R_FLOW];
     }
 
-    private static String themePath(int slot) {
-        String name = ThemeManager.INSTANCE.getThemeName();
-        return name == null || name.length() == 0 ? null
-                : ThemeCfg.image(ThemeManager.themesPath + "/" + name, SLOT_KEYS[slot]);
-    }
-
-    private static Bitmap themeImage(Context c, int slot, boolean read) {
+    private static Bitmap themeImage(Context c, int role, String key, boolean read) {
         try {
-            String path = themePath(slot);
+            String name = ThemeManager.INSTANCE.getThemeName();
+            String path = name == null || name.length() == 0 ? null
+                    : ThemeCfg.image(ThemeManager.themesPath + "/" + name, key);
+            Bitmap[] got = new Bitmap[1];
             synchronized (Saver.class) {
-                if (themeKey[slot] != null && !themeKey[slot].equals(path)) {
-                    themeKey[slot] = null;
-                    themeBmp[slot] = null;
-                }
+                if (heldPath[role] != null && !heldPath[role].equals(path)) hold(role, null, null);
                 if (path == null) return null;
-                if (path.equals(themeKey[slot])) return themeBmp[slot];
+                if (held(path, got)) {
+                    hold(role, path, got[0]);
+                    return got[0];
+                }
             }
-            if (!read) return null;
-            Bitmap b = picture(c, path, 480, 360);
-            synchronized (Saver.class) {
-                themeKey[slot] = path;
-                themeBmp[slot] = b;
-            }
-            return b;
+            return read ? shared(c, role, path, false) : null;
         } catch (Throwable t) {
             return null;
         }
