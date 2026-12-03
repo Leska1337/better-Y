@@ -62,10 +62,20 @@ public final class Loading {
     /** Every progress window that went through here; weak, so a closed one goes with its screen. */
     private static final java.util.WeakHashMap SEEN = new java.util.WeakHashMap();
 
+    /**
+     * Also keeps the screen on while the window is up: no sleep and no screensaver under it, with
+     * the saver on or off. The flag goes with the window; one put away by {@code hide()} loses its
+     * surface and holds nothing.
+     */
     private static void seen(Dialog d) {
         if (d == null) return;
         synchronized (SEEN) {
             SEEN.put(d, Boolean.TRUE);
+        }
+        try {
+            Window w = d.getWindow();
+            if (w != null) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        } catch (Throwable t) {
         }
     }
 
@@ -162,20 +172,12 @@ public final class Loading {
         }
     }
 
-    /**
-     * Before {@code show()}: a window that counts — no ring, the number large over a smaller title,
-     * and the screen kept on while it is up (the flag goes with the window).
-     */
+    /** Before {@code show()}: a window that counts — no ring, the number large over a smaller title. */
     public static void counter(Dialog d) {
         if (d == null) return;
         seen(d);
         synchronized (COUNTERS) {
             COUNTERS.put(d, Boolean.TRUE);
-        }
-        try {
-            Window w = d.getWindow();
-            if (w != null) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        } catch (Throwable t) {
         }
     }
 

@@ -17,29 +17,29 @@
 
 .method constructor <init>(Lcom/innioasis/y1/utils/LoadingDialog;Ljava/lang/String;)V
   .registers 3
-  .line 283
-    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 284
-    iput-object p1, p0, Lcom/innioasis/ipp/Loading$ScanText;->d:Lcom/innioasis/y1/utils/LoadingDialog;
   .line 285
-    iput-object p2, p0, Lcom/innioasis/ipp/Loading$ScanText;->text:Ljava/lang/String;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
   .line 286
+    iput-object p1, p0, Lcom/innioasis/ipp/Loading$ScanText;->d:Lcom/innioasis/y1/utils/LoadingDialog;
+  .line 287
+    iput-object p2, p0, Lcom/innioasis/ipp/Loading$ScanText;->text:Ljava/lang/String;
+  .line 288
     return-void
 .end method
 
 .method public run()V
   .registers 3
-  .line 289
+  .line 291
     iget-object v0, p0, Lcom/innioasis/ipp/Loading$ScanText;->d:Lcom/innioasis/y1/utils/LoadingDialog;
     invoke-virtual { v0 }, Lcom/innioasis/y1/utils/LoadingDialog;->isShowing()Z
     move-result v0
     if-nez v0, :L0
     return-void
   :L0
-  .line 290
+  .line 292
     iget-object v0, p0, Lcom/innioasis/ipp/Loading$ScanText;->d:Lcom/innioasis/y1/utils/LoadingDialog;
     iget-object v1, p0, Lcom/innioasis/ipp/Loading$ScanText;->text:Ljava/lang/String;
     invoke-static { v0, v1 }, Lcom/innioasis/ipp/Loading;->show(Lcom/innioasis/y1/utils/LoadingDialog;Ljava/lang/String;)V
-  .line 291
+  .line 293
     return-void
 .end method

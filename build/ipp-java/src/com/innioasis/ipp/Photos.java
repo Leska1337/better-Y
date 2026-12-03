@@ -163,6 +163,7 @@ public final class Photos {
         if (rv == null) return;
         try {
             Rule rule = new Rule();
+            rule.slide = new Slide.Strip(rv);
             rv.setTag(rule);
             rv.addItemDecoration(rule);
             paintBar(rv);
@@ -257,7 +258,9 @@ public final class Photos {
             fill.setColor(barColor());
             fill.setCornerRadius(POPUP_RADIUS_DIP * d);
             fill.setStroke(RULE_PX, rule);
-            box.setBackgroundDrawable(fill);
+            Slide.Popup.Bg bg = new Slide.Popup.Bg(fill);
+            bg.slide = new Slide.Popup(box);
+            box.setBackgroundDrawable(bg);
             int inset = (int) Math.ceil(POPUP_RADIUS_DIP * d * 0.3f) + RULE_PX;
             box.setPadding(inset, inset, inset, inset);
             int i = box.indexOfChild(desktop) + 1;
@@ -286,7 +289,29 @@ public final class Photos {
 
     /** Stock knew two entries; the playlist cover counts only while shown, the screensaver last. */
     public static int popupNext(CardView card, int pos) {
-        return Math.min(pos + 1, saverPos(card));
+        int last = saverPos(card);
+        if (pos >= last) popupBump(card, 1);
+        return Math.min(pos + 1, last);
+    }
+
+    /** One entry up; at the first the highlight bounces. */
+    public static int popupPrev(CardView card, int pos) {
+        if (pos <= 0) popupBump(card, -1);
+        return Math.max(0, pos - 1);
+    }
+
+    /** The popup does not go round: a click against its end only bounces, as with List wraparound off. */
+    private static void popupBump(CardView card, int dir) {
+        try {
+            View d = card == null ? null : card.findViewById(R.id.desktop);
+            Object box = d == null ? null : d.getParent();
+            if (!Slide.on() || !(box instanceof View)) return;
+            Object bg = ((View) box).getBackground();
+            if (bg instanceof Slide.Popup.Bg && ((Slide.Popup.Bg) bg).slide != null) {
+                ((Slide.Popup.Bg) bg).slide.bump(dir);
+            }
+        } catch (Throwable t) {
+        }
     }
 
     /** The screensaver entry's position: after the playlist cover when that one is shown. */
@@ -349,6 +374,13 @@ public final class Photos {
             }
             View saver = card == null ? null : card.findViewById(R.id.ipp_ss_photo);
             if (saver instanceof TextView) popupEntry((TextView) saver, pos == saverPos(card));
+            // the shown entries in order are the positions: desktop, global, cover if shown, saver
+            Object box = desktop.getParent();
+            if (Slide.on() && box instanceof View
+                    && ((View) box).getBackground() instanceof Slide.Popup.Bg) {
+                Slide.Popup s = ((Slide.Popup.Bg) ((View) box).getBackground()).slide;
+                if (s != null) s.to(pos);
+            }
         } catch (Throwable t) {
         }
     }
@@ -357,7 +389,12 @@ public final class Photos {
         int fg = tv.getResources().getColor(
                 focus ? R.color.selected_text_color_submenu : R.color.white);
         ThemeManager.INSTANCE.menuItemSetTextColor(tv, fg, focus);
-        highlight(tv, focus);
+        if (Slide.on()) {
+            tv.setTag(Rows.FLAT);
+            tv.setBackgroundDrawable(null);
+        } else {
+            highlight(tv, focus);
+        }
     }
 
     private static int entryWidth(TextView tv) {
@@ -366,9 +403,14 @@ public final class Photos {
         return (int) Math.ceil(w) + tv.getPaddingLeft() + tv.getPaddingRight();
     }
 
-    /** The strip's top rule; {@code onDrawOver}, so it lies over a highlight. */
+    /** The strip's top rule; {@code onDrawOver}, so it lies over a highlight. Under the entries, the sliding one. */
     static final class Rule extends RecyclerView.ItemDecoration {
         final Paint paint = new Paint();
+        Slide slide;
+
+        public void onDraw(Canvas c, RecyclerView parent, RecyclerView.State state) {
+            if (slide != null) slide.draw(c);
+        }
 
         public void onDrawOver(Canvas c, RecyclerView parent, RecyclerView.State state) {
             c.drawRect(0, 0, parent.getWidth(), RULE_PX, paint);
@@ -461,7 +503,8 @@ public final class Photos {
             Object p = label.getParent();
             if (!(p instanceof View)) return;
             View cell = (View) p;
-            highlight(cell, focus);
+            if (Slide.on()) Slide.entry(cell, focus);
+            else highlight(cell, focus);
             fit(adapter, cell, label);
         } catch (Throwable t) {
         }
