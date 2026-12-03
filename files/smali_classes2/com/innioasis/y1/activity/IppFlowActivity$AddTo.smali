@@ -21,14 +21,14 @@
 
 .method constructor <init>(Lcom/innioasis/y1/activity/IppFlowActivity;Ljava/util/List;Lcom/innioasis/ipp/Flow$Item;Ljava/util/UUID;)V
   .registers 5
-  .line 2053
+  .line 2103
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 2054
+  .line 2104
     iput-object p1, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     iput-object p2, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->songs:Ljava/util/List;
     iput-object p3, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->it:Lcom/innioasis/ipp/Flow$Item;
     iput-object p4, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->id:Ljava/util/UUID;
-  .line 2055
+  .line 2105
     return-void
 .end method
 
@@ -36,52 +36,52 @@
   .catchall { :L0 .. :L4 } :L6
   .registers 4
   :L0
-  .line 2059
+  .line 2109
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->songs:Ljava/util/List;
-  .line 2060
+  .line 2110
     if-nez v0, :L2
-  .line 2061
+  .line 2111
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->it:Lcom/innioasis/ipp/Flow$Item;
     invoke-static { v0 }, Lcom/innioasis/ipp/Flow;->back(Lcom/innioasis/ipp/Flow$Item;)Lcom/innioasis/ipp/Flow$Back;
     move-result-object v0
-  .line 2062
+  .line 2112
     if-nez v0, :L1
     const/4 v0, 0
     goto :L2
   :L1
     iget-object v0, v0, Lcom/innioasis/ipp/Flow$Back;->songs:Ljava/util/List;
   :L2
-  .line 2064
+  .line 2114
     if-eqz v0, :L5
     invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
     move-result v1
     if-eqz v1, :L3
     goto :L5
   :L3
-  .line 2065
+  .line 2115
     sget-object v1, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v1 }, Lcom/innioasis/y1/Y1Application$Companion;->getY1Repository()Lcom/innioasis/y1/database/Y1Repository;
     move-result-object v1
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->id:Ljava/util/UUID;
     invoke-virtual { v1, v0, v2 }, Lcom/innioasis/y1/database/Y1Repository;->addToPlayList(Ljava/util/List;Ljava/util/UUID;)V
-  .line 2066
+  .line 2116
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
-    invoke-static { v0 }, Lcom/innioasis/y1/activity/IppFlowActivity;->access$100(Lcom/innioasis/y1/activity/IppFlowActivity;)Landroid/os/Handler;
+    invoke-static { v0 }, Lcom/innioasis/y1/activity/IppFlowActivity;->access$000(Lcom/innioasis/y1/activity/IppFlowActivity;)Landroid/os/Handler;
     move-result-object v0
     new-instance v1, Lcom/innioasis/y1/activity/IppFlowActivity$Added;
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppFlowActivity$AddTo;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     invoke-direct { v1, v2 }, Lcom/innioasis/y1/activity/IppFlowActivity$Added;-><init>(Lcom/innioasis/y1/activity/IppFlowActivity;)V
     invoke-virtual { v0, v1 }, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
   :L4
-  .line 2068
+  .line 2118
     goto :L7
   :L5
-  .line 2064
+  .line 2114
     return-void
   :L6
-  .line 2067
+  .line 2117
     move-exception v0
   :L7
-  .line 2069
+  .line 2119
     return-void
 .end method

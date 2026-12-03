@@ -128,7 +128,7 @@
     sget-object v1, Lcom/innioasis/ipp/Saver;->BRIGHTS:[I
     array-length v1, v1
     aput v1, v0, v4
-    aput v6, v0, v5
+    aput v7, v0, v5
     aput v7, v0, v6
     aput v6, v0, v7
     aput v6, v0, v8
@@ -226,37 +226,37 @@
 
 .method private static addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
   .registers 6
-  .line 576
-    invoke-virtual { p1, p2 }, Landroid/widget/TextView;->setGravity(I)V
   .line 577
+    invoke-virtual { p1, p2 }, Landroid/widget/TextView;->setGravity(I)V
+  .line 578
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v0, -1
     const/4 v1, -2
     invoke-direct { p2, v0, v1 }, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-  .line 578
-    iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
   .line 579
-    invoke-virtual { p0, p1, p2 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
   .line 580
+    invoke-virtual { p0, p1, p2 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+  .line 581
     return-void
 .end method
 
 .method private armOff()V
   .registers 6
-  .line 631
+  .line 632
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->ui:Landroid/os/Handler;
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->sleep:Ljava/lang/Runnable;
     invoke-virtual { v0, v1 }, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
-  .line 632
+  .line 633
     iget-boolean v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->preview:Z
     if-eqz v0, :L0
     return-void
   :L0
-  .line 633
+  .line 634
     const-string v0, "ss_off"
     invoke-static { p0, v0 }, Lcom/innioasis/ipp/Prefs;->val(Landroid/content/Context;Ljava/lang/String;)I
     move-result v0
-  .line 634
+  .line 635
     if-ltz v0, :L1
     sget-object v1, Lcom/innioasis/ipp/Saver;->OFF_MS:[I
     array-length v1, v1
@@ -264,14 +264,14 @@
   :L1
     const/4 v0, 3
   :L2
-  .line 635
+  .line 636
     sget-object v1, Lcom/innioasis/ipp/Saver;->OFF_MS:[I
     aget v0, v1, v0
-  .line 636
+  .line 637
     if-nez v0, :L3
     return-void
   :L3
-  .line 637
+  .line 638
     const-string v1, "ss_charging"
     invoke-static { p0, v1 }, Lcom/innioasis/ipp/Prefs;->on(Landroid/content/Context;Ljava/lang/String;)Z
     move-result v1
@@ -281,17 +281,17 @@
     if-eqz v1, :L4
     return-void
   :L4
-  .line 638
+  .line 639
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->ui:Landroid/os/Handler;
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->sleep:Ljava/lang/Runnable;
     int-to-long v3, v0
     invoke-virtual { v1, v2, v3, v4 }, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-  .line 639
+  .line 640
     return-void
 .end method
 
 .method private background(Landroid/widget/FrameLayout;)V
-  .registers 5
+  .registers 7
   .line 286
     const-string v0, "ss_background"
     invoke-static { p0, v0 }, Lcom/innioasis/ipp/Prefs;->val(Landroid/content/Context;Ljava/lang/String;)I
@@ -310,25 +310,26 @@
   .line 292
     const/4 v2, 2
     if-eq v0, v2, :L1
+    const/4 v3, 3
+    if-eq v0, v3, :L1
     return-void
   :L1
   .line 293
-    new-instance v0, Landroid/widget/ImageView;
-    invoke-direct { v0, p0 }, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    new-instance v3, Landroid/widget/ImageView;
+    invoke-direct { v3, p0 }, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
   .line 294
-    sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
-    invoke-virtual { v0, v2 }, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    sget-object v4, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+    invoke-virtual { v3, v4 }, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
   .line 295
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
-    invoke-direct { v2, v1, v1 }, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-    invoke-virtual { p1, v0, v2 }, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+    invoke-direct { v4, v1, v1 }, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-virtual { p1, v3, v4 }, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
   .line 296
-    const-string p1, "ss_image"
-    const/4 v1, 0
-    invoke-static { p0, p1, v1 }, Lcom/innioasis/ipp/Prefs;->getString(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static { p0 }, Lcom/innioasis/ipp/Saver;->path(Landroid/content/Context;)Ljava/lang/String;
     move-result-object p1
   .line 297
     if-nez p1, :L2
+    const/4 v1, 0
     goto :L3
   :L2
     invoke-static { p0 }, Lcom/innioasis/ipp/Saver;->wall(Landroid/content/Context;)Landroid/graphics/Bitmap;
@@ -337,28 +338,36 @@
   .line 298
     if-eqz v1, :L4
   .line 299
-    invoke-virtual { v0, v1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-    goto :L6
+    invoke-virtual { v3, v1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    goto :L8
   :L4
   .line 300
-    if-eqz p1, :L5
+    if-eqz p1, :L7
   .line 301
     new-instance v1, Ljava/lang/Thread;
-    new-instance v2, Lcom/innioasis/y1/activity/IppSaverActivity$LoadWall;
-    invoke-direct { v2, p0, v0, p1 }, Lcom/innioasis/y1/activity/IppSaverActivity$LoadWall;-><init>(Lcom/innioasis/y1/activity/IppSaverActivity;Landroid/widget/ImageView;Ljava/lang/String;)V
-    const-string p1, "ipp-saver-wall"
-    invoke-direct { v1, v2, p1 }, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-    invoke-virtual { v1 }, Ljava/lang/Thread;->start()V
+    new-instance v4, Lcom/innioasis/y1/activity/IppSaverActivity$LoadWall;
+    if-ne v0, v2, :L5
+    const/4 v0, 1
     goto :L6
   :L5
+    const/4 v0, 0
+  :L6
+    invoke-direct { v4, p0, v3, p1, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity$LoadWall;-><init>(Lcom/innioasis/y1/activity/IppSaverActivity;Landroid/widget/ImageView;Ljava/lang/String;Z)V
+    const-string p1, "ipp-saver-wall"
+    invoke-direct { v1, v4, p1 }, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+    invoke-virtual { v1 }, Ljava/lang/Thread;->start()V
+    goto :L8
+  :L7
+  .line 302
+    if-ne v0, v2, :L8
   .line 303
     sget-object p1, Lcom/innioasis/y1/utils/WallpaperUtils;->INSTANCE:Lcom/innioasis/y1/utils/WallpaperUtils;
     invoke-virtual { p1 }, Lcom/innioasis/y1/utils/WallpaperUtils;->getGlobalBitmap()Landroid/graphics/Bitmap;
     move-result-object p1
   .line 304
-    if-eqz p1, :L6
-    invoke-virtual { v0, p1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-  :L6
+    if-eqz p1, :L8
+    invoke-virtual { v3, p1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+  :L8
   .line 306
     return-void
 .end method
@@ -485,21 +494,21 @@
 .method private blank()Landroid/graphics/Bitmap;
   .catchall { :L1 .. :L8 } :L9
   .registers 6
-  .line 541
-    iget-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->blankPic:Landroid/graphics/Bitmap;
   .line 542
+    iget-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->blankPic:Landroid/graphics/Bitmap;
+  .line 543
     if-eqz v0, :L0
     invoke-virtual { v0 }, Landroid/graphics/Bitmap;->isRecycled()Z
     move-result v1
     if-nez v1, :L0
     return-object v0
   :L0
-  .line 544
+  .line 545
     const/4 v0, 0
   :L1
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
     invoke-direct { v1 }, Landroid/graphics/BitmapFactory$Options;-><init>()V
-  .line 545
+  .line 546
     const/4 v2, 0
     iput-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
     sget-object v2, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
@@ -510,24 +519,24 @@
     const v3, 2131230831
     invoke-static { v2, v3, v1 }, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;ILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
     move-result-object v1
-  .line 547
+  .line 548
     if-nez v1, :L2
     return-object v0
   :L2
-  .line 548
+  .line 549
     invoke-virtual { v1 }, Landroid/graphics/Bitmap;->getWidth()I
     move-result v2
-  .line 549
+  .line 550
     invoke-virtual { v1 }, Landroid/graphics/Bitmap;->getHeight()I
     move-result v3
-  .line 550
+  .line 551
     if-gt v2, v3, :L3
     move v4, v2
     goto :L4
   :L3
     move v4, v3
   :L4
-  .line 551
+  .line 552
     if-ne v4, v2, :L6
     if-ne v4, v3, :L6
   :L5
@@ -541,51 +550,51 @@
     move-result-object v1
     goto :L5
   :L7
-  .line 552
+  .line 553
     iput-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->blankPic:Landroid/graphics/Bitmap;
   :L8
-  .line 553
+  .line 554
     return-object v1
   :L9
-  .line 554
-    move-exception v1
   .line 555
+    move-exception v1
+  .line 556
     return-object v0
 .end method
 
 .method private brightness(F)V
   .registers 3
-  .line 603
+  .line 604
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getWindow()Landroid/view/Window;
     move-result-object v0
     invoke-virtual { v0 }, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
     move-result-object v0
-  .line 604
-    iput p1, v0, Landroid/view/WindowManager$LayoutParams;->screenBrightness:F
   .line 605
+    iput p1, v0, Landroid/view/WindowManager$LayoutParams;->screenBrightness:F
+  .line 606
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getWindow()Landroid/view/Window;
     move-result-object p1
     invoke-virtual { p1, v0 }, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
-  .line 606
+  .line 607
     return-void
 .end method
 
 .method private centerCover(Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)I
   .registers 6
-  .line 561
+  .line 562
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v0
     invoke-virtual { v0 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
     move-result-object v0
     iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
     add-int/lit8 v0, v0, -48
-  .line 562
+  .line 563
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v1
     invoke-virtual { v1 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
     move-result-object v1
     iget v1, v1, Landroid/util/DisplayMetrics;->heightPixels:I
-  .line 563
+  .line 564
     invoke-static { p1, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->tall(Landroid/widget/TextView;I)I
     move-result p1
     invoke-static { p2, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->tall(Landroid/widget/TextView;I)I
@@ -597,7 +606,7 @@
     add-int/lit8 p1, p1, 14
     add-int/lit8 p1, p1, 6
     add-int/lit8 p1, p1, 4
-  .line 564
+  .line 565
     add-int/lit8 v1, v1, -24
     sub-int/2addr v1, p1
     const/16 p1, 170
@@ -722,7 +731,7 @@
 .method private charging()Z
   .catchall { :L0 .. :L1 } :L3
   .registers 4
-  .line 643
+  .line 644
     const/4 v0, 0
   :L0
     new-instance v1, Landroid/content/IntentFilter;
@@ -731,7 +740,7 @@
     const/4 v2, 0
     invoke-virtual { p0, v2, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
     move-result-object v1
-  .line 644
+  .line 645
     if-eqz v1, :L2
     const-string v2, "plugged"
     invoke-virtual { v1, v2, v0 }, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
@@ -742,15 +751,15 @@
   :L2
     return v0
   :L3
-  .line 645
-    move-exception v1
   .line 646
+    move-exception v1
+  .line 647
     return v0
 .end method
 
 .method private clockBlock(IZ)V
   .registers 10
-  .line 395
+  .line 396
     const/4 v0, 0
     const/4 v1, 1
     if-ne p1, v1, :L0
@@ -760,114 +769,114 @@
     const/4 v2, 0
   :L1
     iput v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->dateOver:I
-  .line 396
+  .line 397
     new-instance v2, Landroid/widget/LinearLayout;
     invoke-direct { v2, p0 }, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-  .line 397
-    invoke-virtual { v2, v1 }, Landroid/widget/LinearLayout;->setOrientation(I)V
   .line 398
+    invoke-virtual { v2, v1 }, Landroid/widget/LinearLayout;->setOrientation(I)V
+  .line 399
     invoke-static { p1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->gravityOf(I)I
     move-result v3
     invoke-virtual { v2, v3 }, Landroid/widget/LinearLayout;->setGravity(I)V
-  .line 399
+  .line 400
     const-string v3, "ss_clock_color"
     invoke-direct { p0, v3 }, Lcom/innioasis/y1/activity/IppSaverActivity;->color(Ljava/lang/String;)I
     move-result v3
     invoke-direct { p0, v3, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->text(IZ)Landroid/widget/TextView;
     move-result-object v1
     iput-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->clock:Landroid/widget/TextView;
-  .line 400
+  .line 401
     const/16 v3, 320
     const/16 v4, 116
     const/high16 v5, 0x42DC0000
     const-string v6, "00:00"
     invoke-static { v1, v5, v6, v3, v4 }, Lcom/innioasis/y1/activity/IppSaverActivity;->fit(Landroid/widget/TextView;FLjava/lang/String;II)V
-  .line 401
+  .line 402
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->clock:Landroid/widget/TextView;
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v4, -2
     invoke-direct { v3, v4, v4 }, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual { v2, v1, v3 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 402
-    if-eqz p2, :L2
   .line 403
+    if-eqz p2, :L2
+  .line 404
     const-string p2, "ss_text_color"
     invoke-direct { p0, p2 }, Lcom/innioasis/y1/activity/IppSaverActivity;->color(Ljava/lang/String;)I
     move-result p2
     invoke-direct { p0, p2, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->text(IZ)Landroid/widget/TextView;
     move-result-object p2
     iput-object p2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
-  .line 404
+  .line 405
     const-string v1, "Hg"
     const/16 v3, 30
     const/high16 v5, 0x41C00000
     invoke-static { p2, v5, v1, v0, v3 }, Lcom/innioasis/y1/activity/IppSaverActivity;->fit(Landroid/widget/TextView;FLjava/lang/String;II)V
-  .line 405
+  .line 406
     iget-object p2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
     invoke-static { p1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->gravityOf(I)I
     move-result v0
     invoke-virtual { p2, v0 }, Landroid/widget/TextView;->setGravity(I)V
-  .line 406
+  .line 407
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
     invoke-direct { p2, v4, v4 }, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-  .line 407
+  .line 408
     const/16 v0, 8
     iput v0, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-  .line 408
+  .line 409
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
     invoke-virtual { v2, v0, p2 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
   :L2
-  .line 410
+  .line 411
     new-instance p2, Landroid/widget/FrameLayout$LayoutParams;
     invoke-direct { p2, v4, v4 }, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-  .line 411
+  .line 412
     invoke-static { p1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->gravityOf(I)I
     move-result p1
     or-int/lit8 p1, p1, 16
     iput p1, p2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
-  .line 412
+  .line 413
     const/16 p1, 24
     iput p1, p2, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-  .line 413
-    iput p1, p2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
   .line 414
+    iput p1, p2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+  .line 415
     iget-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->content:Landroid/widget/FrameLayout;
     invoke-virtual { p1, v2, p2 }, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 415
-    invoke-direct { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->tick()V
   .line 416
+    invoke-direct { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->tick()V
+  .line 417
     return-void
 .end method
 
 .method private color(Ljava/lang/String;)I
   .registers 3
-  .line 335
+  .line 336
     invoke-static { p0, p1 }, Lcom/innioasis/ipp/Prefs;->val(Landroid/content/Context;Ljava/lang/String;)I
     move-result p1
-  .line 336
+  .line 337
     const/4 v0, 1
     if-ne p1, v0, :L0
     const p1, -15592942
     return p1
   :L0
-  .line 337
+  .line 338
     const/4 v0, 2
     if-ne p1, v0, :L2
-  .line 338
+  .line 339
     invoke-static { }, Lcom/innioasis/ipp/Icons;->progressColor()I
     move-result p1
-  .line 339
+  .line 340
     if-nez p1, :L1
     invoke-static { }, Lcom/innioasis/ipp/Icons;->themeColor()I
     move-result p1
   :L1
-  .line 340
+  .line 341
     if-eqz p1, :L2
     const/high16 v0, 0xFF000000
     or-int/2addr p1, v0
     return p1
   :L2
-  .line 342
+  .line 343
     const/4 p1, -1
     return p1
 .end method
@@ -897,25 +906,25 @@
 
 .method private fadeStep()V
   .registers 5
-  .line 609
+  .line 610
     iget v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->step:I
     add-int/lit8 v0, v0, 1
     iput v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->step:I
-  .line 610
+  .line 611
     int-to-float v0, v0
     const/high16 v1, 0x41C80000
     div-float/2addr v0, v1
     const/high16 v1, 0x3F800000
     invoke-static { v1, v0 }, Ljava/lang/Math;->min(FF)F
     move-result v0
-  .line 611
+  .line 612
     iget v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->from:F
     iget v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->target:F
     sub-float/2addr v2, v1
     mul-float v2, v2, v0
     add-float/2addr v1, v2
     invoke-direct { p0, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->brightness(F)V
-  .line 612
+  .line 613
     iget v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->step:I
     const/16 v1, 25
     if-ge v0, v1, :L0
@@ -924,30 +933,30 @@
     const-wide/16 v2, 60
     invoke-virtual { v0, v1, v2, v3 }, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
   :L0
-  .line 613
+  .line 614
     return-void
 .end method
 
 .method private static fit(Landroid/widget/TextView;FLjava/lang/String;II)V
   .registers 9
-  .line 363
+  .line 364
     new-instance v0, Landroid/text/TextPaint;
     invoke-virtual { p0 }, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
     move-result-object v1
     invoke-direct { v0, v1 }, Landroid/text/TextPaint;-><init>(Landroid/graphics/Paint;)V
-  .line 364
+  .line 365
     nop
   :L0
-  .line 365
+  .line 366
     const/high16 v1, 0x41000000
     cmpl-float v1, p1, v1
     if-lez v1, :L3
-  .line 366
-    invoke-virtual { v0, p1 }, Landroid/text/TextPaint;->setTextSize(F)V
   .line 367
+    invoke-virtual { v0, p1 }, Landroid/text/TextPaint;->setTextSize(F)V
+  .line 368
     invoke-virtual { v0 }, Landroid/text/TextPaint;->getFontMetrics()Landroid/graphics/Paint$FontMetrics;
     move-result-object v1
-  .line 368
+  .line 369
     if-lez p3, :L1
     invoke-virtual { v0, p2 }, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
     move-result v2
@@ -963,15 +972,15 @@
     if-gtz v1, :L2
     goto :L3
   :L2
-  .line 365
+  .line 366
     const/high16 v1, 0x3F800000
     sub-float/2addr p1, v1
     goto :L0
   :L3
-  .line 370
+  .line 371
     const/4 p2, 0
     invoke-virtual { p0, p2, p1 }, Landroid/widget/TextView;->setTextSize(IF)V
-  .line 371
+  .line 372
     return-void
 .end method
 
@@ -979,7 +988,7 @@
   .catchall { :L0 .. :L1 } :L2
   .registers 4
   :L0
-  .line 652
+  .line 653
     const-string v0, "power"
     invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
     move-result-object v0
@@ -988,24 +997,24 @@
     move-result-wide v1
     invoke-virtual { v0, v1, v2 }, Landroid/os/PowerManager;->goToSleep(J)V
   :L1
-  .line 656
+  .line 657
     goto :L3
   :L2
-  .line 653
+  .line 654
     move-exception v0
-  .line 655
+  .line 656
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getWindow()Landroid/view/Window;
     move-result-object v0
     const/16 v1, 128
     invoke-virtual { v0, v1 }, Landroid/view/Window;->clearFlags(I)V
   :L3
-  .line 657
+  .line 658
     return-void
 .end method
 
 .method private static gravityOf(I)I
   .registers 2
-  .line 374
+  .line 375
     if-nez p0, :L0
     const/4 p0, 3
     goto :L2
@@ -1022,39 +1031,39 @@
 
 .method private layout()V
   .registers 5
-  .line 379
+  .line 380
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->content:Landroid/widget/FrameLayout;
     invoke-virtual { v0 }, Landroid/widget/FrameLayout;->removeAllViews()V
-  .line 380
+  .line 381
     const/4 v0, 0
     iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->clock:Landroid/widget/TextView;
-  .line 381
-    iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
   .line 382
-    iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
+    iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
   .line 383
-    iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
+    iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
   .line 384
+    iput-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
+  .line 385
     iget v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->style:I
     invoke-static { v1 }, Lcom/innioasis/ipp/Saver;->kind(I)I
     move-result v1
-  .line 385
+  .line 386
     iget v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->style:I
     invoke-static { v2 }, Lcom/innioasis/ipp/Saver;->side(I)I
     move-result v2
-  .line 386
+  .line 387
     const/4 v3, 2
     if-ne v1, v3, :L0
     invoke-static { }, Lcom/innioasis/y1/activity/IppSaverActivity;->playing()Lcom/innioasis/y1/database/Song;
     move-result-object v0
   :L0
-  .line 387
-    if-eqz v0, :L1
   .line 388
+    if-eqz v0, :L1
+  .line 389
     invoke-direct { p0, v0, v2 }, Lcom/innioasis/y1/activity/IppSaverActivity;->song(Lcom/innioasis/y1/database/Song;I)V
     goto :L4
   :L1
-  .line 390
+  .line 391
     const/4 v0, 1
     if-ne v1, v0, :L2
     goto :L3
@@ -1063,28 +1072,28 @@
   :L3
     invoke-direct { p0, v2, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->clockBlock(IZ)V
   :L4
-  .line 392
+  .line 393
     return-void
 .end method
 
 .method private line(Ljava/lang/String;IZFI)Landroid/widget/TextView;
   .registers 7
-  .line 446
+  .line 447
     invoke-direct { p0, p2, p3 }, Lcom/innioasis/y1/activity/IppSaverActivity;->text(IZ)Landroid/widget/TextView;
     move-result-object p2
-  .line 447
+  .line 448
     const-string p3, "Hg"
     const/4 v0, 0
     invoke-static { p2, p4, p3, v0, p5 }, Lcom/innioasis/y1/activity/IppSaverActivity;->fit(Landroid/widget/TextView;FLjava/lang/String;II)V
-  .line 448
+  .line 449
     const/4 p3, 2
     invoke-virtual { p2, p3 }, Landroid/widget/TextView;->setMaxLines(I)V
-  .line 449
+  .line 450
     sget-object p3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
     invoke-virtual { p2, p3 }, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-  .line 450
-    invoke-virtual { p2, p1 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
   .line 451
+    invoke-virtual { p2, p1 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  .line 452
     return-object p2
 .end method
 
@@ -1120,13 +1129,21 @@
     const-string v0, "ss_background"
     invoke-static { p0, v0 }, Lcom/innioasis/ipp/Prefs;->val(Landroid/content/Context;Ljava/lang/String;)I
     move-result v0
+  .line 332
     const/4 v1, 2
+    if-eq v0, v1, :L1
+    const/4 v1, 3
     if-ne v0, v1, :L0
-    const/4 v0, 1
+    invoke-static { p0 }, Lcom/innioasis/ipp/Saver;->path(Landroid/content/Context;)Ljava/lang/String;
+    move-result-object v0
+    if-eqz v0, :L0
     goto :L1
   :L0
     const/4 v0, 0
+    goto :L2
   :L1
+    const/4 v0, 1
+  :L2
     return v0
 .end method
 
@@ -1148,13 +1165,13 @@
 .method private static playing()Lcom/innioasis/y1/database/Song;
   .catchall { :L0 .. :L2 } :L3
   .registers 2
-  .line 438
+  .line 439
     const/4 v0, 0
   :L0
     sget-object v1, Lcom/innioasis/y1/Y1Application;->Companion:Lcom/innioasis/y1/Y1Application$Companion;
     invoke-virtual { v1 }, Lcom/innioasis/y1/Y1Application$Companion;->getPlayerService()Lcom/innioasis/y1/service/PlayerService;
     move-result-object v1
-  .line 439
+  .line 440
     if-nez v1, :L1
     goto :L2
   :L1
@@ -1163,9 +1180,9 @@
   :L2
     return-object v0
   :L3
-  .line 440
-    move-exception v1
   .line 441
+    move-exception v1
+  .line 442
     return-object v0
 .end method
 
@@ -1173,11 +1190,11 @@
   .catchall { :L0 .. :L1 } :L2
   .catchall { :L9 .. :L10 } :L11
   .registers 14
-  .line 455
+  .line 456
     const-string v0, "ss_text_color"
     invoke-direct { p0, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->color(Ljava/lang/String;)I
     move-result v0
-  .line 456
+  .line 457
     invoke-virtual { p1 }, Lcom/innioasis/y1/database/Song;->getSongName()Ljava/lang/String;
     move-result-object v1
     invoke-virtual { p1 }, Lcom/innioasis/y1/database/Song;->getName()Ljava/lang/String;
@@ -1191,21 +1208,21 @@
     move v3, v0
     invoke-direct/range { v1 .. v6 }, Lcom/innioasis/y1/activity/IppSaverActivity;->line(Ljava/lang/String;IZFI)Landroid/widget/TextView;
     move-result-object v7
-  .line 457
+  .line 458
     invoke-virtual { p1 }, Lcom/innioasis/y1/database/Song;->getArtist()Ljava/lang/String;
     move-result-object v1
   :L0
-  .line 459
+  .line 460
     invoke-static { v1, p1 }, Lcom/innioasis/ipp/Feat;->artist(Ljava/lang/String;Lcom/innioasis/y1/database/Song;)Ljava/lang/String;
     move-result-object v1
   :L1
-  .line 461
+  .line 462
     goto :L3
   :L2
-  .line 460
+  .line 461
     move-exception v2
   :L3
-  .line 462
+  .line 463
     sget-object v2, Lcom/innioasis/music/util/Other;->INSTANCE:Lcom/innioasis/music/util/Other;
     const-string v8, ""
     if-nez v1, :L4
@@ -1220,12 +1237,12 @@
     move v3, v0
     invoke-direct/range { v1 .. v6 }, Lcom/innioasis/y1/activity/IppSaverActivity;->line(Ljava/lang/String;IZFI)Landroid/widget/TextView;
     move-result-object v9
-  .line 463
+  .line 464
     invoke-virtual { p1 }, Lcom/innioasis/y1/database/Song;->getAlbum()Ljava/lang/String;
     move-result-object v1
     invoke-static { v1 }, Lcom/innioasis/ipp/Albums;->realName(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
-  .line 464
+  .line 465
     sget-object v2, Lcom/innioasis/music/util/Other;->INSTANCE:Lcom/innioasis/music/util/Other;
     if-nez v1, :L5
     goto :L6
@@ -1241,18 +1258,18 @@
     move v3, v0
     invoke-direct/range { v1 .. v6 }, Lcom/innioasis/y1/activity/IppSaverActivity;->line(Ljava/lang/String;IZFI)Landroid/widget/TextView;
     move-result-object v0
-  .line 466
+  .line 467
     new-instance v1, Landroid/widget/ImageView;
     invoke-direct { v1, p0 }, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
     iput-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
-  .line 467
+  .line 468
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
     invoke-virtual { v1, v2 }, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
-  .line 468
+  .line 469
     invoke-virtual { p1 }, Lcom/innioasis/y1/database/Song;->getPath()Ljava/lang/String;
     move-result-object p1
     iput-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
-  .line 469
+  .line 470
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->lastPath:Ljava/lang/String;
     invoke-virtual { p1, v1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result p1
@@ -1262,41 +1279,41 @@
   :L7
     const/4 p1, 0
   :L8
-  .line 470
+  .line 471
     if-nez p1, :L12
   :L9
-  .line 472
+  .line 473
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
     invoke-static { v1 }, Lcom/innioasis/ipp/BigCover;->peekTrack(Ljava/lang/String;)Landroid/graphics/Bitmap;
     move-result-object p1
   :L10
-  .line 474
+  .line 475
     goto :L12
   :L11
-  .line 473
+  .line 474
     move-exception v1
   :L12
-  .line 476
-    if-eqz p1, :L13
   .line 477
+    if-eqz p1, :L13
+  .line 478
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
     invoke-virtual { v1, p1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-  .line 478
+  .line 479
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
     iput-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->lastPath:Ljava/lang/String;
-  .line 479
+  .line 480
     iput-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->lastCover:Landroid/graphics/Bitmap;
     goto :L15
   :L13
-  .line 481
+  .line 482
     invoke-direct { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->blank()Landroid/graphics/Bitmap;
     move-result-object p1
-  .line 482
+  .line 483
     if-eqz p1, :L14
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
     invoke-virtual { v1, p1 }, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
   :L14
-  .line 483
+  .line 484
     new-instance p1, Ljava/lang/Thread;
     new-instance v1, Lcom/innioasis/y1/activity/IppSaverActivity$LoadCover;
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
@@ -1305,7 +1322,7 @@
     invoke-direct { p1, v1, v2 }, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
     invoke-virtual { p1 }, Ljava/lang/Thread;->start()V
   :L15
-  .line 486
+  .line 487
     const/4 p1, -1
     const/4 v1, 6
     const/16 v2, 16
@@ -1313,45 +1330,45 @@
     const/16 v4, 24
     const/4 v5, 1
     if-ne p2, v5, :L16
-  .line 487
+  .line 488
     new-instance p2, Landroid/widget/LinearLayout;
     invoke-direct { p2, p0 }, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-  .line 488
-    invoke-virtual { p2, v5 }, Landroid/widget/LinearLayout;->setOrientation(I)V
   .line 489
-    invoke-virtual { p2, v5 }, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual { p2, v5 }, Landroid/widget/LinearLayout;->setOrientation(I)V
   .line 490
+    invoke-virtual { p2, v5 }, Landroid/widget/LinearLayout;->setGravity(I)V
+  .line 491
     invoke-direct { p0, v7, v9, v0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->centerCover(Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)I
     move-result v6
-  .line 491
+  .line 492
     iget-object v8, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
     invoke-direct { v10, v6, v6 }, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual { p2, v8, v10 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 492
+  .line 493
     const/16 v6, 14
     invoke-static { p2, v7, v5, v6 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
-  .line 493
-    invoke-static { p2, v9, v5, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
   .line 494
+    invoke-static { p2, v9, v5, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
+  .line 495
     const/4 v1, 4
     invoke-static { p2, v0, v5, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
-  .line 495
+  .line 496
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
     invoke-direct { v0, p1, v3 }, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-  .line 496
-    iput v2, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
   .line 497
-    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+    iput v2, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
   .line 498
-    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
   .line 499
+    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+  .line 500
     iget-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->content:Landroid/widget/FrameLayout;
     invoke-virtual { p1, p2, v0 }, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 500
+  .line 501
     return-void
   :L16
-  .line 502
+  .line 503
     const/4 v6, 0
     if-nez p2, :L17
     const/4 p2, 1
@@ -1359,83 +1376,83 @@
   :L17
     const/4 p2, 0
   :L18
-  .line 503
+  .line 504
     new-instance v8, Landroid/widget/LinearLayout;
     invoke-direct { v8, p0 }, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-  .line 504
-    invoke-virtual { v8, v6 }, Landroid/widget/LinearLayout;->setOrientation(I)V
   .line 505
-    invoke-virtual { v8, v2 }, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual { v8, v6 }, Landroid/widget/LinearLayout;->setOrientation(I)V
   .line 506
+    invoke-virtual { v8, v2 }, Landroid/widget/LinearLayout;->setGravity(I)V
+  .line 507
     new-instance v10, Landroid/widget/LinearLayout;
     invoke-direct { v10, p0 }, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-  .line 507
-    invoke-virtual { v10, v5 }, Landroid/widget/LinearLayout;->setOrientation(I)V
   .line 508
+    invoke-virtual { v10, v5 }, Landroid/widget/LinearLayout;->setOrientation(I)V
+  .line 509
     if-eqz p2, :L19
     const/4 v5, 3
     goto :L20
   :L19
     const/4 v5, 5
   :L20
-  .line 509
-    invoke-static { v10, v7, v5, v6 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
   .line 510
+    invoke-static { v10, v7, v5, v6 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
+  .line 511
     const/16 v7, 8
     invoke-static { v10, v9, v5, v7 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
-  .line 511
-    invoke-static { v10, v0, v5, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
   .line 512
+    invoke-static { v10, v0, v5, v1 }, Lcom/innioasis/y1/activity/IppSaverActivity;->addLine(Landroid/widget/LinearLayout;Landroid/widget/TextView;II)V
+  .line 513
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
     const/16 v1, 180
     invoke-direct { v0, v1, v1 }, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-  .line 513
+  .line 514
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
     const/high16 v5, 0x3F800000
     invoke-direct { v1, v6, v3, v5 }, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-  .line 514
+  .line 515
     new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
     invoke-direct { v5, p1, v3 }, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-  .line 515
+  .line 516
     iput v2, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
-  .line 517
+  .line 518
     const/16 p1, 20
     if-eqz p2, :L21
-  .line 518
-    iput p1, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
   .line 519
+    iput p1, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+  .line 520
     iget-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
     invoke-virtual { v8, p1, v0 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 520
-    invoke-virtual { v8, v10, v1 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
   .line 521
-    iput v4, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+    invoke-virtual { v8, v10, v1 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
   .line 522
+    iput v4, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+  .line 523
     iput v7, v5, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
     goto :L22
   :L21
-  .line 524
-    iput p1, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
   .line 525
-    invoke-virtual { v8, v10, v1 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iput p1, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
   .line 526
+    invoke-virtual { v8, v10, v1 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+  .line 527
     iget-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->cover:Landroid/widget/ImageView;
     invoke-virtual { v8, p1, v0 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 527
-    iput v7, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
   .line 528
+    iput v7, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+  .line 529
     iput v4, v5, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
   :L22
-  .line 530
+  .line 531
     iget-object p1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->content:Landroid/widget/FrameLayout;
     invoke-virtual { p1, v8, v5 }, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-  .line 531
+  .line 532
     return-void
 .end method
 
 .method private songChanged()V
   .registers 3
-  .line 583
+  .line 584
     iget v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->style:I
     invoke-static { v0 }, Lcom/innioasis/ipp/Saver;->kind(I)I
     move-result v0
@@ -1443,10 +1460,10 @@
     if-eq v0, v1, :L0
     return-void
   :L0
-  .line 584
+  .line 585
     invoke-static { }, Lcom/innioasis/y1/activity/IppSaverActivity;->playing()Lcom/innioasis/y1/database/Song;
     move-result-object v0
-  .line 585
+  .line 586
     if-nez v0, :L1
     const/4 v0, 0
     goto :L2
@@ -1454,7 +1471,7 @@
     invoke-virtual { v0 }, Lcom/innioasis/y1/database/Song;->getPath()Ljava/lang/String;
     move-result-object v0
   :L2
-  .line 586
+  .line 587
     if-eqz v0, :L3
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->coverPath:Ljava/lang/String;
     invoke-virtual { v0, v1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1462,9 +1479,9 @@
     if-eqz v0, :L3
     return-void
   :L3
-  .line 587
-    invoke-direct { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->layout()V
   .line 588
+    invoke-direct { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->layout()V
+  .line 589
     return-void
 .end method
 
@@ -1472,13 +1489,13 @@
   .catchall { :L0 .. :L1 } :L2
   .registers 3
   :L0
-  .line 594
+  .line 595
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getContentResolver()Landroid/content/ContentResolver;
     move-result-object v0
     const-string v1, "screen_brightness"
     invoke-static { v0, v1 }, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;)I
     move-result v0
-  .line 596
+  .line 597
     int-to-float v0, v0
     const/high16 v1, 0x437F0000
     div-float/2addr v0, v1
@@ -1491,19 +1508,19 @@
   :L1
     return v0
   :L2
-  .line 597
-    move-exception v0
   .line 598
+    move-exception v0
+  .line 599
     iget v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->target:F
     return v0
 .end method
 
 .method private static tall(Landroid/widget/TextView;I)I
   .registers 12
-  .line 568
+  .line 569
     invoke-virtual { p0 }, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
     move-result-object v0
-  .line 569
+  .line 570
     new-instance v9, Landroid/text/StaticLayout;
     if-nez v0, :L0
     const-string v0, ""
@@ -1518,12 +1535,12 @@
     move-object v1, v9
     move v4, p1
     invoke-direct/range { v1 .. v8 }, Landroid/text/StaticLayout;-><init>(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFZ)V
-  .line 571
+  .line 572
     invoke-virtual { p0 }, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
     move-result-object p0
     invoke-virtual { p0 }, Landroid/text/TextPaint;->getFontMetricsInt()Landroid/graphics/Paint$FontMetricsInt;
     move-result-object p0
-  .line 572
+  .line 573
     const/4 p1, 1
     invoke-virtual { v9 }, Landroid/text/StaticLayout;->getLineCount()I
     move-result v0
@@ -1541,22 +1558,22 @@
 
 .method private text(IZ)Landroid/widget/TextView;
   .registers 6
-  .line 346
+  .line 347
     new-instance v0, Landroid/widget/TextView;
     invoke-direct { v0, p0 }, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-  .line 347
-    invoke-virtual { v0, p1 }, Landroid/widget/TextView;->setTextColor(I)V
   .line 348
+    invoke-virtual { v0, p1 }, Landroid/widget/TextView;->setTextColor(I)V
+  .line 349
     sget-object v1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
     invoke-virtual { v0, v1, p2 }, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
-  .line 349
+  .line 350
     const/4 p2, 0
     invoke-virtual { v0, p2 }, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-  .line 350
+  .line 351
     invoke-direct { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->onPicture()Z
     move-result v1
     if-eqz v1, :L3
-  .line 352
+  .line 353
     shr-int/lit8 v1, p1, 16
     and-int/lit16 v1, v1, 255
     shr-int/lit8 v2, p1, 8
@@ -1570,7 +1587,7 @@
     if-le p1, v1, :L0
     const/4 p2, 1
   :L0
-  .line 353
+  .line 354
     if-eqz p2, :L1
     const/high16 p1, 0xB3000000
     goto :L2
@@ -1582,24 +1599,24 @@
     const/high16 v2, 0x3F800000
     invoke-virtual { v0, p2, v1, v2, p1 }, Landroid/widget/TextView;->setShadowLayer(FFFI)V
   :L3
-  .line 355
+  .line 356
     return-object v0
 .end method
 
 .method private tick()V
   .registers 8
-  .line 419
+  .line 420
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->clock:Landroid/widget/TextView;
     if-nez v0, :L0
     return-void
   :L0
-  .line 420
+  .line 421
     new-instance v0, Ljava/util/Date;
     invoke-direct { v0 }, Ljava/util/Date;-><init>()V
-  .line 421
+  .line 422
     invoke-static { p0 }, Landroid/text/format/DateFormat;->is24HourFormat(Landroid/content/Context;)Z
     move-result v1
-  .line 422
+  .line 423
     if-eqz v1, :L1
     const-string v1, "kk:mm"
     goto :L2
@@ -1610,27 +1627,27 @@
     move-result-object v1
     invoke-interface { v1 }, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
     move-result-object v1
-  .line 423
+  .line 424
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->clock:Landroid/widget/TextView;
     invoke-virtual { v2, v1 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-  .line 424
+  .line 425
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
     if-nez v2, :L3
     return-void
   :L3
-  .line 425
+  .line 426
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/IppSaverActivity;->getResources()Landroid/content/res/Resources;
     move-result-object v2
     invoke-virtual { v2 }, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
     move-result-object v2
     iget-object v2, v2, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
-  .line 426
+  .line 427
     const-string v3, "EEEE"
     invoke-static { v3, v0 }, Landroid/text/format/DateFormat;->format(Ljava/lang/CharSequence;Ljava/util/Date;)Ljava/lang/CharSequence;
     move-result-object v3
     invoke-interface { v3 }, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
     move-result-object v3
-  .line 427
+  .line 428
     invoke-virtual { v3 }, Ljava/lang/String;->length()I
     move-result v4
     const/4 v5, 1
@@ -1651,12 +1668,12 @@
     invoke-virtual { v3 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v3
   :L4
-  .line 428
+  .line 429
     invoke-static { v5, v2 }, Ljava/text/DateFormat;->getDateInstance(ILjava/util/Locale;)Ljava/text/DateFormat;
     move-result-object v2
     invoke-virtual { v2, v0 }, Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
     move-result-object v0
-  .line 430
+  .line 431
     iget-object v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->clock:Landroid/widget/TextView;
     invoke-virtual { v2 }, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
     move-result-object v2
@@ -1668,7 +1685,7 @@
     double-to-int v1, v1
     iget v2, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->dateOver:I
     add-int/2addr v1, v2
-  .line 431
+  .line 432
     new-instance v2, Ljava/lang/StringBuilder;
     invoke-direct { v2 }, Ljava/lang/StringBuilder;-><init>()V
     invoke-virtual { v2, v3 }, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1680,10 +1697,10 @@
     move-result-object v2
     invoke-virtual { v2 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v2
-  .line 432
+  .line 433
     iget-object v4, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
     invoke-virtual { v4, v1 }, Landroid/widget/TextView;->setMaxWidth(I)V
-  .line 433
+  .line 434
     iget-object v4, p0, Lcom/innioasis/y1/activity/IppSaverActivity;->date:Landroid/widget/TextView;
     invoke-virtual { v4 }, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
     move-result-object v5
@@ -1707,7 +1724,7 @@
     move-result-object v2
   :L6
     invoke-virtual { v4, v2 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-  .line 434
+  .line 435
     return-void
 .end method
 

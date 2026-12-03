@@ -14,7 +14,7 @@
 
 .method constructor <init>(Lcom/innioasis/y1/activity/IppFlowActivity$Opts;)V
   .registers 2
-  .line 1055
+  .line 1105
     invoke-direct { p0 }, Lcom/innioasis/ipp/Column$Painter;-><init>()V
     iput-object p1, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Opts$Look;->o:Lcom/innioasis/y1/activity/IppFlowActivity$Opts;
     return-void
@@ -22,8 +22,8 @@
 
 .method public paint(I)V
   .registers 3
-  .line 1057
+  .line 1107
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Opts$Look;->o:Lcom/innioasis/y1/activity/IppFlowActivity$Opts;
-    invoke-static { v0, p1 }, Lcom/innioasis/y1/activity/IppFlowActivity$Opts;->access$000(Lcom/innioasis/y1/activity/IppFlowActivity$Opts;I)V
+    invoke-static { v0, p1 }, Lcom/innioasis/y1/activity/IppFlowActivity$Opts;->access$100(Lcom/innioasis/y1/activity/IppFlowActivity$Opts;I)V
     return-void
 .end method

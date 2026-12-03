@@ -63,7 +63,7 @@ Menu: style, status bar style and text color.
 Screensaver: style (except for "brightness").
 Key tone: sound.
 ---
-To add a screensaver background (screensaver), a USB screen background (usb), or a better-Y icon (logo), place the images in the theme folder and enter their filenames in the "images" group of better-Y.json.
+To add a screensaver background (screensaver), a USB screen background (usb), a Cover Flow background (coverflow), or a better-Y icon (logo), place the images in the theme folder and enter their filenames in the "images" group of better-Y.json.
 
 Supported formats are *.png, *.jpg, and *.jpeg.
 ---
@@ -419,7 +419,8 @@ How long the screensaver stays before the screen goes off.
 [ss_background in screensaver if ss_on] Background
 * Light
 * Dark
-* Wallpaper
+* Theme background
+* Custom background
 
 [ss_tint in screensaver if ss_on] Background tint
 * Off

@@ -44,6 +44,7 @@ import com.innioasis.ipp.Photos;
 import com.innioasis.ipp.Prefs;
 import com.innioasis.ipp.Queue;
 import com.innioasis.ipp.Rows;
+import com.innioasis.ipp.Saver;
 import com.innioasis.ipp.Theme;
 import com.innioasis.music.MusicPlayerActivity;
 import com.innioasis.music.adapter.SubmenuAdapter;
@@ -64,10 +65,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Cover Flow: the library's albums as a row of covers ({@link FlowView}) over the theme's
- * global wallpaper. The wheel moves along the row, centre turns the cover over to its track list, centre
- * on a track plays the album from it and carries the cover into Now Playing, top turns back and
- * then leaves, a long top press on the row opens the album's menu.
+ * Cover Flow: the library's albums as a row of covers ({@link FlowView}) over the theme's own
+ * Cover Flow background, or the global wallpaper. The wheel moves along the row, centre turns the
+ * cover over to its track list, centre on a track plays the album from it and carries the cover
+ * into Now Playing, top turns back and then leaves, a long top press on the row opens the album's
+ * menu.
  */
 public final class IppFlowActivity extends BaseActivity {
 
@@ -258,8 +260,56 @@ public final class IppFlowActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        themeBack();
         boolean turn = Flow.takeReturning();
         if (state == 4) back(turn);
+    }
+
+    /**
+     * The theme's own Cover Flow background in place of the global wallpaper: at once when in
+     * memory, otherwise read and checked off the main thread (the theme's file is on the card).
+     */
+    private void themeBack() {
+        Bitmap b = Saver.flowShown();
+        if (b != null) showBack(b);
+        new Thread(new LoadBack(this), "ipp-flow-back").start();
+    }
+
+    private Bitmap backShown;
+
+    void showBack(Bitmap b) {
+        if (b == null || b == backShown) return;
+        backShown = b;
+        getWindow().getDecorView().setBackgroundDrawable(new BitmapDrawable(getResources(), b));
+    }
+
+    static final class LoadBack implements Runnable {
+        private final IppFlowActivity a;
+
+        LoadBack(IppFlowActivity a) {
+            this.a = a;
+        }
+
+        @Override
+        public void run() {
+            Bitmap b = Saver.themeFlow(a, true);
+            if (b != null && a.ui != null) a.ui.post(new ShowBack(a, b));
+        }
+    }
+
+    static final class ShowBack implements Runnable {
+        private final IppFlowActivity a;
+        private final Bitmap b;
+
+        ShowBack(IppFlowActivity a, Bitmap b) {
+            this.a = a;
+            this.b = b;
+        }
+
+        @Override
+        public void run() {
+            if (!a.isFinishing()) a.showBack(b);
+        }
     }
 
     @Override

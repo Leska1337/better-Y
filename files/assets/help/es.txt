@@ -60,7 +60,7 @@ Menú: estilo, estilo y color del texto de la barra de estado.
 Salvapantallas: estilo (excepto "brillo").
 Tono de tecla: sonido.
 ---
-Para añadir un fondo de salvapantallas (screensaver), un fondo para la pantalla USB (usb) o un icono de better-Y (logo), coloque las imágenes en la carpeta del tema y escriba sus nombres de archivo en el grupo "images" del archivo better-Y.json.
+Para añadir un fondo de salvapantallas (screensaver), un fondo para la pantalla USB (usb), un fondo para Cover Flow (coverflow) o un icono de better-Y (logo), coloque las imágenes en la carpeta del tema y escriba sus nombres de archivo en el grupo "images" del archivo better-Y.json.
 
 Se admiten los formatos *.png, *.jpg y *.jpeg.
 ---
@@ -447,7 +447,8 @@ Cuánto tiempo se mantiene el salvapantallas antes de que se apague la pantalla.
 [ss_background] Fondo
 * Claro
 * Oscuro
-* Fondo de pantalla
+* Fondo del tema
+* Fondo personalizado
 
 [ss_tint] Tono del fondo
 * Desactivado

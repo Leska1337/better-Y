@@ -14,6 +14,8 @@
 
 .field private final static IMAGES:Ljava/lang/String; = "images"
 
+.field final static IMG_FLOW:Ljava/lang/String; = "coverflow"
+
 .field private final static IMG_KEYS:[Ljava/lang/String;
 
 .field final static IMG_LOGO:Ljava/lang/String; = "logo"
@@ -43,7 +45,7 @@
 .method static constructor <clinit>()V
   .registers 27
   .line 33
-    const/4 v0, 3
+    const/4 v0, 4
     new-array v1, v0, [Ljava/lang/String;
     const/4 v2, 0
     const-string v3, "screensaver"
@@ -54,27 +56,29 @@
     const-string v4, "logo"
     const/4 v6, 2
     aput-object v4, v1, v6
+    const-string v4, "coverflow"
+    const/4 v7, 3
+    aput-object v4, v1, v7
     sput-object v1, Lcom/innioasis/ipp/ThemeCfg;->IMG_KEYS:[Ljava/lang/String;
   .line 35
-    new-array v1, v0, [Ljava/lang/String;
+    new-array v1, v7, [Ljava/lang/String;
     const-string v4, "light"
     aput-object v4, v1, v2
-    const-string v7, "dark"
-    aput-object v7, v1, v5
-    const-string v8, "theme"
-    aput-object v8, v1, v6
+    const-string v8, "dark"
+    aput-object v8, v1, v5
+    const-string v9, "theme"
+    aput-object v9, v1, v6
     sput-object v1, Lcom/innioasis/ipp/ThemeCfg;->TINT:[Ljava/lang/String;
   .line 36
-    const/4 v9, 4
-    new-array v10, v9, [Ljava/lang/String;
+    new-array v10, v0, [Ljava/lang/String;
     aput-object v4, v10, v2
-    aput-object v7, v10, v5
-    aput-object v8, v10, v6
+    aput-object v8, v10, v5
+    aput-object v9, v10, v6
     const-string v11, "off"
-    aput-object v11, v10, v0
+    aput-object v11, v10, v7
     sput-object v10, Lcom/innioasis/ipp/ThemeCfg;->BOX:[Ljava/lang/String;
   .line 37
-    new-array v12, v0, [Ljava/lang/String;
+    new-array v12, v7, [Ljava/lang/String;
     const-string v13, "default"
     aput-object v13, v12, v2
     const-string v14, "simple"
@@ -91,46 +95,47 @@
   .line 39
     new-array v13, v0, [Ljava/lang/String;
     aput-object v4, v13, v2
-    aput-object v7, v13, v5
-    const-string v15, "wallpaper"
-    aput-object v15, v13, v6
+    aput-object v8, v13, v5
+    aput-object v9, v13, v6
+    const-string v15, "custom"
+    aput-object v15, v13, v7
     sput-object v13, Lcom/innioasis/ipp/ThemeCfg;->SS_BG:[Ljava/lang/String;
   .line 40
-    new-array v15, v9, [Ljava/lang/String;
+    new-array v15, v0, [Ljava/lang/String;
     aput-object v11, v15, v2
     aput-object v4, v15, v5
-    aput-object v7, v15, v6
-    aput-object v8, v15, v0
+    aput-object v8, v15, v6
+    aput-object v9, v15, v7
     sput-object v15, Lcom/innioasis/ipp/ThemeCfg;->SS_TINT:[Ljava/lang/String;
   .line 41
     const/16 v4, 9
-    new-array v7, v4, [Ljava/lang/String;
-    const-string v8, "clock_left"
-    aput-object v8, v7, v2
-    const-string v8, "clock_center"
-    aput-object v8, v7, v5
-    const-string v8, "clock_right"
-    aput-object v8, v7, v6
-    const-string v8, "clock_date_left"
-    aput-object v8, v7, v0
-    const-string v8, "clock_date_center"
-    aput-object v8, v7, v9
-    const-string v8, "clock_date_right"
+    new-array v8, v4, [Ljava/lang/String;
+    const-string v9, "clock_left"
+    aput-object v9, v8, v2
+    const-string v9, "clock_center"
+    aput-object v9, v8, v5
+    const-string v9, "clock_right"
+    aput-object v9, v8, v6
+    const-string v9, "clock_date_left"
+    aput-object v9, v8, v7
+    const-string v9, "clock_date_center"
+    aput-object v9, v8, v0
+    const-string v9, "clock_date_right"
     const/4 v11, 5
-    aput-object v8, v7, v11
-    const-string v8, "song_left"
+    aput-object v9, v8, v11
+    const-string v9, "song_left"
     const/4 v4, 6
-    aput-object v8, v7, v4
-    const-string v8, "song_center"
+    aput-object v9, v8, v4
+    const-string v9, "song_center"
     const/16 v17, 7
-    aput-object v8, v7, v17
-    const-string v8, "song_right"
+    aput-object v9, v8, v17
+    const-string v9, "song_right"
     const/16 v18, 8
-    aput-object v8, v7, v18
-    sput-object v7, Lcom/innioasis/ipp/ThemeCfg;->SS_STYLE:[Ljava/lang/String;
+    aput-object v9, v8, v18
+    sput-object v8, Lcom/innioasis/ipp/ThemeCfg;->SS_STYLE:[Ljava/lang/String;
   .line 46
-    const/16 v8, 13
-    new-array v4, v8, [Ljava/lang/String;
+    const/16 v9, 13
+    new-array v4, v9, [Ljava/lang/String;
     const-string v20, "icon_tint"
     aput-object v20, v4, v2
     const-string v21, "text_tint"
@@ -138,9 +143,9 @@
     const-string v22, "box_tint"
     aput-object v22, v4, v6
     const-string v23, "lyrics_tint"
-    aput-object v23, v4, v0
+    aput-object v23, v4, v7
     const-string v24, "bar_text"
-    aput-object v24, v4, v9
+    aput-object v24, v4, v0
     const-string v25, "preview_text"
     aput-object v25, v4, v11
     const-string v25, "menu_style"
@@ -164,25 +169,25 @@
     aput-object v26, v4, v25
     sput-object v4, Lcom/innioasis/ipp/ThemeCfg;->KEYS:[Ljava/lang/String;
   .line 49
-    new-array v4, v8, [Ljava/lang/Object;
+    new-array v4, v9, [Ljava/lang/Object;
     aput-object v1, v4, v2
     aput-object v1, v4, v5
     aput-object v10, v4, v6
+    aput-object v1, v4, v7
     aput-object v1, v4, v0
-    aput-object v1, v4, v9
     aput-object v1, v4, v11
-    const/4 v8, 6
-    aput-object v12, v4, v8
+    const/4 v9, 6
+    aput-object v12, v4, v9
     aput-object v14, v4, v17
-    aput-object v7, v4, v18
-    const/16 v7, 9
-    aput-object v13, v4, v7
-    const/16 v7, 10
-    aput-object v15, v4, v7
-    const/16 v7, 11
-    aput-object v1, v4, v7
-    const/16 v7, 12
-    aput-object v1, v4, v7
+    aput-object v8, v4, v18
+    const/16 v8, 9
+    aput-object v13, v4, v8
+    const/16 v8, 10
+    aput-object v15, v4, v8
+    const/16 v8, 11
+    aput-object v1, v4, v8
+    const/16 v8, 12
+    aput-object v1, v4, v8
     sput-object v4, Lcom/innioasis/ipp/ThemeCfg;->NAMES:[Ljava/lang/Object;
   .line 53
     new-array v1, v5, [Ljava/lang/String;
@@ -192,29 +197,29 @@
   .line 62
     new-array v1, v11, [[Ljava/lang/String;
     new-array v4, v11, [Ljava/lang/String;
-    const-string v7, "now_playing"
-    aput-object v7, v4, v2
+    const-string v8, "now_playing"
+    aput-object v8, v4, v2
     aput-object v20, v4, v5
     aput-object v21, v4, v6
-    aput-object v23, v4, v0
-    aput-object v22, v4, v9
+    aput-object v23, v4, v7
+    aput-object v22, v4, v0
     aput-object v4, v1, v2
-    new-array v4, v9, [Ljava/lang/String;
-    const-string v7, "menu"
-    aput-object v7, v4, v2
-    const-string v7, "menu_style"
-    aput-object v7, v4, v5
-    const-string v7, "preview_text"
-    aput-object v7, v4, v6
-    const-string v7, "fixed_menu_pad"
-    aput-object v7, v4, v0
-    aput-object v4, v1, v5
     new-array v4, v0, [Ljava/lang/String;
-    const-string v7, "status_bar"
-    aput-object v7, v4, v2
+    const-string v8, "menu"
+    aput-object v8, v4, v2
+    const-string v8, "menu_style"
+    aput-object v8, v4, v5
+    const-string v8, "preview_text"
+    aput-object v8, v4, v6
+    const-string v8, "fixed_menu_pad"
+    aput-object v8, v4, v7
+    aput-object v4, v1, v5
+    new-array v4, v7, [Ljava/lang/String;
+    const-string v8, "status_bar"
+    aput-object v8, v4, v2
     aput-object v24, v4, v5
-    const-string v7, "bar_style"
-    aput-object v7, v4, v6
+    const-string v8, "bar_style"
+    aput-object v8, v4, v6
     aput-object v4, v1, v6
     const/4 v4, 6
     new-array v4, v4, [Ljava/lang/String;
@@ -224,18 +229,18 @@
     const-string v3, "ss_background"
     aput-object v3, v4, v6
     const-string v3, "ss_tint"
-    aput-object v3, v4, v0
+    aput-object v3, v4, v7
     const-string v3, "ss_clock_color"
-    aput-object v3, v4, v9
+    aput-object v3, v4, v0
     const-string v3, "ss_text_color"
     aput-object v3, v4, v11
-    aput-object v4, v1, v0
-    new-array v0, v6, [Ljava/lang/String;
-    const-string v3, "key_tone"
-    aput-object v3, v0, v2
+    aput-object v4, v1, v7
+    new-array v3, v6, [Ljava/lang/String;
+    const-string v4, "key_tone"
+    aput-object v4, v3, v2
     const-string v2, "use_theme_key_sound"
-    aput-object v2, v0, v5
-    aput-object v0, v1, v9
+    aput-object v2, v3, v5
+    aput-object v3, v1, v0
     sput-object v1, Lcom/innioasis/ipp/ThemeCfg;->LAYOUT:[[Ljava/lang/String;
     return-void
 .end method

@@ -19,26 +19,26 @@
 
 .method constructor <init>(Lcom/innioasis/y1/activity/IppFlowActivity;)V
   .registers 6
-  .line 1764
+  .line 1814
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 1762
+  .line 1812
     invoke-static { }, Landroid/os/SystemClock;->uptimeMillis()J
     move-result-wide v0
     const-wide/16 v2, 600
     add-long/2addr v0, v2
     iput-wide v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Gate;->until:J
-  .line 1764
+  .line 1814
     iput-object p1, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Gate;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     return-void
 .end method
 
 .method public onPreDraw()Z
   .registers 9
-  .line 1767
+  .line 1817
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Gate;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     invoke-static { v0 }, Lcom/innioasis/y1/activity/IppFlowActivity;->access$200(Lcom/innioasis/y1/activity/IppFlowActivity;)Lcom/innioasis/ipp/Flow$Loader;
     move-result-object v0
-  .line 1768
+  .line 1818
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Gate;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     invoke-static { v1 }, Lcom/innioasis/y1/activity/IppFlowActivity;->access$300(Lcom/innioasis/y1/activity/IppFlowActivity;)Ljava/util/List;
     move-result-object v1
@@ -56,7 +56,7 @@
   :L0
     const/4 v1, 0
   :L1
-  .line 1769
+  .line 1819
     if-nez v1, :L3
     iget-object v1, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Gate;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     invoke-virtual { v1 }, Lcom/innioasis/y1/activity/IppFlowActivity;->isFinishing()Z
@@ -68,15 +68,15 @@
     cmp-long v1, v4, v6
     if-gez v1, :L3
     if-eqz v0, :L2
-  .line 1770
+  .line 1820
     invoke-virtual { v0 }, Lcom/innioasis/ipp/Flow$Loader;->firstReady()Z
     move-result v0
     if-nez v0, :L3
   :L2
-  .line 1771
+  .line 1821
     return v3
   :L3
-  .line 1773
+  .line 1823
     iget-object v0, p0, Lcom/innioasis/y1/activity/IppFlowActivity$Gate;->a:Lcom/innioasis/y1/activity/IppFlowActivity;
     invoke-virtual { v0 }, Lcom/innioasis/y1/activity/IppFlowActivity;->getWindow()Landroid/view/Window;
     move-result-object v0
@@ -85,6 +85,6 @@
     invoke-virtual { v0 }, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
     move-result-object v0
     invoke-virtual { v0, p0 }, Landroid/view/ViewTreeObserver;->removeOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
-  .line 1774
+  .line 1824
     return v2
 .end method

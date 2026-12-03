@@ -17,7 +17,7 @@ import com.innioasis.y1.theme.ThemeManager;
 
 /**
  * The look settings a theme carries in its own folder ({@code better-Y.json}), and the
- * names of its own pictures (screensaver, USB screen, better-Y logo). Applying a theme
+ * names of its own pictures (screensaver, USB screen, better-Y logo, Cover Flow). Applying a theme
  * loads its file, or the Global copy when it has none; leaving a theme without a file stores the
  * current values as Global first, so edits made in the better-Y menu are not lost. A key missing
  * from a theme's file means its default, a key missing from Global leaves the value as it is.
@@ -29,14 +29,14 @@ public final class ThemeCfg {
 
     /** The group of picture file names, relative to the theme's folder; empty means none. */
     private static final String IMAGES = "images";
-    static final String IMG_SAVER = "screensaver", IMG_USB = "usb", IMG_LOGO = "logo";
-    private static final String[] IMG_KEYS = {IMG_SAVER, IMG_USB, IMG_LOGO};
+    static final String IMG_SAVER = "screensaver", IMG_USB = "usb", IMG_LOGO = "logo", IMG_FLOW = "coverflow";
+    private static final String[] IMG_KEYS = {IMG_SAVER, IMG_USB, IMG_LOGO, IMG_FLOW};
 
     private static final String[] TINT = {"light", "dark", "theme"};
     private static final String[] BOX = {"light", "dark", "theme", "off"};
     private static final String[] STYLE = {"default", "simple", "even"};
     private static final String[] BAR = {"default", "centered"};
-    private static final String[] SS_BG = {"light", "dark", "wallpaper"};
+    private static final String[] SS_BG = {"light", "dark", "theme", "custom"};
     private static final String[] SS_TINT = {"off", "light", "dark", "theme"};
     private static final String[] SS_STYLE = {"clock_left", "clock_center", "clock_right",
             "clock_date_left", "clock_date_center", "clock_date_right",

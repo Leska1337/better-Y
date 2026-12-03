@@ -334,13 +334,11 @@ public final class Photos {
         }
     }
 
-    /** {@code PhotosDialog.onKeyUp}, centre in the popup: the picture becomes the screensaver's. */
+    /** {@code PhotosDialog.onKeyUp}, centre in the popup: the picture becomes the screensaver's Custom background. */
     public static boolean popupSaver(CardView card, int pos, String path) {
         if (pos != saverPos(card)) return false;
         try {
-            Prefs.setString(card.getContext(), Saver.KEY_IMAGE, path);
-            Prefs.setInt(card.getContext(), Saver.KEY_BG, Saver.BG_WALLPAPER);
-            Saver.prefetchWall(card.getContext(), null);
+            Saver.setCustom(card.getContext(), path);
             android.widget.Toast.makeText(card.getContext(), R.string.ipp_ss_set, android.widget.Toast.LENGTH_SHORT).show();
         } catch (Throwable t) {
         }

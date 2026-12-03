@@ -60,7 +60,7 @@
 屏幕保护：样式（"亮度"除外）。
 按键音：声音。
 ---
-要添加屏幕保护背景（screensaver）、USB 界面背景（usb）或 better-Y 图标（logo），请将图片放入主题文件夹，并在 better-Y.json 文件的 "images" 组中填写其文件名。
+要添加屏幕保护背景（screensaver）、USB 界面背景（usb）、Cover Flow 背景（coverflow）或 better-Y 图标（logo），请将图片放入主题文件夹，并在 better-Y.json 文件的 "images" 组中填写其文件名。
 
 支持的格式：*.png、*.jpg 和 *.jpeg。
 ---
@@ -447,7 +447,8 @@
 [ss_background] 背景
 * 浅色
 * 深色
-* 壁纸
+* 主题背景
+* 自定义背景
 
 [ss_tint] 背景色调
 * 关

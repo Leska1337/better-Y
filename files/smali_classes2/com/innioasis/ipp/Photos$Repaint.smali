@@ -15,38 +15,38 @@
 
 .method constructor <init>(Landroidx/recyclerview/widget/RecyclerView;)V
   .registers 3
-  .line 432
+  .line 430
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 433
+  .line 431
     new-instance v0, Ljava/lang/ref/WeakReference;
     invoke-direct { v0, p1 }, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
     iput-object v0, p0, Lcom/innioasis/ipp/Photos$Repaint;->rv:Ljava/lang/ref/WeakReference;
-  .line 434
+  .line 432
     return-void
 .end method
 
 .method public run()V
   .registers 3
-  .line 437
+  .line 435
     iget-object v0, p0, Lcom/innioasis/ipp/Photos$Repaint;->rv:Ljava/lang/ref/WeakReference;
     invoke-virtual { v0 }, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
     move-result-object v0
-  .line 438
+  .line 436
     instance-of v1, v0, Landroidx/recyclerview/widget/RecyclerView;
     if-nez v1, :L0
     return-void
   :L0
-  .line 439
+  .line 437
     check-cast v0, Landroidx/recyclerview/widget/RecyclerView;
-  .line 440
+  .line 438
     invoke-static { v0 }, Lcom/innioasis/ipp/Photos;->access$000(Landroidx/recyclerview/widget/RecyclerView;)V
-  .line 441
+  .line 439
     invoke-virtual { v0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
     move-result-object v0
-  .line 442
+  .line 440
     if-eqz v0, :L1
     invoke-virtual { v0 }, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
   :L1
-  .line 443
+  .line 441
     return-void
 .end method

@@ -15,20 +15,20 @@
 
 .method constructor <init>([J)V
   .registers 2
-  .line 218
+  .line 222
     invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
-  .line 219
+  .line 223
     iput-object p1, p0, Lcom/innioasis/ipp/Saver$Decide;->r:[J
-  .line 220
+  .line 224
     return-void
 .end method
 
 .method public run()V
   .registers 20
-  .line 224
+  .line 228
     const/4 v0, 0
     invoke-static { v0 }, Lcom/innioasis/ipp/Saver;->access$602(Z)Z
-  .line 225
+  .line 229
     invoke-static { }, Lcom/innioasis/ipp/Saver;->access$400()Z
     move-result v1
     if-nez v1, :L9
@@ -38,17 +38,17 @@
     move-object/from16 v1, p0
     goto/16 :L10
   :L0
-  .line 226
+  .line 230
     move-object/from16 v1, p0
     iget-object v2, v1, Lcom/innioasis/ipp/Saver$Decide;->r:[J
     const-wide/32 v3, 60000
     if-nez v2, :L1
-  .line 227
+  .line 231
     invoke-static { v3, v4 }, Lcom/innioasis/ipp/Saver;->access$300(J)V
-  .line 228
+  .line 232
     return-void
   :L1
-  .line 230
+  .line 234
     aget-wide v5, v2, v0
     const/4 v0, 1
     aget-wide v7, v2, v0
@@ -58,7 +58,7 @@
     aget-wide v11, v2, v0
     const/4 v0, 4
     aget-wide v13, v2, v0
-  .line 231
+  .line 235
     const-wide/16 v15, 0
     cmp-long v0, v7, v15
     if-lez v0, :L8
@@ -67,25 +67,25 @@
     if-lez v0, :L2
     goto :L8
   :L2
-  .line 235
+  .line 239
     add-long/2addr v5, v7
     sub-long/2addr v5, v9
     const-wide/16 v2, 500
     sub-long/2addr v5, v2
-  .line 236
+  .line 240
     invoke-static { }, Landroid/os/SystemClock;->uptimeMillis()J
     move-result-wide v17
-  .line 237
+  .line 241
     sub-long v5, v5, v17
     const-wide/16 v17, 100
     cmp-long v0, v5, v17
     if-lez v0, :L3
-  .line 238
+  .line 242
     invoke-static { v5, v6 }, Lcom/innioasis/ipp/Saver;->access$300(J)V
-  .line 239
+  .line 243
     return-void
   :L3
-  .line 243
+  .line 247
     invoke-static { }, Lcom/innioasis/ipp/Loading;->up()Z
     move-result v0
     if-nez v0, :L7
@@ -94,7 +94,7 @@
     if-eqz v0, :L4
     goto :L7
   :L4
-  .line 249
+  .line 253
     const-wide/16 v4, 6
     and-long/2addr v4, v11
     cmp-long v0, v4, v15
@@ -106,36 +106,36 @@
     if-nez v0, :L5
     goto :L6
   :L5
-  .line 253
+  .line 257
     invoke-static { }, Lcom/innioasis/ipp/Saver;->access$1100()V
-  .line 254
+  .line 258
     return-void
   :L6
-  .line 250
+  .line 254
     sub-long/2addr v7, v9
     sub-long/2addr v7, v2
     const-wide/16 v2, 15000
     invoke-static { v2, v3, v7, v8 }, Ljava/lang/Math;->min(JJ)J
     move-result-wide v2
     invoke-static { v2, v3 }, Lcom/innioasis/ipp/Saver;->access$300(J)V
-  .line 251
+  .line 255
     return-void
   :L7
-  .line 245
+  .line 249
     invoke-static { }, Lcom/innioasis/ipp/Saver;->access$900()V
-  .line 246
+  .line 250
     sub-long/2addr v7, v9
     sub-long/2addr v7, v2
     invoke-static { v7, v8 }, Lcom/innioasis/ipp/Saver;->access$300(J)V
-  .line 247
+  .line 251
     return-void
   :L8
-  .line 232
+  .line 236
     invoke-static { v3, v4 }, Lcom/innioasis/ipp/Saver;->access$300(J)V
-  .line 233
+  .line 237
     return-void
   :L9
-  .line 225
+  .line 229
     move-object/from16 v1, p0
   :L10
     return-void

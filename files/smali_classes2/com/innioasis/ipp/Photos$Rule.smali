@@ -16,9 +16,9 @@
 
 .method constructor <init>()V
   .registers 2
-  .line 409
+  .line 407
     invoke-direct { p0 }, Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;-><init>()V
-  .line 410
+  .line 408
     new-instance v0, Landroid/graphics/Paint;
     invoke-direct { v0 }, Landroid/graphics/Paint;-><init>()V
     iput-object v0, p0, Lcom/innioasis/ipp/Photos$Rule;->paint:Landroid/graphics/Paint;
@@ -27,18 +27,18 @@
 
 .method public onDraw(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V
   .registers 4
-  .line 414
+  .line 412
     iget-object p2, p0, Lcom/innioasis/ipp/Photos$Rule;->slide:Lcom/innioasis/ipp/Slide;
     if-eqz p2, :L0
     invoke-virtual { p2, p1 }, Lcom/innioasis/ipp/Slide;->draw(Landroid/graphics/Canvas;)V
   :L0
-  .line 415
+  .line 413
     return-void
 .end method
 
 .method public onDrawOver(Landroid/graphics/Canvas;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V
   .registers 10
-  .line 418
+  .line 416
     const/4 v1, 0
     const/4 v2, 0
     invoke-virtual { p2 }, Landroidx/recyclerview/widget/RecyclerView;->getWidth()I
@@ -48,6 +48,6 @@
     iget-object v5, p0, Lcom/innioasis/ipp/Photos$Rule;->paint:Landroid/graphics/Paint;
     move-object v0, p1
     invoke-virtual/range { v0 .. v5 }, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
-  .line 419
+  .line 417
     return-void
 .end method

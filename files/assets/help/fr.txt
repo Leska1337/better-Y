@@ -60,7 +60,7 @@ Menu : style, style et couleur du texte de la barre d'état.
 Économiseur d'écran : style (sauf "luminosité").
 Sonorité des touches : son.
 ---
-Pour ajouter un fond d'économiseur d'écran (screensaver), un fond d'écran USB (usb) ou une icône better-Y (logo), placez les images dans le dossier du thème et indiquez leurs noms de fichier dans le groupe "images" du fichier better-Y.json.
+Pour ajouter un fond d'économiseur d'écran (screensaver), un fond d'écran USB (usb), un fond pour Cover Flow (coverflow) ou une icône better-Y (logo), placez les images dans le dossier du thème et indiquez leurs noms de fichier dans le groupe "images" du fichier better-Y.json.
 
 Formats pris en charge : *.png, *.jpg et *.jpeg.
 ---
@@ -447,7 +447,8 @@ Combien de temps l'économiseur reste avant que l'écran ne s'éteigne.
 [ss_background] Fond
 * Clair
 * Sombre
-* Fond d'écran
+* Fond du thème
+* Fond personnalisé
 
 [ss_tint] Teinte du fond
 * Désactivé

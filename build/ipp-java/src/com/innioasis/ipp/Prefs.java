@@ -72,7 +72,7 @@ public final class Prefs {
         def(Saver.KEY_BRIGHT, Saver.BRIGHT_DEFAULT);
         def(Saver.KEY_OFF, Saver.OFF_DEFAULT);
         def(Saver.KEY_CHARGING, 0);
-        def(Saver.KEY_BG, Saver.BG_WALLPAPER);   // the theme's global wallpaper until a picture is set
+        def(Saver.KEY_BG, Saver.BG_THEME);
         def(Saver.KEY_TINT, Saver.TINT_OFF);
         def(Saver.KEY_CLOCK, Saver.COLOR_LIGHT);
         def(Saver.KEY_TEXT, Saver.COLOR_LIGHT);

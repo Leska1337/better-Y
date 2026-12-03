@@ -64,7 +64,7 @@ public final class IppSaverActivity extends Activity {
     /** The preview's categories; their names and values are the asset's rows of the same keys. */
     private static final String[] CATS = {Saver.KEY_STYLE, Saver.KEY_BRIGHT, Saver.KEY_BG,
             Saver.KEY_TINT, Saver.KEY_CLOCK, Saver.KEY_TEXT};
-    private static final int[] COUNTS = {Saver.STYLES, Saver.BRIGHTS.length, 3, 4, 3, 3};
+    private static final int[] COUNTS = {Saver.STYLES, Saver.BRIGHTS.length, Saver.BGS, 4, 3, 3};
     private static final int BRIGHT_STEP = 5;
     /** The preview's hint: its asset row, and the flag every Style preview shares. */
     private static final String TIP = "ss_tip";
@@ -289,17 +289,17 @@ public final class IppSaverActivity extends Activity {
             return;
         }
         root.setBackgroundColor(0xFF000000);
-        if (bg != Saver.BG_WALLPAPER) return;
+        if (bg != Saver.BG_THEME && bg != Saver.BG_CUSTOM) return;
         ImageView wall = new ImageView(this);
         wall.setScaleType(ImageView.ScaleType.CENTER_CROP);
         root.addView(wall, new FrameLayout.LayoutParams(-1, -1));
-        String path = Prefs.getString(this, Saver.KEY_IMAGE, null);
+        String path = Saver.path(this);
         Bitmap known = path == null ? null : Saver.wall(this);
         if (known != null) {
             wall.setImageBitmap(known);
         } else if (path != null) {
-            new Thread(new LoadWall(this, wall, path), "ipp-saver-wall").start();
-        } else {
+            new Thread(new LoadWall(this, wall, path, bg == Saver.BG_THEME), "ipp-saver-wall").start();
+        } else if (bg == Saver.BG_THEME) {
             Bitmap g = WallpaperUtils.INSTANCE.getGlobalBitmap();
             if (g != null) wall.setImageBitmap(g);
         }
@@ -328,7 +328,8 @@ public final class IppSaverActivity extends Activity {
     }
 
     private boolean onPicture() {
-        return Prefs.val(this, Saver.KEY_BG) == Saver.BG_WALLPAPER;
+        int bg = Prefs.val(this, Saver.KEY_BG);
+        return bg == Saver.BG_THEME || bg == Saver.BG_CUSTOM && Saver.path(this) != null;
     }
 
     private int color(String key) {
@@ -749,17 +750,20 @@ public final class IppSaverActivity extends Activity {
         private final IppSaverActivity a;
         private final ImageView v;
         private final String path;
+        /** Theme background: an unreadable picture falls back to the global wallpaper. */
+        private final boolean global;
 
-        LoadWall(IppSaverActivity a, ImageView v, String path) {
+        LoadWall(IppSaverActivity a, ImageView v, String path, boolean global) {
             this.a = a;
             this.v = v;
             this.path = path;
+            this.global = global;
         }
 
         @Override
         public void run() {
             Bitmap b = Saver.loadWall(a, path);
-            if (b == null) b = WallpaperUtils.INSTANCE.getGlobalBitmap();
+            if (b == null && global) b = WallpaperUtils.INSTANCE.getGlobalBitmap();
             if (b != null) a.ui.post(new ShowWall(v, b));
         }
     }
