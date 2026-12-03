@@ -192,11 +192,11 @@ public final class MenuStyle {
         if (info instanceof TextView) ((TextView) info).setTextColor(Preview.fg(a));
     }
 
-    // the theme's better-Y.* by theme name: a folder is listed once, not on every step of the wheel
+    // the theme's logo by theme name: its config is read once, not on every step of the wheel
     private static String logoTheme;
     private static Bitmap logoBmp;
 
-    /** The current theme's {@code better-Y.*} (any case), read once; null keeps {@code plus_logo}. */
+    /** The current theme's logo named in its config, read once; null keeps {@code plus_logo}. */
     static Bitmap logo(Context c) {
         try {
             String name = ThemeManager.INSTANCE.getThemeName();
@@ -204,7 +204,7 @@ public final class MenuStyle {
             synchronized (MenuStyle.class) {
                 if (name.equals(logoTheme)) return logoBmp;
             }
-            String path = name.length() == 0 ? null : Saver.themeFile(ThemeManager.themesPath + "/" + name, "better-y");
+            String path = name.length() == 0 ? null : ThemeCfg.image(ThemeManager.themesPath + "/" + name, ThemeCfg.IMG_LOGO);
             Bitmap b = path == null ? null : Saver.fitted(c, path, LOGO_SIDE, LOGO_SIDE);
             synchronized (MenuStyle.class) {
                 logoTheme = name;

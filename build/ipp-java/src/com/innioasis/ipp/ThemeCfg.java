@@ -16,15 +16,21 @@ import com.innioasis.y1.activity.theme.ThemeListActivity;
 import com.innioasis.y1.theme.ThemeManager;
 
 /**
- * The look settings a theme carries in its own folder ({@code better-Y.json}). Applying a theme
+ * The look settings a theme carries in its own folder ({@code config_better-Y.json}), and the
+ * names of its own pictures (screensaver, USB screen, better-Y logo). Applying a theme
  * loads its file, or the Global copy when it has none; leaving a theme without a file stores the
  * current values as Global first, so edits made in the better-Y menu are not lost. A key missing
  * from a theme's file means its default, a key missing from Global leaves the value as it is.
  */
 public final class ThemeCfg {
 
-    static final String FILE = "better-Y.json";
+    static final String FILE = "config_better-Y.json";
     private static final String GLOBAL = "global:";
+
+    /** The group of picture file names, relative to the theme's folder; empty means none. */
+    private static final String IMAGES = "images";
+    static final String IMG_SAVER = "screensaver", IMG_USB = "usb", IMG_LOGO = "logo";
+    private static final String[] IMG_KEYS = {IMG_SAVER, IMG_USB, IMG_LOGO};
 
     private static final String[] TINT = {"light", "dark", "theme"};
     private static final String[] BOX = {"light", "dark", "theme", "off"};
@@ -108,7 +114,7 @@ public final class ThemeCfg {
                         toGlobal(p, e);
                         e.commit();
                     }
-                    ok = write(f, toJson(p));
+                    ok = write(f, toJson(p, f.isFile() ? read(f) : null));
                     if (ok) Theme.cfgSaved(c, item.getPath());
                 }
             }
@@ -175,8 +181,30 @@ public final class ThemeCfg {
         }
     }
 
-    /** Grouped as {@link #LAYOUT}; JSONObject keeps insertion order, so the file reads in it. */
-    private static JSONObject toJson(SharedPreferences p) throws Exception {
+    /**
+     * The picture named under {@code key} in the {@code images} group of the theme's file, as an
+     * absolute path; null for no file, an empty name or a name with no file behind it.
+     */
+    static String image(String dir, String key) {
+        try {
+            File f = fileOf(dir);
+            if (f == null || !f.isFile()) return null;
+            JSONObject j = read(f);
+            JSONObject g = j == null ? null : j.optJSONObject(IMAGES);
+            String name = g == null ? "" : g.optString(key, "").trim();
+            if (name.length() == 0) return null;
+            File pic = new File(dir, name);
+            return pic.isFile() ? pic.getAbsolutePath() : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * Grouped as {@link #LAYOUT}, then the picture names: those of {@code old} are kept, the rest
+     * written empty for the author to fill in. JSONObject keeps insertion order.
+     */
+    private static JSONObject toJson(SharedPreferences p, JSONObject old) throws Exception {
         java.util.HashMap values = new java.util.HashMap();
         for (int i = 0; i < KEYS.length; i++) {
             String[] names = (String[]) NAMES[i];
@@ -194,6 +222,12 @@ public final class ThemeCfg {
             }
             j.put(LAYOUT[g][0], group);
         }
+        JSONObject had = old == null ? null : old.optJSONObject(IMAGES);
+        JSONObject images = new JSONObject();
+        for (int i = 0; i < IMG_KEYS.length; i++) {
+            images.put(IMG_KEYS[i], had == null ? "" : had.optString(IMG_KEYS[i], ""));
+        }
+        j.put(IMAGES, images);
         return j;
     }
 

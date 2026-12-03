@@ -1203,8 +1203,8 @@
     move-result-object v2
     invoke-virtual { v2 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v2
-    const-string v3, "better-y"
-    invoke-static { v2, v3 }, Lcom/innioasis/ipp/Saver;->themeFile(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v3, "logo"
+    invoke-static { v2, v3 }, Lcom/innioasis/ipp/ThemeCfg;->image(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
   :L6
   .line 208

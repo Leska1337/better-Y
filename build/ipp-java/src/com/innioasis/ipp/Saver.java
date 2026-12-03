@@ -431,13 +431,13 @@ public final class Saver {
         }
     }
 
-    /** From {@code Theme.relaunch}: the old theme's {@code usb.*} is not kept for the new one. */
+    /** From {@code Theme.relaunch}: the old theme's USB picture is not kept for the new one. */
     public static synchronized void themeChanged() {
         usbKey = null;
         usbBmp = null;
     }
 
-    /** The saver's picture and the theme's {@code usb.*}, for the diagnostic report. */
+    /** The saver's picture and the theme's USB picture, for the diagnostic report. */
     static long memBytes() {
         java.util.ArrayList all = new java.util.ArrayList();
         synchronized (Saver.class) {
@@ -447,20 +447,20 @@ public final class Saver {
         return Diag.bitmapBytes(all);
     }
 
-    /** {@code screensaver.*} in a theme's folder; null for none and for the default theme. */
+    /** The theme's screensaver picture from its config; null for none and for the default theme. */
     public static String themePicture(String dir) {
-        return themeFile(dir, "screensaver");
+        return ThemeCfg.image(dir, ThemeCfg.IMG_SAVER);
     }
 
     private static String usbKey;
     private static Bitmap usbBmp;
 
-    /** The current theme's {@code usb.*} for the USB screen, read once per file; null for none. */
+    /** The current theme's USB picture for the USB screen, read once per file; null for none. */
     public static Bitmap themeUsb(Context c) {
         try {
             String name = ThemeManager.INSTANCE.getThemeName();
             String path = name == null || name.length() == 0 ? null
-                    : themeFile(ThemeManager.themesPath + "/" + name, "usb");
+                    : ThemeCfg.image(ThemeManager.themesPath + "/" + name, ThemeCfg.IMG_USB);
             synchronized (Saver.class) {
                 if (usbKey != null && !usbKey.equals(path)) {
                     usbKey = null;
@@ -480,24 +480,6 @@ public final class Saver {
         } catch (Throwable t) {
             return null;
         }
-    }
-
-    /** {@code <base>.png/.jpg/.jpeg} in {@code dir}, any case. */
-    static String themeFile(String dir, String base) {
-        try {
-            if (dir == null || dir.trim().length() == 0) return null;
-            File[] fs = new File(dir).listFiles();
-            if (fs == null) return null;
-            for (int i = 0; i < fs.length; i++) {
-                String n = fs[i].getName().toLowerCase(java.util.Locale.US);
-                if (fs[i].isFile() && (n.equals(base + ".png") || n.equals(base + ".jpg")
-                        || n.equals(base + ".jpeg"))) {
-                    return fs[i].getAbsolutePath();
-                }
-            }
-        } catch (Throwable t) {
-        }
-        return null;
     }
 
     /** Pixels a non-JPEG picture may decode to before it is subsampled on reading. */
@@ -542,7 +524,7 @@ public final class Saver {
 
     /**
      * A picture at its own size, or fitted into {@code w}x{@code h} when larger; never enlarged,
-     * the alpha kept. For the theme's {@code better-Y.*}, which stands where a drawable would.
+     * the alpha kept. For the theme's better-Y logo, which stands where a drawable would.
      */
     public static Bitmap fitted(Context c, String path, int w, int h) {
         Bitmap b = decode(c, path, w, h, true);

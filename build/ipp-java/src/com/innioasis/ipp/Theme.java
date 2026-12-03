@@ -603,7 +603,7 @@ public final class Theme {
     }
 
     /**
-     * A theme that carries better-Y.json shows the logo in the corner where multi-select puts its
+     * A theme that carries config_better-Y.json shows the logo in the corner where multi-select puts its
      * box; in multi-select the box is stock's, as stock just set it. After stock's code for it.
      */
     public static void tileMark(ImageView mark, String path, boolean multi) {
@@ -621,7 +621,7 @@ public final class Theme {
     }
 
     private static Bitmap logo;
-    /** Theme path -> whether its folder has better-Y.json; cleared with each new gallery. */
+    /** Theme path -> whether its folder has config_better-Y.json; cleared with each new gallery. */
     private static final java.util.Hashtable cfgs = new java.util.Hashtable();
 
     private static boolean hasCfg(String path) {

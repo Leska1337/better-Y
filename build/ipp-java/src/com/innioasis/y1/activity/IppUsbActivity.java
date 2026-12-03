@@ -116,7 +116,7 @@ public final class IppUsbActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         ImageView wall = new ImageView(this);
         wall.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        // the theme's own usb.* is drawn for this screen and goes on as it is; the wallpaper is veiled
+        // the theme's own USB picture is drawn for this screen and goes on as it is; the wallpaper is veiled
         Bitmap own = Saver.themeUsb(this);
         Bitmap g = own != null ? own : WallpaperUtils.INSTANCE.getGlobalBitmap();
         if (g != null) wall.setImageBitmap(g);
