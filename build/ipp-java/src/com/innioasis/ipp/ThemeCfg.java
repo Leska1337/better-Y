@@ -16,7 +16,7 @@ import com.innioasis.y1.activity.theme.ThemeListActivity;
 import com.innioasis.y1.theme.ThemeManager;
 
 /**
- * The look settings a theme carries in its own folder ({@code config_better-Y.json}), and the
+ * The look settings a theme carries in its own folder ({@code better-Y.json}), and the
  * names of its own pictures (screensaver, USB screen, better-Y logo). Applying a theme
  * loads its file, or the Global copy when it has none; leaving a theme without a file stores the
  * current values as Global first, so edits made in the better-Y menu are not lost. A key missing
@@ -24,7 +24,7 @@ import com.innioasis.y1.theme.ThemeManager;
  */
 public final class ThemeCfg {
 
-    static final String FILE = "config_better-Y.json";
+    static final String FILE = "better-Y.json";
     private static final String GLOBAL = "global:";
 
     /** The group of picture file names, relative to the theme's folder; empty means none. */

@@ -598,7 +598,7 @@
     if-nez v1, :L1
   .line 621
     new-instance v1, Ljava/io/File;
-    const-string v2, "config_better-Y.json"
+    const-string v2, "better-Y.json"
     invoke-direct { v1, p0, v2 }, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual { v1 }, Ljava/io/File;->isFile()Z
     move-result v1

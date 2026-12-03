@@ -6,7 +6,7 @@
 
 .field private final static BOX:[Ljava/lang/String;
 
-.field final static FILE:Ljava/lang/String; = "config_better-Y.json"
+.field final static FILE:Ljava/lang/String; = "better-Y.json"
 
 .field private final static FLAGS:[Ljava/lang/String;
 
@@ -304,7 +304,7 @@
     goto :L1
   :L0
     new-instance v0, Ljava/io/File;
-    const-string v1, "config_better-Y.json"
+    const-string v1, "better-Y.json"
     invoke-direct { v0, p0, v1 }, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     goto :L2
   :L1

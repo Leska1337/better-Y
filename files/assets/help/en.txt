@@ -52,7 +52,7 @@ You can tap and hold the top button on each menu item to learn more about how th
 [themes_tip]
 * Close
 * Don't show again
-You can save your current settings to the config_better-Y.json file, which will appear in the selected theme's folder.
+You can save your current settings to the better-Y.json file, which will appear in the selected theme's folder.
 
 To do this, press and hold the top button on the desired theme and select "Save config".
 ---
@@ -63,7 +63,7 @@ Menu: style, status bar style and text color.
 Screensaver: style (except for "brightness").
 Key tone: sound.
 ---
-To add a screensaver background (screensaver), a USB screen background (usb), or a better-Y icon (logo), place the images in the theme folder and enter their filenames in the "images" group of config_better-Y.json.
+To add a screensaver background (screensaver), a USB screen background (usb), or a better-Y icon (logo), place the images in the theme folder and enter their filenames in the "images" group of better-Y.json.
 
 Supported formats are *.png, *.jpg, and *.jpeg.
 ---

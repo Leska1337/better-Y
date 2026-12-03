@@ -49,7 +49,7 @@
 [themes_tip]
 * 关闭
 * 不再显示
-您可以将当前设置保存到 config_better-Y.json 文件中，该文件会出现在所选主题的文件夹里。
+您可以将当前设置保存到 better-Y.json 文件中，该文件会出现在所选主题的文件夹里。
 
 为此，请在所需主题上长按顶部按钮，然后选择"保存配置"。
 ---
@@ -60,7 +60,7 @@
 屏幕保护：样式（"亮度"除外）。
 按键音：声音。
 ---
-要添加屏幕保护背景（screensaver）、USB 界面背景（usb）或 better-Y 图标（logo），请将图片放入主题文件夹，并在 config_better-Y.json 文件的 "images" 组中填写其文件名。
+要添加屏幕保护背景（screensaver）、USB 界面背景（usb）或 better-Y 图标（logo），请将图片放入主题文件夹，并在 better-Y.json 文件的 "images" 组中填写其文件名。
 
 支持的格式：*.png、*.jpg 和 *.jpeg。
 ---

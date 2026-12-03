@@ -49,7 +49,7 @@ Vous pouvez maintenir le bouton du haut enfoncé sur chaque élément du menu po
 [themes_tip]
 * Fermer
 * Ne plus afficher
-Vous pouvez enregistrer les réglages actuels dans le fichier config_better-Y.json, qui apparaîtra dans le dossier du thème sélectionné.
+Vous pouvez enregistrer les réglages actuels dans le fichier better-Y.json, qui apparaîtra dans le dossier du thème sélectionné.
 
 Pour cela, maintenez le bouton du haut enfoncé sur le thème voulu et choisissez "Enreg. config".
 ---
@@ -60,7 +60,7 @@ Menu : style, style et couleur du texte de la barre d'état.
 Économiseur d'écran : style (sauf "luminosité").
 Sonorité des touches : son.
 ---
-Pour ajouter un fond d'économiseur d'écran (screensaver), un fond d'écran USB (usb) ou une icône better-Y (logo), placez les images dans le dossier du thème et indiquez leurs noms de fichier dans le groupe "images" du fichier config_better-Y.json.
+Pour ajouter un fond d'économiseur d'écran (screensaver), un fond d'écran USB (usb) ou une icône better-Y (logo), placez les images dans le dossier du thème et indiquez leurs noms de fichier dans le groupe "images" du fichier better-Y.json.
 
 Formats pris en charge : *.png, *.jpg et *.jpeg.
 ---

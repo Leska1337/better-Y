@@ -49,7 +49,7 @@ Sie können auf jedem Menüpunkt die obere Taste gedrückt halten, um mehr darü
 [themes_tip]
 * Schließen
 * Nicht mehr anzeigen
-Sie können die aktuellen Einstellungen in der Datei config_better-Y.json speichern, die im Ordner des ausgewählten Designs erscheint.
+Sie können die aktuellen Einstellungen in der Datei better-Y.json speichern, die im Ordner des ausgewählten Designs erscheint.
 
 Halten Sie dazu auf dem gewünschten Design die obere Taste gedrückt und wählen Sie "Speichern".
 ---
@@ -60,7 +60,7 @@ Menü: Stil, Stil und Textfarbe der Statusleiste.
 Bildschirmschoner: Stil (außer "Helligkeit").
 Tastenklang: Klang.
 ---
-Um einen Hintergrund für den Bildschirmschoner (screensaver), einen Hintergrund für den USB-Bildschirm (usb) oder ein better-Y-Symbol (logo) hinzuzufügen, legen Sie die Bilder in den Ordner des Designs und tragen Sie ihre Dateinamen in die Gruppe "images" der Datei config_better-Y.json ein.
+Um einen Hintergrund für den Bildschirmschoner (screensaver), einen Hintergrund für den USB-Bildschirm (usb) oder ein better-Y-Symbol (logo) hinzuzufügen, legen Sie die Bilder in den Ordner des Designs und tragen Sie ihre Dateinamen in die Gruppe "images" der Datei better-Y.json ein.
 
 Unterstützte Formate sind *.png, *.jpg und *.jpeg.
 ---
