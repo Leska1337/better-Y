@@ -547,6 +547,7 @@ public final class Tone {
         if (Backlight.panel(a, title)) return true;
         if (Sleep.panel(a, title)) return true;
         if (MenuStyle.settingsLogo(a, title)) return true;
+        if (Eq.settingsPanel(a, title)) return true;
         if (!section(a)) return false;
         ActivitySettingBinding vb = (ActivitySettingBinding) a.getVb();
         ThemeManager.INSTANCE.commonSetIcon(vb.rightImage,

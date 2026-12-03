@@ -17,7 +17,10 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.innioasis.y1.activity.EqActivity;
+import com.innioasis.y1.R;
+import com.innioasis.y1.activity.SettingActivity;
 import com.innioasis.y1.databinding.ActivityEqBinding;
+import com.innioasis.y1.databinding.ActivitySettingBinding;
 import com.innioasis.y1.databinding.DialogEqEditBinding;
 import com.innioasis.y1.databinding.ItemEqEditBinding;
 import com.innioasis.y1.theme.ThemeManager;
@@ -361,6 +364,33 @@ public final class Eq {
             listHost = new WeakReference(a);
         }
         return list;
+    }
+
+    private static WeakReference setHost;
+    private static List setList;
+
+    /**
+     * The Equalizer row of the Settings panel, from {@code Tone.settingsPanel}: stock's
+     * {@code updateEq} parses all ten presets twice per paint (~30 ms). The list is kept per
+     * screen; the preset in use is read every time.
+     */
+    public static boolean settingsPanel(SettingActivity a, String title) {
+        try {
+            if (!a.getString(R.string.setting_eq).equals(title)) return false;
+            if (setList == null || setHost == null || setHost.get() != a) {
+                setList = EqActivity.getEqList();
+                setHost = new WeakReference(a);
+            }
+            int m = EqSPUtils.INSTANCE.getEqualizerInt();
+            if (m < 0 || m >= setList.size()) m = 0;
+            EqActivity.EqData eq = (EqActivity.EqData) setList.get(m);
+            ActivitySettingBinding vb = (ActivitySettingBinding) a.getVb();
+            ThemeManager.INSTANCE.commonSetIcon(vb.rightImage, eq.getIcon());
+            vb.infoStateTv.setText(eq.getStr());
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /**

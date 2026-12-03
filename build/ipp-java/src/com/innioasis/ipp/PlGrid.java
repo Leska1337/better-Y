@@ -446,8 +446,8 @@ public final class PlGrid {
             fa = 1f;
         }
 
-        /** Photos' frame is 2px round the picture, inside the card's shadow padding. */
-        private static final float PHOTO_RING = 2f;
+        /** The Photos and wallpaper frame, in dp round the picture, inside the card's shadow padding. */
+        private static final float PHOTO_RING = 4f;
 
         /**
          * The frame's left and top for a tile, in content coordinates, its size, edges and radii

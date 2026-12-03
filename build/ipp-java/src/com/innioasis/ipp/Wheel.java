@@ -72,20 +72,19 @@ public final class Wheel {
     private static final Rest REST = new Rest();
     private static final Now NOW = new Now();
 
-    /** The panel beside the list is painted at most once per this many ms while the wheel turns. */
+    /** A burst of clicks ends after this many ms without one. */
     private static final int PANEL_MS = 70;
-    private static long panelAt;
     private static boolean painting;
 
-    /**
-     * The wheel is moving: the panel beside the list is painted by {@link Now} after the key event
-     * (throttled to {@link #PANEL_MS}), and by {@link Rest} at the end of the burst.
-     */
     /** {@code w} when it already holds {@code o}: these are set on every click. */
     private static WeakReference same(WeakReference w, Object o) {
         return w != null && w.get() == o ? w : new WeakReference(o);
     }
 
+    /**
+     * The wheel is moving: the panel beside the list is painted by {@link Now} right after every
+     * key event, and {@link Rest} ends the burst.
+     */
     private static void postRest(RecyclerView rv, int pos) {
         restRv = same(restRv, rv);
         restPos = pos;
@@ -134,7 +133,6 @@ public final class Wheel {
 
     /** Paints the Settings panel or the equaliser's preview, outside any layout. */
     static void paintPanel() {
-        panelAt = SystemClock.uptimeMillis();
         Eq.paint();
         Object h = panelHost == null ? null : panelHost.get();
         if (h instanceof SettingActivity && MenuStyle.simple((SettingActivity) h)) return;
@@ -153,10 +151,10 @@ public final class Wheel {
         }
     }
 
-    /** Right after the key event: paint, unless the panel was painted within {@link #PANEL_MS}. */
+    /** Right after the key event, before the next frame. */
     static final class Now implements Runnable {
         public void run() {
-            if (SystemClock.uptimeMillis() - panelAt >= PANEL_MS) paintPanel();
+            paintPanel();
         }
     }
 

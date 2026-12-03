@@ -15,7 +15,7 @@
 
 .field private final static OMEGA:F = 30.0F
 
-.field private final static PHOTO_RING:F = 2.0F
+.field private final static PHOTO_RING:F = 4.0F
 
 .field private final draw:Landroid/graphics/RectF;
 
@@ -711,25 +711,26 @@
     invoke-virtual { p1 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
     move-result-object p1
     iget p1, p1, Landroid/util/DisplayMetrics;->density:F
-    const/high16 v0, 0x40000000
+    const/high16 v0, 0x40800000
     mul-float p1, p1, v0
   .line 463
-    iget v3, p0, Lcom/innioasis/ipp/PlGrid$Mover;->off:I
-    invoke-static { v2, p2, v3, v7 }, Lcom/innioasis/ipp/PlGrid$Mover;->box(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;IZ)[F
+    iget v0, p0, Lcom/innioasis/ipp/PlGrid$Mover;->off:I
+    invoke-static { v2, p2, v0, v7 }, Lcom/innioasis/ipp/PlGrid$Mover;->box(Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;IZ)[F
     move-result-object p2
   .line 464
     invoke-virtual { v2 }, Landroid/view/View;->getWidth()I
-    move-result v3
-    int-to-float v3, v3
-    mul-float v0, v0, p1
-    add-float/2addr v3, v0
-    iput v3, p0, Lcom/innioasis/ipp/PlGrid$Mover;->w:F
+    move-result v0
+    int-to-float v0, v0
+    const/high16 v3, 0x40000000
+    mul-float v3, v3, p1
+    add-float/2addr v0, v3
+    iput v0, p0, Lcom/innioasis/ipp/PlGrid$Mover;->w:F
   .line 465
     invoke-virtual { v2 }, Landroid/view/View;->getHeight()I
-    move-result v2
-    int-to-float v2, v2
-    add-float/2addr v2, v0
-    iput v2, p0, Lcom/innioasis/ipp/PlGrid$Mover;->h:F
+    move-result v0
+    int-to-float v0, v0
+    add-float/2addr v0, v3
+    iput v0, p0, Lcom/innioasis/ipp/PlGrid$Mover;->h:F
   .line 466
     iput p1, p0, Lcom/innioasis/ipp/PlGrid$Mover;->edge:F
   .line 467

@@ -34,7 +34,7 @@ index 2c8d26c0..36f631bd 100644
          <activity android:exported="false" android:launchMode="singleTask" android:name="com.innioasis.y1.activity.AudioPlayerActivity"/>
          <activity android:exported="false" android:name="com.innioasis.y1.activity.BrightnessActivity"/>
 diff --git a/build/src/apktool.yml b/build/src/apktool.yml
-index 01b1f730..b9573759 100644
+index 01b1f730..8afada67 100644
 --- a/build/src/apktool.yml
 +++ b/build/src/apktool.yml
 @@ -1,5 +1,5 @@
@@ -49,7 +49,7 @@ index 01b1f730..b9573759 100644
    renameManifestPackage: null
  versionInfo:
 -  versionCode: 312
-+  versionCode: 10200009
++  versionCode: 10200014
    versionName: 3.1.2
  sharedLibrary: false
  sparseResources: false
@@ -590,20 +590,23 @@ index 8592ee3d..f96f0905 100644
 +    <com.innioasis.ipp.Fixed android:id="@id/search_list" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/search_head" />
  </androidx.constraintlayout.widget.ConstraintLayout>
 diff --git a/build/src/res/layout/activity_setting.xml b/build/src/res/layout/activity_setting.xml
-index 0ed053cd..c8099304 100644
+index 0ed053cd..1069242e 100644
 --- a/build/src/res/layout/activity_setting.xml
 +++ b/build/src/res/layout/activity_setting.xml
-@@ -2,9 +2,19 @@
+@@ -2,13 +2,25 @@
  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
      <ImageView android:id="@id/back" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="centerCrop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
 -    <androidx.recyclerview.widget.RecyclerView android:id="@id/recycler" android:layout_width="218.0dip" android:layout_height="305.0dip" android:layout_marginLeft="9.0dip" android:layout_marginTop="45.0dip" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toTopOf="parent" />
+-    <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:orientation="vertical" android:layout_width="179.0dip" android:layout_height="fill_parent" android:layout_marginRight="22.0dip" android:layout_weight="1.0" app:layout_constraintRight_toRightOf="parent">
+-        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/white" android:layout_gravity="center" android:id="@id/right_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="58.0dip" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
 +    <!-- ipp: same as activity_main — the list starts at the screen's left edge and runs to its
 +         bottom (305 -> 315 = 360 - the 45px status bar), the width grew by exactly the margin that
 +         went away so a row's RIGHT edge is unchanged (9+218 = 0+227). -->
 +    <com.innioasis.ipp.Fixed android:id="@id/recycler" android:layout_width="227.0dip" android:layout_height="315.0dip" android:layout_marginLeft="0.0dip" android:layout_marginTop="45.0dip" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toTopOf="parent" />
-     <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:orientation="vertical" android:layout_width="179.0dip" android:layout_height="fill_parent" android:layout_marginRight="22.0dip" android:layout_weight="1.0" app:layout_constraintRight_toRightOf="parent">
--        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/white" android:layout_gravity="center" android:id="@id/right_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="58.0dip" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
++    <!-- ipp: FixedPanel. The panel is repainted on every wheel step, and a plain ConstraintLayout
++         passes each new picture's or caption's layout request up to the screen's root. -->
++    <com.innioasis.ipp.FixedPanel android:gravity="center" android:orientation="vertical" android:layout_width="179.0dip" android:layout_height="fill_parent" android:layout_marginRight="22.0dip" android:layout_weight="1.0" app:layout_constraintRight_toRightOf="parent">
 +        <!-- ipp: the caption always takes TWO lines' worth of height, whether it needs them or not.
 +             It was wrap_content with the picture below constrained to its bottom, so a title that
 +             wrapped, and several do once translated: "Таймер выключения", "Расширения
@@ -615,6 +618,11 @@ index 0ed053cd..c8099304 100644
          <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:layout_gravity="center" android:id="@id/cl" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" app:layout_constraintTop_toBottomOf="@id/right_title">
              <ImageView android:layout_gravity="center" android:id="@id/right_image" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@drawable/icon_setting_brightness" android:adjustViewBounds="true" app:layout_constraintTop_toTopOf="parent" />
              <com.innioasis.y1.utils.AboutView android:layout_gravity="center" android:id="@id/bzt_view" android:visibility="gone" android:layout_width="130.0dip" android:layout_height="130.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+         </androidx.constraintlayout.widget.ConstraintLayout>
+         <TextView android:textSize="16.0sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="bottom|center" android:id="@id/info_state_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toBottomOf="@id/cl" />
+-    </androidx.constraintlayout.widget.ConstraintLayout>
++    </com.innioasis.ipp.FixedPanel>
+ </androidx.constraintlayout.widget.ConstraintLayout>
 diff --git a/build/src/res/layout/activity_song_list.xml b/build/src/res/layout/activity_song_list.xml
 index d1f9fb86..6706326f 100644
 --- a/build/src/res/layout/activity_song_list.xml
@@ -1207,6 +1215,17 @@ index f543a231..ad902ebc 100644
 -    <ImageView android:layout_gravity="end|center" android:id="@id/iv_arrow" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="30.0dip" android:src="@mipmap/right_arrow" android:adjustViewBounds="true" android:layout_marginEnd="10.0dip" />
 +    <ImageView android:layout_gravity="end|center" android:id="@id/iv_arrow" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="45.0dip" android:src="@mipmap/right_arrow" android:adjustViewBounds="true" android:layout_marginEnd="10.0dip" />
  </FrameLayout>
+diff --git a/build/src/res/layout/item_wallpaper.xml b/build/src/res/layout/item_wallpaper.xml
+index 94962cb5..f8d885f0 100644
+--- a/build/src/res/layout/item_wallpaper.xml
++++ b/build/src/res/layout/item_wallpaper.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<androidx.cardview.widget.CardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip" app:cardBackgroundColor="#00000000" app:cardCornerRadius="5.0dip"
++<androidx.cardview.widget.CardView android:id="@id/card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip" app:cardBackgroundColor="#00000000" app:cardCornerRadius="5.0dip"
+   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+     <ImageView android:id="@id/img" android:layout_width="fill_parent" android:layout_height="75.0dip" android:layout_margin="2.0dip" android:scaleType="centerCrop" android:adjustViewBounds="true" />
+ </androidx.cardview.widget.CardView>
 diff --git a/build/src/res/layout/view_shuffle_playlist_item.xml b/build/src/res/layout/view_shuffle_playlist_item.xml
 index 252b9346..396f0f7f 100644
 --- a/build/src/res/layout/view_shuffle_playlist_item.xml
@@ -20257,7 +20276,7 @@ index 803c1e7a..c1723c60 100644
 +    <public type="xml" name="util_code_provider_paths" id="0x7f140007" />
 +</resources>
 diff --git a/build/src/res/values/strings.xml b/build/src/res/values/strings.xml
-index 71fe29d0..a9076e80 100644
+index 71fe29d0..c698dfb9 100644
 --- a/build/src/res/values/strings.xml
 +++ b/build/src/res/values/strings.xml
 @@ -1,473 +1,600 @@
@@ -21206,7 +21225,7 @@ index 71fe29d0..a9076e80 100644
 +    <string name="yes">Yes</string>
 +    <string name="yes_format_message">Once formatted, all stored data will be deleted.</string>
 +    <string name="ipp_brand">better-Y</string>
-+    <string name="ipp_version">v1.2.0-dev9</string>
++    <string name="ipp_version">v1.2.0-dev14</string>
 +    <string name="ipp_settings_title">better-Y</string>
 +    <string name="ipp_on">On</string>
 +    <string name="ipp_off">Off</string>
@@ -21812,7 +21831,7 @@ index 74759f7b..d686deb2 100644
  
      invoke-virtual {p0}, Lcom/innioasis/y1/activity/LanguageActivity;->getContext()Landroid/content/Context;
 diff --git a/build/src/smali/com/innioasis/y1/activity/SettingActivity.smali b/build/src/smali/com/innioasis/y1/activity/SettingActivity.smali
-index 675ebb2a..dccf95e6 100644
+index 675ebb2a..63566519 100644
 --- a/build/src/smali/com/innioasis/y1/activity/SettingActivity.smali
 +++ b/build/src/smali/com/innioasis/y1/activity/SettingActivity.smali
 @@ -602,8 +602,25 @@
@@ -21917,7 +21936,7 @@ index 675ebb2a..dccf95e6 100644
 +    # ipp: this repaints the whole preview panel and is called from a row's BIND, so an
 +    # accelerated wheel burst rebuilt it once per row passed through -- different image, different
 +    # caption widths, every time, inside the list's own layout. Skip it while the wheel is moving;
-+    # Wheel paints it from a posted message right after the click, at most once per 70 ms.
++    # Wheel paints it from a posted message right after each click.
 +    invoke-static {p0, p1}, Lcom/innioasis/ipp/Wheel;->panelUpdate(Lcom/innioasis/y1/activity/SettingActivity;Ljava/lang/String;)Z
 +
 +    move-result v0
@@ -66557,7 +66576,7 @@ index a5a04dcd..1bdae584 100644
      return-void
  .end method
 diff --git a/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity$adapter$2$1.smali b/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity$adapter$2$1.smali
-index f2baa306..e0207aea 100644
+index f2baa306..1b7fce89 100644
 --- a/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity$adapter$2$1.smali
 +++ b/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity$adapter$2$1.smali
 @@ -140,7 +140,8 @@
@@ -66632,12 +66651,13 @@ index f2baa306..e0207aea 100644
      :try_end_0
      .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
  
-@@ -261,6 +215,9 @@
+@@ -261,6 +215,10 @@
  
      invoke-virtual {p1, p2}, Landroidx/cardview/widget/CardView;->setCardBackgroundColor(I)V
  
-+    # ipp: the frame the tiles of Photos take; the hardcode above stays as the themeless answer.
-+    invoke-static {p1}, Lcom/innioasis/ipp/Theme;->focusCard(Landroidx/cardview/widget/CardView;)V
++    # ipp: the frame the tiles of Photos take (drawn by PlGrid's travelling frame under "Enable
++    # animations"); the hardcode above stays as the themeless answer.
++    invoke-static {p1}, Lcom/innioasis/ipp/PlGrid;->photoFocus(Landroidx/cardview/widget/CardView;)V
 +
      goto :goto_1
  
@@ -66692,7 +66712,7 @@ index becba77b..6483f5b6 100644
      const/16 v1, 0xc8
  
 diff --git a/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity.smali b/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity.smali
-index 4a99a22f..988bde40 100644
+index 4a99a22f..5617af50 100644
 --- a/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity.smali
 +++ b/build/src/smali_classes2/com/innioasis/y1/activity/WallpaperActivity.smali
 @@ -144,7 +144,9 @@
@@ -66716,7 +66736,17 @@ index 4a99a22f..988bde40 100644
      const/4 v1, 0x0
  
      if-nez v0, :cond_0
-@@ -299,32 +304,24 @@
+@@ -248,6 +253,9 @@
+ 
+     invoke-virtual {v2, v0}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V
+ 
++    # ipp: rows that glide and the cursor's frame travelling over the tiles, as in Photos.
++    invoke-static {v2}, Lcom/innioasis/ipp/PlGrid;->photos(Landroidx/recyclerview/widget/RecyclerView;)V
++
+     .line 95
+     move-object v0, p0
+ 
+@@ -299,32 +307,24 @@
  
  # virtual methods
  .method public antiClockwise()V
@@ -66757,25 +66787,25 @@ index 4a99a22f..988bde40 100644
  
      invoke-virtual {p0, v0}, Lcom/innioasis/y1/activity/WallpaperActivity;->setMark(I)V
  
-@@ -340,81 +337,55 @@
+@@ -340,81 +340,55 @@
  
      invoke-virtual {p0}, Lcom/innioasis/y1/activity/WallpaperActivity;->getMark()I
  
 -    move-result v1
+-
+-    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
 +    move-result v2
  
--    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
--
 -    .line 154
      invoke-direct {p0}, Lcom/innioasis/y1/activity/WallpaperActivity;->getAdapter()Lcom/innioasis/y1/activity/WallpaperActivity$adapter$2$1;
  
 -    move-result-object v0
--
++    move-result-object v3
+ 
 -    invoke-virtual {p0}, Lcom/innioasis/y1/activity/WallpaperActivity;->getMark()I
 -
 -    move-result v1
-+    move-result-object v3
- 
+-
 -    invoke-virtual {v0, v1}, Lcom/innioasis/y1/activity/WallpaperActivity$adapter$2$1;->notifyItemChanged(I)V
 +    invoke-static {v0, v1, v2, v3}, Lcom/innioasis/ipp/Wheel;->follow(Landroidx/recyclerview/widget/RecyclerView;IILandroidx/recyclerview/widget/RecyclerView$Adapter;)V
  
@@ -66856,7 +66886,7 @@ index 4a99a22f..988bde40 100644
      invoke-virtual {p0}, Lcom/innioasis/y1/activity/WallpaperActivity;->getVb()Landroidx/viewbinding/ViewBinding;
  
      move-result-object v0
-@@ -425,9 +396,13 @@
+@@ -425,9 +399,13 @@
  
      invoke-virtual {p0}, Lcom/innioasis/y1/activity/WallpaperActivity;->getMark()I
  
@@ -66872,7 +66902,7 @@ index 4a99a22f..988bde40 100644
  
      return-void
  .end method
-@@ -440,7 +415,9 @@
+@@ -440,7 +418,9 @@
  
      move-result-object v0
  
@@ -66883,7 +66913,7 @@ index 4a99a22f..988bde40 100644
  
      .line 167
      invoke-virtual {p0, v1}, Lcom/innioasis/y1/activity/WallpaperActivity;->getString(I)Ljava/lang/String;
-@@ -473,6 +450,9 @@
+@@ -473,6 +453,9 @@
  
      iput-object v0, p0, Lcom/innioasis/y1/activity/WallpaperActivity;->progressDialog:Landroid/app/ProgressDialog;
  
@@ -66893,7 +66923,7 @@ index 4a99a22f..988bde40 100644
      .line 174
      move-object v0, p0
  
-@@ -590,6 +570,17 @@
+@@ -590,6 +573,17 @@
      return-void
  .end method
  
@@ -66911,7 +66941,7 @@ index 4a99a22f..988bde40 100644
  .method public quit()V
      .locals 0
  
-@@ -599,6 +590,9 @@
+@@ -599,6 +593,9 @@
  .method public final save(Ljava/lang/String;)V
      .locals 8
  

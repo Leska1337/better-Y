@@ -140,13 +140,13 @@
     sput-object v0, Lcom/innioasis/ipp/Tone;->soundFor:Ljava/lang/String;
   .line 294
     sput-object v0, Lcom/innioasis/ipp/Tone;->themeFor:Ljava/lang/String;
-  .line 624
+  .line 625
     new-instance v0, Landroid/os/Handler;
     invoke-static { }, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
     move-result-object v1
     invoke-direct { v0, v1 }, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
     sput-object v0, Lcom/innioasis/ipp/Tone;->H:Landroid/os/Handler;
-  .line 629
+  .line 630
     new-array v0, v2, [Ljava/lang/String;
     sput-object v0, Lcom/innioasis/ipp/Tone;->options:[Ljava/lang/String;
     return-void
@@ -244,15 +244,15 @@
 
 .method private static adapter(Lcom/innioasis/y1/activity/SettingActivity;)Lcom/innioasis/y1/base/BaseBindingAdapter;
   .registers 2
-  .line 605
+  .line 606
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getVb()Landroidx/viewbinding/ViewBinding;
     move-result-object p0
     check-cast p0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;
     iget-object p0, p0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;->recycler:Landroidx/recyclerview/widget/RecyclerView;
-  .line 606
+  .line 607
     invoke-virtual { p0 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
     move-result-object p0
-  .line 607
+  .line 608
     instance-of v0, p0, Lcom/innioasis/y1/base/BaseBindingAdapter;
     if-eqz v0, :L0
     check-cast p0, Lcom/innioasis/y1/base/BaseBindingAdapter;
@@ -377,7 +377,7 @@
   .catchall { :L0 .. :L1 } :L2
   .registers 9
   :L0
-  .line 731
+  .line 732
     invoke-virtual { p0 }, Ljava/lang/Object;->getClass()Ljava/lang/Class;
     move-result-object v0
     const-string v1, "setSoundEffectEnabled"
@@ -391,7 +391,7 @@
     aput-object v4, v3, v6
     invoke-virtual { v0, v1, v3 }, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
     move-result-object v0
-  .line 732
+  .line 733
     new-array v1, v2, [Ljava/lang/Object;
     const-string v2, "mtk_audioprofile_general"
     aput-object v2, v1, v5
@@ -400,20 +400,20 @@
     aput-object p1, v1, v6
     invoke-virtual { v0, p0, v1 }, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
   :L1
-  .line 734
+  .line 735
     goto :L3
   :L2
-  .line 733
+  .line 734
     move-exception p0
   :L3
-  .line 735
+  .line 736
     return-void
 .end method
 
 .method private static enabled(Ljava/lang/Object;)Z
   .catchall { :L0 .. :L1 } :L3
   .registers 7
-  .line 721
+  .line 722
     const/4 v0, 0
   :L0
     invoke-virtual { p0 }, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -425,13 +425,13 @@
     aput-object v5, v4, v0
     invoke-virtual { v1, v2, v4 }, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
     move-result-object v1
-  .line 722
+  .line 723
     new-array v2, v3, [Ljava/lang/Object;
     const-string v4, "mtk_audioprofile_general"
     aput-object v4, v2, v0
     invoke-virtual { v1, p0, v2 }, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object p0
-  .line 723
+  .line 724
     instance-of v1, p0, Ljava/lang/Boolean;
     if-eqz v1, :L2
     check-cast p0, Ljava/lang/Boolean;
@@ -443,31 +443,31 @@
   :L2
     return v0
   :L3
-  .line 724
-    move-exception p0
   .line 725
+    move-exception p0
+  .line 726
     return v0
 .end method
 
 .method private static endEdit(Lcom/innioasis/y1/activity/SettingActivity;Z)V
   .registers 6
-  .line 683
+  .line 684
     sget-object v0, Lcom/innioasis/ipp/Tone;->H:Landroid/os/Handler;
     sget-object v1, Lcom/innioasis/ipp/Tone;->blink:Lcom/innioasis/ipp/Tone$Blink;
     invoke-virtual { v0, v1 }, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
-  .line 684
+  .line 685
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->rowText(Lcom/innioasis/y1/activity/SettingActivity;)Landroid/widget/TextView;
     move-result-object v0
-  .line 685
+  .line 686
     if-eqz v0, :L0
     const/4 v1, 0
     invoke-virtual { v0, v1 }, Landroid/widget/TextView;->setVisibility(I)V
   :L0
-  .line 686
+  .line 687
     const/4 v0, 1
     const/4 v1, 0
     if-eqz p1, :L3
-  .line 687
+  .line 688
     sget p1, Lcom/innioasis/ipp/Tone;->editRow:I
     if-ne p1, v0, :L1
     const-string p1, "key_tone_volume"
@@ -475,50 +475,50 @@
     invoke-static { p0, p1, v2 }, Lcom/innioasis/ipp/Prefs;->setInt(Landroid/content/Context;Ljava/lang/String;I)V
     goto :L2
   :L1
-  .line 688
+  .line 689
     sget-object p1, Lcom/innioasis/ipp/Tone;->options:[Ljava/lang/String;
     sget v2, Lcom/innioasis/ipp/Tone;->editVal:I
     aget-object p1, p1, v2
     const-string v2, "key_tone_sound"
     invoke-static { p0, v2, p1 }, Lcom/innioasis/ipp/Prefs;->setString(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   :L2
-  .line 689
+  .line 690
     sput-object v1, Lcom/innioasis/ipp/Tone;->path:Ljava/lang/String;
   :L3
-  .line 691
-    sput-object v1, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
   .line 692
+    sput-object v1, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
+  .line 693
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->adapter(Lcom/innioasis/y1/activity/SettingActivity;)Lcom/innioasis/y1/base/BaseBindingAdapter;
     move-result-object p1
-  .line 693
-    if-eqz p1, :L4
   .line 694
+    if-eqz p1, :L4
+  .line 695
     invoke-virtual { p1 }, Lcom/innioasis/y1/base/BaseBindingAdapter;->getData()Ljava/util/List;
     move-result-object v1
-  .line 695
+  .line 696
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getMark()I
     move-result v2
-  .line 696
+  .line 697
     if-ltz v2, :L4
     invoke-interface { v1 }, Ljava/util/List;->size()I
     move-result v3
     if-ge v2, v3, :L4
-  .line 697
+  .line 698
     invoke-interface { v1, v2 }, Ljava/util/List;->get(I)Ljava/lang/Object;
     move-result-object v1
     check-cast v1, Lcom/innioasis/y1/activity/SettingActivity$SettingItem;
-  .line 698
+  .line 699
     sget v3, Lcom/innioasis/ipp/Tone;->editRow:I
     invoke-static { p0, v3 }, Lcom/innioasis/ipp/Tone;->value(Lcom/innioasis/y1/activity/SettingActivity;I)Ljava/lang/String;
     move-result-object v3
     invoke-virtual { v1, v3 }, Lcom/innioasis/y1/activity/SettingActivity$SettingItem;->setText(Ljava/lang/String;)V
-  .line 699
+  .line 700
     invoke-virtual { p1, v2 }, Lcom/innioasis/y1/base/BaseBindingAdapter;->notifyItemChanged(I)V
   :L4
-  .line 702
+  .line 703
     sget p1, Lcom/innioasis/ipp/Tone;->editRow:I
     if-ne p1, v0, :L5
-  .line 703
+  .line 704
     const p1, 2131821163
     goto :L6
   :L5
@@ -526,9 +526,9 @@
   :L6
     invoke-virtual { p0, p1 }, Lcom/innioasis/y1/activity/SettingActivity;->getString(I)Ljava/lang/String;
     move-result-object p1
-  .line 702
+  .line 703
     invoke-virtual { p0, p1 }, Lcom/innioasis/y1/activity/SettingActivity;->ippRefreshRight(Ljava/lang/String;)V
-  .line 704
+  .line 705
     return-void
 .end method
 
@@ -653,7 +653,7 @@
 
 .method private static label(Lcom/innioasis/y1/activity/SettingActivity;)Ljava/lang/String;
   .registers 3
-  .line 646
+  .line 647
     sget v0, Lcom/innioasis/ipp/Tone;->editRow:I
     const/4 v1, 1
     if-ne v0, v1, :L0
@@ -675,17 +675,17 @@
 .method private static manager(Landroid/content/Context;)Ljava/lang/Object;
   .catchall { :L0 .. :L1 } :L2
   .registers 4
-  .line 711
+  .line 712
     const/4 v0, 0
   :L0
     const-class v1, Landroid/content/Context;
     const-string v2, "AUDIOPROFILE_SERVICE"
     invoke-virtual { v1, v2 }, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
     move-result-object v1
-  .line 712
+  .line 713
     invoke-virtual { v1, v0 }, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
     move-result-object v1
-  .line 713
+  .line 714
     instance-of v2, v1, Ljava/lang/String;
     if-eqz v2, :L1
     check-cast v1, Ljava/lang/String;
@@ -694,9 +694,9 @@
   :L1
     return-object v0
   :L2
-  .line 714
-    move-exception p0
   .line 715
+    move-exception p0
+  .line 716
     return-object v0
 .end method
 
@@ -846,29 +846,29 @@
 
 .method private static rebuild(Lcom/innioasis/y1/activity/SettingActivity;)V
   .registers 3
-  .line 612
+  .line 613
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->adapter(Lcom/innioasis/y1/activity/SettingActivity;)Lcom/innioasis/y1/base/BaseBindingAdapter;
     move-result-object v0
-  .line 613
+  .line 614
     if-nez v0, :L0
     return-void
   :L0
-  .line 614
+  .line 615
     new-instance v1, Ljava/util/ArrayList;
     invoke-direct { v1 }, Ljava/util/ArrayList;-><init>()V
-  .line 615
-    invoke-static { p0, v1 }, Lcom/innioasis/ipp/Tone;->settingsRows(Lcom/innioasis/y1/activity/SettingActivity;Ljava/util/List;)V
   .line 616
-    invoke-virtual { v0, v1 }, Lcom/innioasis/y1/base/BaseBindingAdapter;->setList(Ljava/util/Collection;)V
+    invoke-static { p0, v1 }, Lcom/innioasis/ipp/Tone;->settingsRows(Lcom/innioasis/y1/activity/SettingActivity;Ljava/util/List;)V
   .line 617
+    invoke-virtual { v0, v1 }, Lcom/innioasis/y1/base/BaseBindingAdapter;->setList(Ljava/util/Collection;)V
+  .line 618
     const/4 v0, 0
     invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/SettingActivity;->setMark(I)V
-  .line 618
+  .line 619
     const v0, 2131820926
     invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/SettingActivity;->getString(I)Ljava/lang/String;
     move-result-object v0
     invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/SettingActivity;->ippRefreshRight(Ljava/lang/String;)V
-  .line 619
+  .line 620
     return-void
 .end method
 
@@ -998,17 +998,17 @@
 
 .method private static rowText(Lcom/innioasis/y1/activity/SettingActivity;)Landroid/widget/TextView;
   .registers 2
-  .line 663
+  .line 664
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getVb()Landroidx/viewbinding/ViewBinding;
     move-result-object v0
     check-cast v0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;
     iget-object v0, v0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;->recycler:Landroidx/recyclerview/widget/RecyclerView;
-  .line 664
+  .line 665
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getMark()I
     move-result p0
     invoke-virtual { v0, p0 }, Landroidx/recyclerview/widget/RecyclerView;->findViewHolderForAdapterPosition(I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
     move-result-object p0
-  .line 665
+  .line 666
     if-nez p0, :L0
     const/4 p0, 0
     goto :L1
@@ -1293,99 +1293,105 @@
     return v1
   :L2
   .line 550
-    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->section(Lcom/innioasis/y1/activity/SettingActivity;)Z
+    invoke-static { p0, p1 }, Lcom/innioasis/ipp/Eq;->settingsPanel(Lcom/innioasis/y1/activity/SettingActivity;Ljava/lang/String;)Z
     move-result v0
-    if-nez v0, :L3
-    const/4 p0, 0
-    return p0
+    if-eqz v0, :L3
+    return v1
   :L3
   .line 551
+    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->section(Lcom/innioasis/y1/activity/SettingActivity;)Z
+    move-result v0
+    if-nez v0, :L4
+    const/4 p0, 0
+    return p0
+  :L4
+  .line 552
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getVb()Landroidx/viewbinding/ViewBinding;
     move-result-object v0
     check-cast v0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;
-  .line 552
+  .line 553
     sget-object v2, Lcom/innioasis/y1/theme/ThemeManager;->INSTANCE:Lcom/innioasis/y1/theme/ThemeManager;
     iget-object v3, v0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;->rightImage:Landroid/widget/ImageView;
-  .line 553
+  .line 554
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->on(Landroid/content/Context;)Z
     move-result v4
-    if-eqz v4, :L4
+    if-eqz v4, :L5
     const v4, 2131230982
-    goto :L5
-  :L4
-    const v4, 2131230981
+    goto :L6
   :L5
-  .line 552
+    const v4, 2131230981
+  :L6
+  .line 553
     invoke-virtual { v2, v3, v4 }, Lcom/innioasis/y1/theme/ThemeManager;->commonSetIcon(Landroid/widget/ImageView;I)V
-  .line 554
+  .line 555
     invoke-static { p0, p1 }, Lcom/innioasis/ipp/Tone;->rowOf(Lcom/innioasis/y1/activity/SettingActivity;Ljava/lang/String;)I
     move-result p1
-  .line 555
+  .line 556
     iget-object v0, v0, Lcom/innioasis/y1/databinding/ActivitySettingBinding;->infoStateTv:Landroid/widget/TextView;
     sget-object v2, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
-    if-ne v2, p0, :L6
+    if-ne v2, p0, :L7
     sget v2, Lcom/innioasis/ipp/Tone;->editRow:I
-    if-ne p1, v2, :L6
+    if-ne p1, v2, :L7
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->label(Lcom/innioasis/y1/activity/SettingActivity;)Ljava/lang/String;
     move-result-object p0
-    goto :L8
-  :L6
-    if-gez p1, :L7
-    const-string p0, ""
-    goto :L8
+    goto :L9
   :L7
+    if-gez p1, :L8
+    const-string p0, ""
+    goto :L9
+  :L8
     invoke-static { p0, p1 }, Lcom/innioasis/ipp/Tone;->value(Lcom/innioasis/y1/activity/SettingActivity;I)Ljava/lang/String;
     move-result-object p0
-  :L8
+  :L9
     invoke-virtual { v0, p0 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-  .line 556
+  .line 557
     return v1
 .end method
 
 .method public static settingsResume(Lcom/innioasis/y1/activity/SettingActivity;)V
   .catchall { :L0 .. :L5 } :L7
   .registers 5
-  .line 585
+  .line 586
     const v0, 2131820926
   :L0
     invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/SettingActivity;->getString(I)Ljava/lang/String;
     move-result-object v0
-  .line 586
+  .line 587
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->section(Lcom/innioasis/y1/activity/SettingActivity;)Z
     move-result v1
     if-eqz v1, :L1
-  .line 587
-    invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/SettingActivity;->setStateBarLeftText(Ljava/lang/String;)V
   .line 588
+    invoke-virtual { p0, v0 }, Lcom/innioasis/y1/activity/SettingActivity;->setStateBarLeftText(Ljava/lang/String;)V
+  .line 589
     return-void
   :L1
-  .line 590
+  .line 591
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->adapter(Lcom/innioasis/y1/activity/SettingActivity;)Lcom/innioasis/y1/base/BaseBindingAdapter;
     move-result-object v1
-  .line 591
+  .line 592
     if-nez v1, :L2
     return-void
   :L2
-  .line 592
+  .line 593
     invoke-virtual { v1 }, Lcom/innioasis/y1/base/BaseBindingAdapter;->getData()Ljava/util/List;
     move-result-object v1
-  .line 593
+  .line 594
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getMark()I
     move-result v2
-  .line 594
+  .line 595
     if-ltz v2, :L6
     invoke-interface { v1 }, Ljava/util/List;->size()I
     move-result v3
     if-lt v2, v3, :L3
     goto :L6
   :L3
-  .line 595
+  .line 596
     invoke-interface { v1, v2 }, Ljava/util/List;->get(I)Ljava/lang/Object;
     move-result-object v1
     check-cast v1, Lcom/innioasis/y1/activity/SettingActivity$SettingItem;
     invoke-virtual { v1 }, Lcom/innioasis/y1/activity/SettingActivity$SettingItem;->getTitle()Ljava/lang/String;
     move-result-object v1
-  .line 597
+  .line 598
     invoke-virtual { v0, v1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :L4
@@ -1396,19 +1402,19 @@
     move-result v0
     if-eqz v0, :L5
   :L4
-  .line 598
+  .line 599
     invoke-virtual { p0, v1 }, Lcom/innioasis/y1/activity/SettingActivity;->ippRefreshRight(Ljava/lang/String;)V
   :L5
-  .line 601
+  .line 602
     goto :L8
   :L6
-  .line 594
+  .line 595
     return-void
   :L7
-  .line 600
+  .line 601
     move-exception p0
   :L8
-  .line 602
+  .line 603
     return-void
 .end method
 
@@ -1514,41 +1520,41 @@
 
 .method public static settingsTop(Lcom/innioasis/y1/activity/SettingActivity;)Z
   .registers 4
-  .line 573
+  .line 574
     invoke-static { p0 }, Lcom/innioasis/ipp/Sleep;->top(Lcom/innioasis/y1/activity/SettingActivity;)Z
     move-result v0
     const/4 v1, 1
     if-eqz v0, :L0
     return v1
   :L0
-  .line 574
+  .line 575
     sget-object v0, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
     const/4 v2, 0
     if-eq v0, p0, :L1
     return v2
   :L1
-  .line 575
-    invoke-static { p0, v2 }, Lcom/innioasis/ipp/Tone;->endEdit(Lcom/innioasis/y1/activity/SettingActivity;Z)V
   .line 576
+    invoke-static { p0, v2 }, Lcom/innioasis/ipp/Tone;->endEdit(Lcom/innioasis/y1/activity/SettingActivity;Z)V
+  .line 577
     return v1
 .end method
 
 .method public static settingsWheel(Lcom/innioasis/y1/activity/SettingActivity;I)Z
   .registers 5
-  .line 561
+  .line 562
     invoke-static { p0, p1 }, Lcom/innioasis/ipp/Sleep;->wheel(Lcom/innioasis/y1/activity/SettingActivity;I)Z
     move-result v0
     const/4 v1, 1
     if-eqz v0, :L0
     return v1
   :L0
-  .line 562
+  .line 563
     sget-object v0, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
     if-eq v0, p0, :L1
     const/4 p0, 0
     return p0
   :L1
-  .line 563
+  .line 564
     sget v0, Lcom/innioasis/ipp/Tone;->editRow:I
     if-ne v0, v1, :L2
     sget-object v0, Lcom/innioasis/ipp/Tone;->GAIN:[F
@@ -1558,16 +1564,16 @@
     sget-object v0, Lcom/innioasis/ipp/Tone;->options:[Ljava/lang/String;
     array-length v0, v0
   :L3
-  .line 564
+  .line 565
     sget v2, Lcom/innioasis/ipp/Tone;->editVal:I
     add-int/2addr v2, p1
     rem-int/2addr v2, v0
     add-int/2addr v2, v0
     rem-int/2addr v2, v0
     sput v2, Lcom/innioasis/ipp/Tone;->editVal:I
-  .line 565
-    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->showCandidate(Lcom/innioasis/y1/activity/SettingActivity;)V
   .line 566
+    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->showCandidate(Lcom/innioasis/y1/activity/SettingActivity;)V
+  .line 567
     sget p1, Lcom/innioasis/ipp/Tone;->editRow:I
     if-ne p1, v1, :L4
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->sound(Landroid/content/Context;)Ljava/lang/String;
@@ -1578,7 +1584,7 @@
     invoke-static { p1, p0 }, Lcom/innioasis/ipp/Tone;->preview(Ljava/lang/String;F)V
     goto :L5
   :L4
-  .line 567
+  .line 568
     sget-object p1, Lcom/innioasis/ipp/Tone;->options:[Ljava/lang/String;
     sget v0, Lcom/innioasis/ipp/Tone;->editVal:I
     aget-object p1, p1, v0
@@ -1592,45 +1598,45 @@
     move-result p0
     invoke-static { p1, p0 }, Lcom/innioasis/ipp/Tone;->preview(Ljava/lang/String;F)V
   :L5
-  .line 568
+  .line 569
     return v1
 .end method
 
 .method private static showCandidate(Lcom/innioasis/y1/activity/SettingActivity;)V
   .registers 5
-  .line 651
+  .line 652
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->label(Lcom/innioasis/y1/activity/SettingActivity;)Ljava/lang/String;
     move-result-object v0
-  .line 652
+  .line 653
     invoke-virtual { p0 }, Lcom/innioasis/y1/activity/SettingActivity;->getVb()Landroidx/viewbinding/ViewBinding;
     move-result-object v1
     check-cast v1, Lcom/innioasis/y1/databinding/ActivitySettingBinding;
     iget-object v1, v1, Lcom/innioasis/y1/databinding/ActivitySettingBinding;->infoStateTv:Landroid/widget/TextView;
     invoke-virtual { v1, v0 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-  .line 653
+  .line 654
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->rowText(Lcom/innioasis/y1/activity/SettingActivity;)Landroid/widget/TextView;
     move-result-object p0
-  .line 654
+  .line 655
     if-nez p0, :L0
     return-void
   :L0
-  .line 655
-    invoke-virtual { p0, v0 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
   .line 656
+    invoke-virtual { p0, v0 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  .line 657
     sget-object v0, Lcom/innioasis/ipp/Tone;->H:Landroid/os/Handler;
     sget-object v1, Lcom/innioasis/ipp/Tone;->blink:Lcom/innioasis/ipp/Tone$Blink;
     invoke-virtual { v0, v1 }, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
-  .line 657
+  .line 658
     const/4 v1, 0
     invoke-virtual { p0, v1 }, Landroid/widget/TextView;->setVisibility(I)V
-  .line 658
+  .line 659
     new-instance v1, Lcom/innioasis/ipp/Tone$Blink;
     invoke-direct { v1, p0 }, Lcom/innioasis/ipp/Tone$Blink;-><init>(Landroid/widget/TextView;)V
     sput-object v1, Lcom/innioasis/ipp/Tone;->blink:Lcom/innioasis/ipp/Tone$Blink;
-  .line 659
+  .line 660
     const-wide/16 v2, 400
     invoke-virtual { v0, v1, v2, v3 }, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-  .line 660
+  .line 661
     return-void
 .end method
 
@@ -1848,26 +1854,26 @@
 
 .method private static startEdit(Lcom/innioasis/y1/activity/SettingActivity;I)V
   .registers 3
-  .line 633
-    sput-object p0, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
   .line 634
-    sput p1, Lcom/innioasis/ipp/Tone;->editRow:I
+    sput-object p0, Lcom/innioasis/ipp/Tone;->editing:Lcom/innioasis/y1/activity/SettingActivity;
   .line 635
+    sput p1, Lcom/innioasis/ipp/Tone;->editRow:I
+  .line 636
     const/4 v0, 1
     if-ne p1, v0, :L0
-  .line 636
+  .line 637
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->volumeIndex(Landroid/content/Context;)I
     move-result p1
     sput p1, Lcom/innioasis/ipp/Tone;->editVal:I
     goto :L1
   :L0
-  .line 638
-    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->seed(Landroid/content/Context;)V
   .line 639
+    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->seed(Landroid/content/Context;)V
+  .line 640
     invoke-static { }, Lcom/innioasis/ipp/Tone;->soundIds()[Ljava/lang/String;
     move-result-object p1
     sput-object p1, Lcom/innioasis/ipp/Tone;->options:[Ljava/lang/String;
-  .line 640
+  .line 641
     invoke-static { p1 }, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
     move-result-object p1
     invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->currentSound(Landroid/content/Context;)Ljava/lang/String;
@@ -1879,9 +1885,9 @@
     move-result p1
     sput p1, Lcom/innioasis/ipp/Tone;->editVal:I
   :L1
-  .line 642
-    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->showCandidate(Lcom/innioasis/y1/activity/SettingActivity;)V
   .line 643
+    invoke-static { p0 }, Lcom/innioasis/ipp/Tone;->showCandidate(Lcom/innioasis/y1/activity/SettingActivity;)V
+  .line 644
     return-void
 .end method
 
