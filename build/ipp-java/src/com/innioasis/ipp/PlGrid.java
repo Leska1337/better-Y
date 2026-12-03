@@ -195,6 +195,8 @@ public final class PlGrid {
     /** The Photos and wallpaper tile's frame: Mover's, the card's own only in the multi-selection. */
     public static void photoFocus(CardView card) {
         if (card == null) return;
+        // the card is transparent under Mover's frame: Photos.folder asks this mark instead
+        card.setTag(R.id.card, Boolean.TRUE);
         if (multiMode(card.getContext())) {
             card.setCardBackgroundColor(Photos.focus(card.getContext()));
             return;
@@ -207,6 +209,11 @@ public final class PlGrid {
                 break;
             }
         }
+    }
+
+    /** A Photos tile not under the cursor: drops {@link #photoFocus}'s mark (the tile is recycled). */
+    public static void photoPlain(CardView card) {
+        if (card != null) card.setTag(R.id.card, null);
     }
 
     /** Wheel, before the rows glide to {@code pos}: wait while the frame ends its way along a row. */

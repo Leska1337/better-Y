@@ -34,7 +34,7 @@ index 2c8d26c0..36f631bd 100644
          <activity android:exported="false" android:launchMode="singleTask" android:name="com.innioasis.y1.activity.AudioPlayerActivity"/>
          <activity android:exported="false" android:name="com.innioasis.y1.activity.BrightnessActivity"/>
 diff --git a/build/src/apktool.yml b/build/src/apktool.yml
-index 01b1f730..2523fad4 100644
+index 01b1f730..db1f6ad9 100644
 --- a/build/src/apktool.yml
 +++ b/build/src/apktool.yml
 @@ -1,5 +1,5 @@
@@ -49,7 +49,7 @@ index 01b1f730..2523fad4 100644
    renameManifestPackage: null
  versionInfo:
 -  versionCode: 312
-+  versionCode: 10200015
++  versionCode: 10200018
    versionName: 3.1.2
  sharedLibrary: false
  sparseResources: false
@@ -20276,7 +20276,7 @@ index 803c1e7a..c1723c60 100644
 +    <public type="xml" name="util_code_provider_paths" id="0x7f140007" />
 +</resources>
 diff --git a/build/src/res/values/strings.xml b/build/src/res/values/strings.xml
-index 71fe29d0..7c40db3c 100644
+index 71fe29d0..2c3478dd 100644
 --- a/build/src/res/values/strings.xml
 +++ b/build/src/res/values/strings.xml
 @@ -1,473 +1,600 @@
@@ -21225,7 +21225,7 @@ index 71fe29d0..7c40db3c 100644
 +    <string name="yes">Yes</string>
 +    <string name="yes_format_message">Once formatted, all stored data will be deleted.</string>
 +    <string name="ipp_brand">better-Y</string>
-+    <string name="ipp_version">v1.2.0-dev15</string>
++    <string name="ipp_version">v1.2.0-dev18</string>
 +    <string name="ipp_settings_title">better-Y</string>
 +    <string name="ipp_on">On</string>
 +    <string name="ipp_off">Off</string>
@@ -65192,7 +65192,7 @@ index a9542df1..976423d4 100644
      sget-object v0, Lcom/innioasis/y1/utils/SharedPreferencesUtils;->INSTANCE:Lcom/innioasis/y1/utils/SharedPreferencesUtils;
  
 diff --git a/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity$adapter$2$1.smali b/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity$adapter$2$1.smali
-index f2075450..1b7b5512 100644
+index f2075450..cda98b2e 100644
 --- a/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity$adapter$2$1.smali
 +++ b/build/src/smali_classes2/com/innioasis/y1/activity/PhotosActivity$adapter$2$1.smali
 @@ -104,14 +104,30 @@
@@ -65238,7 +65238,17 @@ index f2075450..1b7b5512 100644
      .line 69
      iget-object p3, p1, Lcom/innioasis/y1/databinding/ItemPhotosBinding;->imgSel:Landroid/widget/ImageView;
  
-@@ -240,6 +260,9 @@
+@@ -149,6 +169,9 @@
+ 
+     invoke-virtual {v0, v2}, Landroidx/cardview/widget/CardView;->setCardBackgroundColor(I)V
+ 
++    # ipp: drops the focus mark PlGrid.photoFocus puts on the cursor's card (Photos.folder reads it).
++    invoke-static {v0}, Lcom/innioasis/ipp/PlGrid;->photoPlain(Landroidx/cardview/widget/CardView;)V
++
+     .line 73
+     iget-object v0, p0, Lcom/innioasis/y1/activity/PhotosActivity$adapter$2$1;->this$0:Lcom/innioasis/y1/activity/PhotosActivity;
+ 
+@@ -240,6 +263,9 @@
  
      invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageResource(I)V
  
@@ -65248,7 +65258,7 @@ index f2075450..1b7b5512 100644
      goto :goto_1
  
      .line 86
-@@ -283,52 +306,19 @@
+@@ -283,52 +309,19 @@
  
      move-result-object p3
  
@@ -65264,10 +65274,10 @@ index f2075450..1b7b5512 100644
      move-result-object v1
  
 -    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
--
--    invoke-virtual {p3, v0}, Lcom/bumptech/glide/RequestManager;->load(Ljava/io/File;)Lcom/bumptech/glide/RequestBuilder;
 +    iget-object v2, p1, Lcom/innioasis/y1/databinding/ItemPhotosBinding;->img:Landroid/widget/ImageView;
  
+-    invoke-virtual {p3, v0}, Lcom/bumptech/glide/RequestManager;->load(Ljava/io/File;)Lcom/bumptech/glide/RequestBuilder;
+-
 -    move-result-object p3
 -
 -    const/16 v0, 0x50

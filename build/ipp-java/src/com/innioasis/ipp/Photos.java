@@ -84,7 +84,7 @@ public final class Photos {
     private static int folderBg;
     private static int folderFg;
 
-    /** After stock's {@code setImageResource}; focus read off the card the bind already painted. */
+    /** After stock's {@code setImageResource}; focus: the mark {@code PlGrid.photoFocus} left. */
     public static void folder(ImageView iv) {
         if (iv == null) return;
         try {
@@ -103,7 +103,9 @@ public final class Photos {
             boolean focus = false;
             Object p = iv.getParent();
             if (p instanceof CardView) {
-                focus = ((CardView) p).getCardBackgroundColor().getDefaultColor() != 0;
+                CardView card = (CardView) p;
+                focus = card.getTag(R.id.card) != null
+                        || card.getCardBackgroundColor().getDefaultColor() != 0;
             }
             iv.setImageBitmap(focus ? folderFocus : folder);
         } catch (Throwable t) {
