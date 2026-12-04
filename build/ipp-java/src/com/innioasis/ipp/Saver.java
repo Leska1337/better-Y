@@ -564,11 +564,20 @@ public final class Saver {
     /**
      * A picture chosen as wallpaper, in place of stock's copy of it: cropped to the centre as the
      * screen shows it, on white, and written as a JPEG of {@link #WALL_W}x{@link #WALL_H}. Read by halves:
-     * decoded whole, a camera photo takes tens of megabytes.
+     * decoded whole, a camera photo takes tens of megabytes. A picture no larger than that is kept as
+     * it is (a theme's PNG background must not turn into a JPEG); only one with alpha is put on white,
+     * as a PNG.
      */
     public static void wallpaperFile(File f) {
         try {
             if (f == null) return;
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(f.getAbsolutePath(), o);
+            if (o.outWidth > 0 && o.outWidth <= WALL_W && o.outHeight > 0 && o.outHeight <= WALL_H) {
+                if (!"image/jpeg".equals(o.outMimeType)) whiteUnder(f);
+                return;
+            }
             Context c = com.innioasis.y1.Y1Application.Companion.getAppContext();
             Bitmap b = decode(c, f.getAbsolutePath(), WALL_W, WALL_H, false);
             if (b == null) return;
@@ -583,6 +592,30 @@ public final class Saver {
             }
         } catch (Throwable t) {
             Diag.note("Saver.wallpaperFile: " + t);
+        }
+    }
+
+    /** A picture with alpha rewritten over white, losslessly; one without alpha is left untouched. */
+    private static void whiteUnder(File f) throws java.io.IOException {
+        BitmapFactory.Options d = new BitmapFactory.Options();
+        d.inPreferredConfig = Bitmap.Config.ARGB_8888;
+        Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath(), d);
+        if (b == null) return;
+        if (!b.hasAlpha()) {
+            b.recycle();
+            return;
+        }
+        Bitmap out = Bitmap.createBitmap(b.getWidth(), b.getHeight(), Bitmap.Config.ARGB_8888);
+        out.eraseColor(0xFFFFFFFF);
+        new android.graphics.Canvas(out).drawBitmap(b, 0, 0, null);
+        b.recycle();
+        java.io.FileOutputStream os = new java.io.FileOutputStream(f);
+        try {
+            out.compress(Bitmap.CompressFormat.PNG, 100, os);
+            os.flush();
+        } finally {
+            os.close();
+            out.recycle();
         }
     }
 
