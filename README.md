@@ -947,12 +947,12 @@ When you open the list containing the currently playing song, the selection imme
 
 ## Install
 
-- **Options A, B and C (without step 4) write the whole firmware, `usrdata` included**: settings, playlists, likes, reading progress, bookmarks will be lost. Your files on the SD card are untouched.
-- If you have stock 3.0.7 or 3.1.2 firmware installed (anything lower wasn't tested) and want to keep your `usrdata` - use Option C with step 4.
+- **Options A (without the "Keep my settings" checkbox during install), B and C (without step 4) write the whole firmware, `usrdata` included**: settings, playlists, likes, reading progress, bookmarks will be lost. Your files on the SD card are untouched.
+- If you have stock 3.0.7 or 3.1.2 firmware installed (anything lower wasn't tested) and want to keep your `usrdata` - use Option A with "Keep my settings" box checked or Option C with step 4.
 
 ### Option A — [Updater CE](https://innioasis.app/) by Ryan Specter
 
-Install Updater CE, then select better-Y from the Software drop down menu and select "Install/Restore" to be guided through the install process.
+Install Updater CE, then select better-Y from the Software drop down menu and select "Install" to be guided through the install process. If you have stock firmware v3.0.7 or v3.1.2 installed, check the "Keep my settings" box during installation. 
 
 ### Option B — [Official Innioasis Updater](https://www.reddit.com/r/innioasis/comments/1v9vsvj/comment/p0nfp8g/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button/) (`rom.zip`)
 
@@ -976,14 +976,18 @@ Download `rom.zip` from the Releases page, open the updater, press "Choose Packa
 >[!NOTE]
 >To move to a newer better-Y version with all of your settings, playlists, likes, reading progress and bookmarks, use one of the two options below.
 
-### Option 1 — Updater CE / Official Innioasis Updater / SP Flash Tool
+### Option 1 — Updater CE
+
+Go to [Install](#install) and follow the steps in Option A, and be sure to check the "Keep my settings" box during installation.
+
+### Option 2 — Data backup
 
 - Available starting with version 1.1.0.
 1. Before installing a new version, use the `Data backup` button in the better-Y menu to save your data
 2. Install a new version using any option you prefer from the [Install section](#install)
 3. After a successful installation, use this same button to restore your settings from the saved backup
 
-### Option 2 — adb install (`better-Y_3.1.2_<version>.apk`)
+### Option 3 — adb install (`better-Y_3.1.2_<version>.apk`)
 
 1. Download [platform-tools](https://developer.android.com/tools/releases/platform-tools) and extract the files to a folder
 2. Place `better-Y_3.1.2_<version>.apk` in that same folder
@@ -999,18 +1003,18 @@ If you're using PowerShell, use this one instead:
 ./adb install -r better-Y_3.1.2_<version>.apk; ./adb reboot
 ```
 
-### Option 3 — SP Flash Tool (`system.img` only)
+### Option 4 — SP Flash Tool (`system.img` only)
 
 Go to [Install](#install) and follow all of the Option C steps (including 4).
 
 >[!WARNING]
-> If you have ever updated with Option 2, switching to Option 3 **deletes your user data** - your settings, playlists, likes, reading progress and bookmarks are lost. Your files on the SD card are untouched.
+> If you have ever updated with Option 3, switching to Option 4 **deletes your user data** - your settings, playlists, likes, reading progress and bookmarks are lost. Your files on the SD card are untouched.
 >
-> Going the other way is OK: after updating with Option 3 you may keep updating with Option 2.
+> Going the other way is OK: after updating with Option 4 you may keep updating with Option 3.
 
 ## Reporting a bug
 
-- After the bug occurs, open "better-Y" → [Tools] → "Save diagnostic log". Create an issue, describe the bug and attach the log file. If possible, include the steps to reproduce it. 
+- After a bug occurs, open "better-Y" → [Tools] → "Save diagnostic log". Create an issue, describe the bug and attach the log file. If possible, include the steps to reproduce it. 
 
 ## Building it yourself
 
